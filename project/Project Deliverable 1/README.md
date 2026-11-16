@@ -5,11 +5,12 @@
 
 ## Submission file
 
-The final report was exported from the Project Deliverable 1 Google Docs tab using Print on 17 November 2026 at 01:34 (+07).
+The final report was exported from the Project Deliverable 1 Google Docs tab using Print on 17 November 2026 at 02:01 (+07).
 
-- **PDF:** [CPE334_PD1_PocketLedger.pdf](CPE334_PD1_PocketLedger.pdf)
+- **PDF:** [report_project_deliverable_1_pocket-ledger.pdf](report_project_deliverable_1_pocket-ledger.pdf)
 - **Format:** 58 A4 pages
-- **SHA-256:** `3e2d11638c5d920b67219b065aee9875a555de290cc54b7f887fc663ecb7300b`
+- **SHA-256:** `fb117088cb5db5660f35610e299e3754845158f958f4bd969a2d3b75bf144467`
+- **Figure captions:** Sarabun, 11 pt, blue, italic, centered, matching the Lab 1–4 report convention.
 - **LMS status:** The file is prepared; an upload receipt was not checked.
 
 The PDF is self-contained and follows the handout’s six-part order. The page ranges below are from the saved PDF.

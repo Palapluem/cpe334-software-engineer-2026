@@ -2,11 +2,11 @@
 
 This file indexes the self-contained PDF; it is not a substitute for the report or an LMS receipt.
 
-- **PDF:** [CPE334_PD1_PocketLedger.pdf](CPE334_PD1_PocketLedger.pdf)
+- **PDF:** [report_project_deliverable_1_pocket-ledger.pdf](report_project_deliverable_1_pocket-ledger.pdf)
 - **Source:** Project Deliverable 1 tab in the shared Google Doc
-- **Print export:** 17 November 2026, 01:34 (+07)
+- **Print export:** 17 November 2026, 02:01 (+07)
 - **Pages:** 58 A4
-- **SHA-256:** `3e2d11638c5d920b67219b065aee9875a555de290cc54b7f887fc663ecb7300b`
+- **SHA-256:** `fb117088cb5db5660f35610e299e3754845158f958f4bd969a2d3b75bf144467`
 - **Accepted product release:** `main` at `bbf7c4a168b6b3585c4e973bb78faf7f233fd11b`
 
 ## Rubric and page map

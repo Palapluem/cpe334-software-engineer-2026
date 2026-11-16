@@ -42,7 +42,7 @@ Repository: [Palapluem/pocket-ledger](https://github.com/Palapluem/pocket-ledger
 | Application source and tests | F-01/F-02, F-03/F-04 and F-05/F-06 are in accepted `main` at `bbf7c4a`. Main CI run `43911059795` passed on that commit. TEST-27's recorded manual result is from `53c20ff`; keep its original tested SHA in the report. |
 | Decisions | D-01–D-07 were accepted by both students through PR #15 at `98afb3b`. PR #27 reconciled the staging evidence; Issue #26 is complete. |
 
-PD1's accepted product release is `main` at `bbf7c4a`; its tree matches the PR #28 head tested by CI #64, and main CI run `43911059795` passed. The self-contained report PDF is prepared at `project/Project Deliverable 1/CPE334_PD1_PocketLedger.pdf` (58 A4 pages; SHA-256 `3e2d11638c5d920b67219b065aee9875a555de290cc54b7f887fc663ecb7300b`). Its A–F page map and Part F evidence are filled in. The PDF's LMS upload receipt and any deadline extension are not verified; the handout deadline was 8 November 2026, 23:59. The release review records the GCP preflight; deploy run `43911059895` is waiting for the required `production` approval. No live deployment is claimed; deployment remains Lab 5 work. PR #29 is separate Lab 5 documentation and does not block PD1.
+PD1's accepted product release is `main` at `bbf7c4a`; its tree matches the PR #28 head tested by CI #64, and main CI run `43911059795` passed. The self-contained report PDF is prepared at `project/Project Deliverable 1/report_project_deliverable_1_pocket-ledger.pdf` (58 A4 pages; SHA-256 `fb117088cb5db5660f35610e299e3754845158f958f4bd969a2d3b75bf144467`). It was printed from the Project Deliverable 1 tab on 17 November 2026 at 02:01 (+07); its A–F page map and Part F evidence are filled in. The PDF's LMS upload receipt and any deadline extension are not verified; the handout deadline was 8 November 2026, 23:59. The release review records the GCP preflight; deploy run `43911059895` is waiting for the required `production` approval. No live deployment is claimed; deployment remains Lab 5 work. PR #29 is separate Lab 5 documentation and does not block PD1.
 
 ### Google Docs tabs
 
@@ -270,7 +270,7 @@ Both repositories are public coursework. Never publish credentials, tokens, real
 
 ## Immediate actions for both students
 
-1. Upload `project/Project Deliverable 1/CPE334_PD1_PocketLedger.pdf` to the course submission site if it has not already been submitted, and retain the receipt. Ask the instructor/TA about late-submission handling; the handout deadline was 8 November 2026, 23:59, and no extension is verified here.
+1. Upload `project/Project Deliverable 1/report_project_deliverable_1_pocket-ledger.pdf` to the course submission site if it has not already been submitted, and retain the receipt. Ask the instructor/TA about late-submission handling; the handout deadline was 8 November 2026, 23:59, and no extension is verified here.
 2. PR #28 and Issue #26 are complete; do not open another PD1 PR. The accepted release is `main` at `bbf7c4a`; its tested tree matches and main CI passed.
 3. No more PD1 report assembly or release PR is required based on the current checked state.
 4. Deploy run `43911059895` cannot be approved by its configured reviewer because N0TAW00D triggered the run and self-review is disabled. A different authorized reviewer or team-approved environment-rule change is needed; do not bypass it for PD1.
