@@ -1,0 +1,67 @@
+% Thai cover page matching the exact layout, typography, publication box,
+% exam schedule grid, instructions, committee approval line, and two signature
+% boxes of the Midterm Mock Exam (CPE334_Midterm_Mock_TH_EN.pdf).
+\thispagestyle{empty}\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.north west)},x=1mm,y=-1mm,
+  every node/.style={inner sep=0pt}]
+\draw[line width=.8pt](10.136,13.946)rectangle(78.136,38.946);
+\node[anchor=base,font=\fontsize{18}{21}\selectfont\bfseries]at(44.136,21.727){\underline{การเผยแพร่ข้อสอบ}};
+\node[anchor=north]at(105,13.946){\includegraphics[width=25mm]{\MidtermAssets/images/KMUTT_Logo.pdf}};
+\foreach \x in {18.2,46.4}{\draw[line width=.8pt](\x,28.5)rectangle++(6.2,6.2);}
+\draw[line width=.8pt](47.1,29.2)--(51.9,34)(47.1,34)--(51.9,29.2);
+\node[anchor=base west,font=\fontsize{16}{20}\selectfont]at(26.894,33.257){อนุญาต};
+\node[anchor=base west,font=\fontsize{16}{20}\selectfont]at(54.009,33.257){ไม่อนุญาต};
+\node[anchor=base west,font=\fontsize{24}{28}\selectfont]at(10,47.185){\underline{วิชา}};
+\node[anchor=base west,font=\fontsize{76}{82}\selectfont\bfseries]at(10,66.854){CPE334};
+\node[anchor=base west,font=\fontsize{36}{43}\selectfont]at(10,85.468){Software Engineering};
+\begin{scope}[every node/.style={anchor=base west,inner sep=0pt,font=\fontsize{24}{28}\selectfont}]
+\node at(135.251,21.111){\textbf{เลขที่นั่งสอบ}};
+\draw[line width=.5pt](166.4,21.8)--(191.4,21.8);
+\node at(135.251,33.484){\textbf{\underline{วันที่สอบ}}};
+\node at(135.251,43.325){8 ธันวาคม 2569};
+\node at(135.251,55.697){\textbf{\underline{เวลาสอบ}}};
+\node at(135.251,65.538){09.00 - 12.00 (3 ชั่วโมง)};
+\node at(135.251,77.91){\textbf{\underline{กลุ่มนักศึกษา}}};
+\node at(146.633,88.432){ปกติ};
+\node at(146.633,99.117){International};
+\node at(135.251,111.489){\textbf{\underline{ชุดข้อสอบ (Optional)}} : 1};
+\end{scope}
+\foreach \y in {82.1,92.785}{
+ \draw[line width=.8pt](135.251,\y)rectangle++(9.3,9.3);
+ \draw[line width=.8pt](136.15,{\y+.9})--(143.65,{\y+8.4})
+ (136.15,{\y+8.4})--(143.65,{\y+.9});}
+\draw[line width=.8pt](10,122.07)rectangle(200,144.85);
+\begin{scope}[every node/.style={anchor=base west,inner sep=0pt,font=\fontsize{20}{26}\selectfont\bfseries}]
+\node at(12.386,130.716){ชื่อ-นามสกุล :};
+\node at(129.617,130.716){รหัสนักศึกษา :};
+\node at(12.386,139.854){ภาควิชา/สาขาวิชา :};
+\node at(129.617,139.854){กลุ่ม :};
+\end{scope}
+\foreach \y/\xl/\xr in {130.65/39.15/127.22,139.79/61/127.22,
+ 130.65/157.5/197.7,139.79/151/197.7}{
+ \draw[line width=.35pt](\xl,\y)--(\xr,\y);}
+\node[anchor=base west,font=\fontsize{16}{20}\selectfont\bfseries]at(10,154.598){\underline{คำชี้แจง}};
+\node[anchor=base west]at(42.215,154.598){\parbox[t]{157.5mm}{\fontsize{14.5}{17.5}\selectfont\raggedright
+1. ข้อสอบมี \textbf{3 ส่วน 10 ข้อ คะแนนเต็ม 100 คะแนน} จำนวน \pageref{LastPage}\ หน้า (รวมหน้าปก)\par
+\hspace{.35cm}\textendash\ ส่วนที่ 1 Architecture, Scaling, Workflows และ DevOps (1.1–3.3) รวม 40 คะแนน\par
+\hspace{.35cm}\textendash\ ส่วนที่ 2 Software Quality, Security และ Maintenance ข้อ 4–6 รวม 20 คะแนน\par
+\hspace{.35cm}\textendash\ ส่วนที่ 3 Git Workflow, GCP, UAT, TDD, Metrics และ Code Review ข้อ 7–10 รวม 40 คะแนน\par
+\hspace{.35cm}\textbf{\underline{ให้ทำคำตอบลงในข้อสอบ}}\par\vspace{.08cm}
+2. เขียนชื่อและรหัสนักศึกษาลงในข้อสอบทุกหน้า\par\vspace{.06cm}
+3. ใช้ปากกาหมึกสีน้ำเงินหรือสีดำ หากพื้นที่คำตอบไม่พอ ให้เขียนต่อด้านหลังของหน้าข้อสอบข้อเดียวกัน\par\vspace{.06cm}
+4. ไม่มีการชี้แจงหรือแก้ไขโจทย์ระหว่างสอบ หากโจทย์ไม่ชัดเจนหรือมีข้อสงสัย ให้ตั้งสมมติฐานที่สมเหตุสมผลและอธิบายเหตุผลประกอบคำตอบ}};
+\node[anchor=base west,font=\fontsize{16}{20}\selectfont\bfseries]at(10,214.74){\underline{เงื่อนไขการสอบ}};
+\node[anchor=base west]at(42.215,214.74){\parbox[t]{157.5mm}{\fontsize{15}{18}\selectfont\raggedright
+1. \textbf{ไม่อนุญาตให้นำเครื่องคำนวณเข้าห้องสอบ}\par\vspace{.08cm}
+2. อนุญาตให้นำกระดาษสรุป A4 1 แผ่นเข้าห้องสอบ โดย\textbf{\underline{ไม่ต้องส่งกระดาษสรุปเนื้อหาพร้อมข้อสอบ}}}};
+\node[anchor=base,font=\fontsize{15}{19}\selectfont]at(105,247.186){* ข้อสอบได้ผ่านการพิจารณาจากคณะกรรมการประจำภาควิชาวิศวกรรมคอมพิวเตอร์แล้ว *};
+\draw[line width=.8pt](12.355,252.295)rectangle(102.355,282.295);
+\draw[line width=.8pt](107.645,252.295)rectangle(197.645,282.295);
+\node[anchor=base,font=\fontsize{16}{20}\selectfont\bfseries]at(57.355,260.174){\underline{หัวหน้าภาควิชา}};
+\node[anchor=base,font=\fontsize{16}{20}\selectfont\bfseries]at(152.645,260.174){\underline{อาจารย์ผู้สอน / ผู้ประสานงานรายวิชา}};
+\draw[dotted,line width=.8pt](22.355,270.295)--(92.355,270.295)
+ (117.645,270.295)--(187.645,270.295);
+\node[anchor=base west,font=\fontsize{14}{18}\selectfont]at(119.119,278.896){เบอร์โทรศัพท์ : ................................................};
+\end{scope}
+\end{tikzpicture}

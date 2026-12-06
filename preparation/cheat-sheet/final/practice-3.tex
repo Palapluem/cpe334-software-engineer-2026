@@ -1,0 +1,70 @@
+\band{bluehead}{Practice Final · GCP / UAT / Review}
+\topic{Ex. 3.1 · CampusEvents: GCP \& Incidents}
+\k{บริบท:} Student สมัคร/จัดการของตน · Staff เช็กชื่อ. แยก \k{2 Docker images} (React FE + Express BE) · PostgreSQL เก็บ records · รูปโปสเตอร์และ ticket PDF แยกเป็นไฟล์ · ใช้ DB pwd, email key และบริการ email ภายนอก
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[act] (gh) at (3.6,0) {main};
+\node[act] (ci) at (13.8,0) {Actions};
+\node[act] (ar) at (26.2,0) {Registry};
+\node[act,fill=minthead!40,minimum width=10.5mm] (fe) at (40.5,3.5) {Run FE};
+\node[act,fill=minthead!40,minimum width=10.5mm] (be) at (40.5,-3.5) {Run BE};
+\draw[flow] (gh.east)--(ci.west);\draw[flow] (ci.east)--(ar.west);
+\draw[flow] (ar.east)--(fe.west);\draw[flow] (ar.east)--(be.west);
+\end{tikzpicture}\end{center}
+
+{\smalltable\begin{tabularx}{\linewidth}{|Y|Y|}\hline
+\rowcolor{lightrow}หน้าที่ 9 ข้อ (CampusEvents) & บริการที่เลือกใช้\\\hline
+1–2. Host React FE \& Express BE & Cloud Run (แยก 2 services)\\\hline
+3–4. PG records / โปสเตอร์-PDF & Cloud SQL / Cloud Storage\\\hline
+5–7. Images / DB \& Email keys & Artifact Registry / Secret Manager (BE)\\\hline
+8–9. Crash logs / 5xx-latency & Cloud Logging / Monitoring (Email=ภายนอก)\\\hline
+\end{tabularx}}
+\k{Deploy path:} PR merge เข้า \code{main} → Actions build/test → push 2 images ไป Artifact Registry → deploy Cloud Run FE/BE → ตรวจ \code{SHA → digest → revision} + smoke test
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[act] (b) at (5,0) {Browser};
+\node[act,minimum width=13mm] (fe) at (20.5,4.2) {Run: React FE};
+\node[act,minimum width=13mm] (be) at (20.5,-4.2) {Run: Express BE};
+\node[act,fill=bluehead!25,minimum width=13.5mm] (sql) at (39.5,1.6) {Cloud SQL / GCS};
+\node[act,fill=yellowhead!50,minimum width=13.5mm] (sec) at (39.5,-4.2) {Secrets / Email};
+\node[act,fill=lightrow,minimum width=13.5mm] (obs) at (39.5,-10.0) {Logs / Monitor};
+\draw[flow] (b.east)--(fe.west);\draw[flow] (b.east)--(be.west);
+\draw[flow] (be.east)--(sql.west);\draw[flow] (be.east)--(sec.west);\draw[flow] (be.south)|-(obs.west);
+\end{tikzpicture}\end{center}
+
+\k{Incident A (ข้อมูลหาย):} รัน PG บน local FS ของ Cloud Run ซึ่งเป็น ephemeral → instance ใหม่ไม่รับไฟล์เดิม. แก้ด้วย \k{Cloud SQL} (\g{Docker บน VM + persistent disk/volume ไม่เกิดปัญหานี้}). กู้ backup ถ้ามี แล้วทดสอบ persistence ข้าม redeploy
+
+\k{Incident B (CI เขียวแต่ live ได้ 503):} \r{Release ยังไม่ผ่าน!} CI พิสูจน์แค่ build/test ไม่ได้พิสูจน์ว่า live เริ่มทำงานได้ · \r{503 ไม่ใช่หลักฐานว่า DB storage พัง}. ตรวจ Cloud Logging (startup errors), revision/digest, port/readiness/timeouts, Cloud SQL connectivity, Secret Manager IAM และ Cloud Monitoring → ชะลอ/rollback รุ่นเสีย → smoke ใหม่
+
+\topic{Ex. 3.2 · Independent UAT, Triage \& RED/GREEN}
+\r{เงื่อนไข Ex. 3.2.1:} ออกแบบอย่างน้อย \k{5 เคส} ($\ge 3$ ขั้น/เคส) — เป็นเกณฑ์เฉพาะโจทย์นี้ ต่างจากขั้นต่ำ 4 หมวดของ Lab 6
+{\smalltable\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{8.5mm}|Y|}\hline
+\rowcolor{lightrow}เคส & ขั้นตอนย่อ ($\ge 3$ ขั้น) → Expected result\\\hline
+UAT-01 & A login → เปิดงาน Open → สมัคร → ดู My Registrations: สถานะ Registered\\\hline
+UAT-02 & มี Registered → Staff login → ค้นหา → กด Check in: เปลี่ยนเป็น CheckedIn\\\hline
+UAT-03 & A login → สมัคร → เปิดรายการตน → Cancel: สถานะเป็น Cancelled\\\hline
+UAT-04 & A สมัคร → Cancel → Staff login → ลอง Check in: \k{ปฏิเสธ} และยัง Cancelled\\\hline
+UAT-05 & A สมัคร (จด URL) → logout → B login เปิด URL ของ A/ลองแก้: \k{ปฏิเสธ} ไม่รั่วข้อมูล\\\hline
+\end{tabularx}}
+\k{หลักตัดสิน:} ปฏิเสธตรงกฎ = \g{PASS} · รันไม่ได้ = BLOCKED พร้อมเหตุผล · เก็บ tester, เวลา, revision, expected/actual, หลักฐาน. รัน auth/ownership กับสมัคร/เช็กชื่อก่อน · \r{อย่ายก capacity/deadline จาก Ex. 5 มาใส่ Ex. 3}
+
+\k{Triage Findings:} \k{F-01} Student B เปิดรายการของ A = Critical security (แก้ก่อน, block) · \k{F-02} Staff check in รายการ Cancelled = Major functional (block) · \k{F-03} ปุ่ม \code{Chek in} = Minor UI · \k{F-04} ขอ QR = Enhancement (นอก Sprint 1) · \k{F-05} ซ้ำ F-01 = Duplicate. \r{F-01/F-02 ยังเปิด → Not Accepted!}
+
+\k{RED → GREEN (Defect fixes):} เขียนเทสต์ตามกฎที่อนุมัติ (ไม่ใช่ตามโค้ดพัง). \k{F-01:} B เรียก API/URL ของ A → คาด 403/404 ไม่รั่ว (RED: คืนข้อมูล → GREEN: backend ตรวจ ownership). \k{F-02:} Staff check in Cancelled → คาดปฏิเสธ+DB คงเดิม (RED: เปลี่ยนเป็น CheckedIn → GREEN: backend กัน). คงเป็น regression (T04/T05) → PR/CI/deploy → \k{ให้ทีม UAT อิสระ retest ซ้ำ}
+
+\topic{Ex. 3.3 · เปลี่ยนกฎหลัง Sprint 1 (TDD + Regression)}
+\k{กฎเดิม:} cancel ได้ใน Registered/CheckedIn (\code{status !== "Cancelled"}). \k{กฎใหม่:} cancel ได้เฉพาะ Registered → แก้เป็น \code{return status === "Registered"}.
+\k{RED:} \code{expect(canCancel("CheckedIn")).toBe(false)} ล้มบนโค้ดเดิม → \k{GREEN} ผ่านหลังแก้ (Registered=true, CheckedIn=false, Cancelled=false). \k{Test suite:} \r{ปรับ T01} (CheckedIn → REJECT) · \g{คงและรันซ้ำ T02–T05}
+
+\topic{Ex. 4 · Metrics Detective (Sprint 1 → Sprint 2)}
+· \k{CFR:} S1 $2/8 = 25\%$ → S2 $1/10 = 10\%$ → \b{ลดลง 15 จุดร้อยละ (pp)} \emph{(หรือลด $60\%$ จากค่าเดิม)} — ตัวอย่างเล็ก (8 และ 10 deploys)
+· \k{UAT:} S1 $9+6+4=19$ → S2 $3+4+5=12$ (ลด $7/19\approx 36.8\%$). Auth $-6$, Validation $-2$, \r{UI $+1$}. \k{MTTR:} $50\to 40$ นาที (ลด $20\%$; วัดความเร็วกู้คืนคู่กับ CFR)
+· \k{โต้คำอ้าง 37\%:} ถูกแค่เลข ไม่พิสูจน์ว่าคุณภาพรวมดีขึ้น 37\% และ\r{ไม่ควรลด UAT} (ฟีเจอร์/เคสอาจเปลี่ยน/severity ต่างกัน). จัดลำดับตามความเสี่ยง (Auth รั่วรุนแรงกว่า UI). เทียบ Sprint 3 ด้วยหมวดเดิม, ความซับซ้อนฟีเจอร์, จำนวนเคส UAT และ severity
+
+\topic{Ex. 5 · Review AI PR เทียบ FR-01..FR-05}
+· \k{FR-01 (เสี่ยงสุด):} ใช้ \code{request.student\_id} แทน \code{authenticated\_student\_id} → สวมสิทธิ์คนอื่น
+· \k{FR-02:} ไม่ตรวจ \code{event.status == "Open"} และไม่ตรวจ \code{now <= deadline}
+· \k{FR-03:} ใช้ \code{active\_count > capacity} แทน \code{>=} → เต็ม 100/100 ยังรับคนที่ 101 ได้
+· \k{FR-04:} ไม่ตรวจว่ามี active registration ของคนเดิมอยู่แล้วหรือไม่ (Active = Registered/CheckedIn; Cancelled ไม่นับ)
+· \k{FR-05:} \g{ทำถูกแล้ว} (บันทึก \code{Registered}) — รีวิวต้องชี้ทั้งจุดถูกและผิด
+· \k{5.2 Tests (Setup / Action / Expected):} (1) Session A ส่ง \code{student\_id=B} → ใช้ A/ปฏิเสธไม่สร้างให้ B; (2) Active 100/100 สมัครเพิ่ม → ปฏิเสธ+ยอดคง 100 (ใช้ DB tx/constraint กัน race). \k{5.3:} \r{Request Changes} → แก้+เพิ่ม tests → CI/regression → re-review

@@ -1,0 +1,23 @@
+% Compile with XeLaTeX via build.py from this directory.
+\documentclass[12pt,a4paper]{exam}
+\providecommand{\MidtermAssets}{../midterm}
+\input{style.tex}
+\hypersetup{
+  pdftitle={CPE334 Software Engineering - Final Practice Exam (TH/EN)},
+  pdfauthor={Wisit Suwannao},
+  pdfsubject={Three-part final practice exam, 100 marks (40/20/40), 3 hours}
+}
+\begin{document}
+\newgeometry{top=.45cm,bottom=1cm,left=1cm,right=1cm}
+{\coverfont\linespread{1}\selectfont\setlength{\parskip}{0pt}\input{cover.tex}}
+\clearpage
+\restoregeometry
+\pagestyle{headandfoot}
+\linespread{1.1}\fontsize{10.5}{14}\selectfont
+\setlength{\parskip}{2.5pt}
+\input{part1-santawat.tex}
+\clearpage
+\input{part2-piyanit.tex}
+\clearpage
+\input{part3-suthep.tex}
+\end{document}

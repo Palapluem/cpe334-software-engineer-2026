@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CPE334 Final Mock — Claude Artifact Transcript</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<style>
+:root { color-scheme: light; }
+body { max-width: 1120px; margin: 2rem auto; padding: 0 1.25rem 4rem; color: #20252b; font: 16px/1.58 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+h1, h2, h3, h4 { line-height: 1.25; color: #153a5b; }
+h1 { border-bottom: 3px solid #176b87; padding-bottom: .35em; }
+h2 { margin-top: 2.4em; border-bottom: 1px solid #cad5df; padding-bottom: .3em; }
+h3 { margin-top: 1.7em; }
+a { color: #075985; }
+blockquote { margin: 1rem 0; padding: .25rem 1rem; border-left: 4px solid #7aa7bd; background: #f3f7fa; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0 1.5rem; }
+th, td { border: 1px solid #b9c5ce; padding: .55rem .7rem; vertical-align: top; }
+th { background: #eaf1f5; text-align: left; }
+tr:nth-child(even) td { background: #fafcfd; }
+pre { overflow-x: auto; padding: .9rem 1rem; border: 1px solid #d3dce3; border-radius: .35rem; background: #f5f7f8; line-height: 1.45; }
+#TOC { padding: 1rem 1.25rem; border: 1px solid #c8d5dc; border-radius: .4rem; background: #f7fafb; }
+#TOC ul { margin: .35rem 0; }
+hr { margin: 2rem 0; border: 0; border-top: 1px solid #ccd4da; }
+@media print { body { max-width: none; margin: 0; padding: 0; font-size: 10.5pt; } h2 { break-before: page; } table, pre, blockquote { break-inside: avoid; } a { color: inherit; text-decoration: none; } }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">CPE334 Final Mock — Claude Artifact Transcript</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#cpe334-final-mock" id="toc-cpe334-final-mock">CPE334 Final
+Mock</a>
+<ul>
+<li><a href="#reading-this-transcript"
+id="toc-reading-this-transcript">Reading this transcript</a></li>
+<li><a href="#original-tab-order" id="toc-original-tab-order">Original
+tab order</a></li>
+<li><a href="#santawat--1-architectures"
+id="toc-santawat--1-architectures">Santawat · 1 Architectures</a>
+<ul>
+<li><a href="#architecture-letters"
+id="toc-architecture-letters">Architecture letters</a></li>
+<li><a href="#11-matching-systems-to-architectures"
+id="toc-11-matching-systems-to-architectures">1.1 Matching systems to
+architectures</a></li>
+<li><a href="#12-checking-proposals" id="toc-12-checking-proposals">1.2
+Checking proposals</a></li>
+</ul></li>
+<li><a href="#santawat--2-scaling" id="toc-santawat--2-scaling">Santawat
+· 2 Scaling</a>
+<ul>
+<li><a href="#regiq" id="toc-regiq">RegiQ</a></li>
+<li><a href="#21-fixing-regiqs-problems"
+id="toc-21-fixing-regiqs-problems">2.1 Fixing RegiQ’s problems</a></li>
+</ul></li>
+<li><a href="#santawat--3-workflow--devops"
+id="toc-santawat--3-workflow--devops">Santawat · 3 Workflow &amp;
+DevOps</a>
+<ul>
+<li><a href="#letters" id="toc-letters">Letters</a></li>
+<li><a href="#31-matching-teams-to-workflows"
+id="toc-31-matching-teams-to-workflows">3.1 Matching teams to
+workflows</a></li>
+<li><a href="#32-identifying-the-concept"
+id="toc-32-identifying-the-concept">3.2 Identifying the concept</a></li>
+<li><a href="#33-pipeline-checks" id="toc-33-pipeline-checks">3.3
+Pipeline checks</a></li>
+</ul></li>
+<li><a href="#piyanit--quality" id="toc-piyanit--quality">Piyanit ·
+Quality</a>
+<ul>
+<li><a href="#scenario-shelfshare"
+id="toc-scenario-shelfshare">Scenario: ShelfShare</a></li>
+<li><a href="#p1--equivalence-partitions-and-boundaries"
+id="toc-p1--equivalence-partitions-and-boundaries">P1 · Equivalence
+partitions and boundaries</a></li>
+<li><a href="#p2--decision-table-for-a-borrow-request"
+id="toc-p2--decision-table-for-a-borrow-request">P2 · Decision table for
+a borrow request</a></li>
+<li><a href="#p3--state-transitions" id="toc-p3--state-transitions">P3 ·
+State transitions</a></li>
+<li><a href="#p4--statement-vs-branch-coverage"
+id="toc-p4--statement-vs-branch-coverage">P4 · Statement vs branch
+coverage</a></li>
+<li><a href="#p5--level-type-or-technique"
+id="toc-p5--level-type-or-technique">P5 · Level, type or
+technique?</a></li>
+<li><a href="#p6--severity-vs-priority"
+id="toc-p6--severity-vs-priority">P6 · Severity vs priority</a></li>
+<li><a href="#p7--is-this-bug-report-usable"
+id="toc-p7--is-this-bug-report-usable">P7 · Is this bug report
+usable?</a></li>
+<li><a href="#p8--ux-consistency-and-accessibility"
+id="toc-p8--ux-consistency-and-accessibility">P8 · UX, consistency and
+accessibility</a></li>
+<li><a href="#p9--security-at-the-trust-boundary"
+id="toc-p9--security-at-the-trust-boundary">P9 · Security at the trust
+boundary</a></li>
+<li><a href="#p10--maintenance-type-debt-or-defect"
+id="toc-p10--maintenance-type-debt-or-defect">P10 · Maintenance type,
+debt or defect?</a></li>
+<li><a href="#p11--release-readiness"
+id="toc-p11--release-readiness">P11 · Release readiness</a></li>
+<li><a href="#p12--quality-grab-bag" id="toc-p12--quality-grab-bag">P12
+· Quality grab-bag</a></li>
+</ul></li>
+<li><a href="#suthep--git" id="toc-suthep--git">Suthep · Git</a>
+<ul>
+<li><a href="#gradebook" id="toc-gradebook">GradeBook</a></li>
+<li><a href="#g1--before-and-after-fetch"
+id="toc-g1--before-and-after-fetch">G1 · Before and after fetch</a></li>
+<li><a href="#g2--merge-a-divergent-sprint-branch-and-publish"
+id="toc-g2--merge-a-divergent-sprint-branch-and-publish">G2 · Merge a
+divergent sprint branch and publish</a></li>
+<li><a href="#g3--reading-the-divergent-history"
+id="toc-g3--reading-the-divergent-history">G3 · Reading the divergent
+history</a></li>
+<li><a href="#g4--resolve-a-conflict-and-finish-the-merge"
+id="toc-g4--resolve-a-conflict-and-finish-the-merge">G4 · Resolve a
+conflict and finish the merge</a></li>
+<li><a href="#g5--ship-one-fix-without-the-unfinished-work"
+id="toc-g5--ship-one-fix-without-the-unfinished-work">G5 · Ship one fix
+without the unfinished work</a></li>
+<li><a href="#g6--undo-a-published-commit-safely"
+id="toc-g6--undo-a-published-commit-safely">G6 · Undo a published commit
+safely</a></li>
+</ul></li>
+<li><a href="#suthep--deploy-uat-metrics-review"
+id="toc-suthep--deploy-uat-metrics-review">Suthep · Deploy, UAT,
+metrics, review</a>
+<ul>
+<li><a href="#scenario-clubhub" id="toc-scenario-clubhub">Scenario:
+ClubHub</a></li>
+<li><a href="#j1--place-clubhub-on-gcp"
+id="toc-j1--place-clubhub-on-gcp">J1 · Place ClubHub on GCP</a></li>
+<li><a href="#j2--persistence-and-the-503"
+id="toc-j2--persistence-and-the-503">J2 · Persistence and the
+503</a></li>
+<li><a href="#j3--release-identifiers-and-checks"
+id="toc-j3--release-identifiers-and-checks">J3 · Release identifiers and
+checks</a></li>
+<li><a href="#j4--independent-uat-categories-and-triage"
+id="toc-j4--independent-uat-categories-and-triage">J4 · Independent UAT:
+categories and triage</a></li>
+<li><a href="#j5--requirement-change-red--green-and-retests"
+id="toc-j5--requirement-change-red--green-and-retests">J5 · Requirement
+change: RED → GREEN and retests</a></li>
+<li><a href="#j6--metrics-detective" id="toc-j6--metrics-detective">J6 ·
+Metrics detective</a></li>
+<li><a href="#j7--review-the-ai-generated-pr"
+id="toc-j7--review-the-ai-generated-pr">J7 · Review the AI-generated
+PR</a></li>
+</ul></li>
+<li><a href="#theory-drill" id="toc-theory-drill">Theory drill</a>
+<ul>
+<li><a href="#d1" id="toc-d1">D1</a></li>
+<li><a href="#d2" id="toc-d2">D2</a></li>
+<li><a href="#d3" id="toc-d3">D3</a></li>
+<li><a href="#d4" id="toc-d4">D4</a></li>
+<li><a href="#d5" id="toc-d5">D5</a></li>
+<li><a href="#d6" id="toc-d6">D6</a></li>
+<li><a href="#d7" id="toc-d7">D7</a></li>
+<li><a href="#d8" id="toc-d8">D8</a></li>
+<li><a href="#d9" id="toc-d9">D9</a></li>
+<li><a href="#d10" id="toc-d10">D10</a></li>
+<li><a href="#d11" id="toc-d11">D11</a></li>
+<li><a href="#d12" id="toc-d12">D12</a></li>
+<li><a href="#d13" id="toc-d13">D13</a></li>
+<li><a href="#d14" id="toc-d14">D14</a></li>
+<li><a href="#d15" id="toc-d15">D15</a></li>
+<li><a href="#d16" id="toc-d16">D16</a></li>
+</ul></li>
+<li><a href="#results-tab-static-snapshot"
+id="toc-results-tab-static-snapshot">Results tab (static
+snapshot)</a></li>
+<li><a href="#transfer-note-for-gemini"
+id="toc-transfer-note-for-gemini">Transfer note for Gemini</a>
+<ul>
+<li><a href="#suggested-gemini-prompt"
+id="toc-suggested-gemini-prompt">Suggested Gemini prompt</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="cpe334-final-mock">CPE334 Final Mock</h1>
+<p>Static transcript of the user-created Claude artifact, prepared for
+sharing with another study assistant.</p>
+<ul>
+<li><strong>Original artifact:</strong> <a
+href="https://claude.ai/artifact/CXXxNQWjAgvjkVtgn83n4W">https://claude.ai/artifact/CXXxNQWjAgvjkVtgn83n4W</a></li>
+<li><strong>Captured:</strong> 6 December 2026</li>
+<li><strong>Original page notice:</strong>
+“เนื้อหาสร้างขึ้นโดยผู้ใช้และยังไม่ได้รับการยืนยัน” (content created by a user and not
+verified)</li>
+<li><strong>Purpose:</strong> transfer the visible practice questions
+and their section structure. This is not an official examination or an
+official final-exam blueprint.</li>
+</ul>
+<h2 id="reading-this-transcript">Reading this transcript</h2>
+<p>The page is an interactive quiz. This static transcript preserves the
+visible tab order, question numbers, question wording, scenarios,
+choices, answer labels, Git prompts and the visible Results summary. It
+does not reproduce the page’s scoring engine, answer validation, hidden
+model answers or interactive Git sandbox. Git command fields and the G4
+conflict editor are represented as text. The score weights shown for
+Piyanit and Suthep are the artifact author’s own weights; they were not
+announced as official exam weights.</p>
+<p>The source page says the three Santawat tabs follow the Lecture 14
+sample’s 40-point structure: 1.1 (5), 1.2 (10), 2.1 (10), 3.1 (5), 3.2
+(5), and 3.3 (5). Treat that as a statement made by the artifact, not
+independent confirmation. The artifact’s displayed scored sections add
+to 166 points; the Theory drill has 16 additional unscored
+questions.</p>
+<h2 id="original-tab-order">Original tab order</h2>
+<ol type="1">
+<li>Santawat · 1 Architectures</li>
+<li>Santawat · 2 Scaling</li>
+<li>Santawat · 3 Workflow &amp; DevOps</li>
+<li>Piyanit · Quality</li>
+<li>Suthep · Git</li>
+<li>Suthep · Deploy, UAT, metrics, review</li>
+<li>Theory drill</li>
+<li>Results</li>
+</ol>
+<hr />
+<h2 id="santawat--1-architectures">Santawat · 1 Architectures</h2>
+<p><strong>Displayed section score:</strong> 15 points.</p>
+<blockquote>
+<p>Same shape as the L14 sample: 1.1 one letter per system, 1.2 Yes/No
+plus the fact that makes the proposal unsuitable. Letters may repeat or
+go unused.</p>
+</blockquote>
+<h3 id="architecture-letters">Architecture letters</h3>
+<p>A — Monolithic · B — Microservices · C — Service-oriented
+architecture (SOA) · D — Serverless · E — Peer-to-peer · F —
+Event-driven</p>
+<h3 id="11-matching-systems-to-architectures">1.1 Matching systems to
+architectures</h3>
+<p><strong>Displayed score:</strong> 5 points. For each system, choose
+the letter of the architecture that best suits it. A letter may be used
+more than once, or not at all.</p>
+<table>
+<thead>
+<tr>
+<th>System and facts</th>
+<th>Letter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Festival lost-and-found. During a three-day music festival on a
+field with no internet connection, visitors’ phones share photos of
+found items directly with nearby phones. The organisers insist there be
+no central server whose failure would stop the sharing.</td>
+<td>Choose A–F</td>
+</tr>
+<tr>
+<td>2 · University back-office integration. Registration, finance and
+the library already run separate systems from three vendors, one of them
+15 years old. The university wants each system’s functions exposed as
+reusable services that several new portals call through a shared service
+bus.</td>
+<td>Choose A–F</td>
+</tr>
+<tr>
+<td>3 · Smart greenhouse. 300 soil sensors publish a reading every
+minute. When moisture drops below a threshold, the irrigation
+controller, a live dashboard and a farmer-alert service must each react
+independently and asynchronously.</td>
+<td>Choose A–F</td>
+</tr>
+<tr>
+<td>4 · City food-delivery platform. Separate teams own ordering,
+payments, rider tracking and restaurant menus and release on their own
+schedules. Rider tracking must scale ten-fold at lunch while menus
+barely change.</td>
+<td>Choose A–F</td>
+</tr>
+<tr>
+<td>5 · Thesis-format checker. A PDF is uploaded a few times a week,
+except in the last week of term when several thousand arrive. Each check
+finishes in about 3 seconds. The department wants to pay only per check
+and is happy to use one cloud provider.</td>
+<td>Choose A–F</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-checking-proposals">1.2 Checking proposals</h3>
+<p><strong>Displayed score:</strong> 10 points. For each proposal,
+choose Yes if it suits the system and No if it does not. If No, choose
+the fact about the system that makes it unsuitable; if Yes, choose “—
+(it suits)”.</p>
+<table>
+<thead>
+<tr>
+<th>System and facts → proposed architecture</th>
+<th>Suits?</th>
+<th>If No: the deciding fact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Lecture-video transcoder: every night about 30 two-hour
+recordings are converted; each conversion keeps a CPU busy for about 45
+minutes. → Serverless</td>
+<td>Yes / No</td>
+<td>— (it suits) / About 30 jobs run every night / Each job runs ~45
+minutes of heavy CPU / The files are lecture recordings</td>
+</tr>
+<tr>
+<td>2 · Photography club site: one student builds and maintains it for
+~200 members; simple pages and a member list; runs on the faculty’s
+server. → Monolithic</td>
+<td>Yes / No</td>
+<td>— (it suits) / Only one student maintains it / It has ~200 members /
+It runs on the faculty’s server</td>
+</tr>
+<tr>
+<td>3 · Exam-seat lookup: one small team, one database, a single
+faculty’s ~500 students; every lookup must reply within 50 ms. →
+SOA</td>
+<td>Yes / No</td>
+<td>— (it suits) / Replies must arrive within 50 ms (low latency) / It
+serves ~500 students / One small, single system: the bus overhead
+outweighs any reuse</td>
+</tr>
+<tr>
+<td>4 · Medicine ledger shared by five hospitals: before every dispense,
+all nodes must show exactly the same stock count. → Peer-to-peer</td>
+<td>Yes / No</td>
+<td>— (it suits) / Five hospitals take part / Every node must show
+exactly the same count (strict consistency) / It records medicines</td>
+</tr>
+<tr>
+<td>5 · National tax-filing portal: nine teams own filing, refunds,
+payments and identity and release independently; filing traffic peaks
+50× in the final week while the other parts stay flat. →
+Microservices</td>
+<td>Yes / No</td>
+<td>— (it suits) / Nine teams own separate features / Filing peaks 50×
+in the final week / It is a national service</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="santawat--2-scaling">Santawat · 2 Scaling</h2>
+<p><strong>Displayed section score:</strong> 10 points.</p>
+<blockquote>
+<p>Tick every change that removes the problem. A row may need more than
+one tick. Each row scores only if the whole row is right, the way a
+marker would read it.</p>
+</blockquote>
+<h3 id="regiq">RegiQ</h3>
+<p>RegiQ is the university’s course-registration web application: a load
+balancer in front of the web servers, one PostgreSQL primary, and an
+SMTP server for emails.</p>
+<h3 id="21-fixing-regiqs-problems">2.1 Fixing RegiQ’s problems</h3>
+<p>For each problem, tick every applicable change from: <strong>More web
+servers · Shared session store · Read replicas · Cache · CDN · Message
+queue</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Changes to select</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · At 08:00 on registration day both web servers sit at 100% CPU
+rendering pages and requests time out. The database runs at 20%
+CPU.</td>
+<td>Select every applicable change</td>
+</tr>
+<tr>
+<td>2 · Students’ selected-course carts empty whenever the load balancer
+sends their next request to a different web server.</td>
+<td>Select every applicable change</td>
+</tr>
+<tr>
+<td>3 · The PostgreSQL primary is at 95% CPU. 90% of its queries read
+the same course catalogue, which changes once a term. Web servers are at
+30%.</td>
+<td>Select every applicable change</td>
+</tr>
+<tr>
+<td>4 · Students abroad wait 8 seconds for the timetable page’s images,
+fonts and JavaScript; API calls answer in 150 ms.</td>
+<td>Select every applicable change</td>
+</tr>
+<tr>
+<td>5 · Pressing “Confirm” takes 25 seconds because the server builds a
+PDF timetable and emails it before replying; when the SMTP server is
+down the confirmation is lost.</td>
+<td>Select every applicable change</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="santawat--3-workflow--devops">Santawat · 3 Workflow &amp;
+DevOps</h2>
+<p><strong>Displayed section score:</strong> 15 points.</p>
+<blockquote>
+<p>3.1 workflow + deciding fact · 3.2 concept letter · 3.3 check letter.
+S and T are in the 3.3 box on purpose.</p>
+</blockquote>
+<h3 id="letters">Letters</h3>
+<p><strong>3.2 concepts:</strong> A — Container orchestration (e.g.
+Kubernetes) · B — Infrastructure as Code · C — Continuous Integration ·
+D — Continuous Delivery · E — Continuous Deployment</p>
+<p><strong>3.3 checks:</strong> K — Linter · L — Unit tests · M — Code
+coverage report · N — Code quality metrics · O — Dependency security
+scanner · R — Secret scanning · S — Feature flag · T — Load balancer
+health check</p>
+<h3 id="31-matching-teams-to-workflows">3.1 Matching teams to
+workflows</h3>
+<p>For each team, choose <strong>GitFlow</strong>, <strong>GitHub
+Flow</strong> or <strong>TBD</strong>, then choose the fact that decides
+it.</p>
+<table>
+<thead>
+<tr>
+<th>Team and facts</th>
+<th>Workflow</th>
+<th>Reason: the fact that decides it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Firmware for lab oscilloscopes. Versions 2.x and 3.x are both in
+the field and both still receive patches; every release must pass a QA
+sign-off before it ships.</td>
+<td>GitFlow / GitHub Flow / TBD</td>
+<td>Firmware runs on oscilloscopes / Two versions are maintained and
+each release needs sign-off / The team writes C code / Patches are
+small</td>
+</tr>
+<tr>
+<td>2 · Eight experienced engineers run one SaaS dashboard (one
+version). Everyone merges into main several times a day; half-built
+features ship hidden behind feature flags; a 4-minute test suite has
+high coverage.</td>
+<td>GitFlow / GitHub Flow / TBD</td>
+<td>Many small merges a day with feature flags hiding unfinished work /
+They have eight engineers / It is a dashboard / The test suite takes 4
+minutes</td>
+</tr>
+<tr>
+<td>3 · Four students run the club website (one version). Each change
+gets a branch for about a day, a reviewed pull request and CI, and is
+deployed right after the merge. They do not use feature flags.</td>
+<td>GitFlow / GitHub Flow / TBD</td>
+<td>Four students / Short-lived branches, reviewed PRs, deploy after
+each merge / It is a club website / They use CI</td>
+</tr>
+<tr>
+<td>4 · A desktop accounting product is sold as yearly editions; the
+2025 and 2026 editions are both supported; each edition is stabilised on
+a release branch for a month before launch.</td>
+<td>GitFlow / GitHub Flow / TBD</td>
+<td>It is accounting software / Two editions are supported, with
+scheduled release stabilisation / It runs on desktops / A release takes
+a month</td>
+</tr>
+<tr>
+<td>5 · A food-ordering start-up (one web version) deploys about 20
+times a day; developers commit straight to trunk, using toggles to hide
+screens that are not finished.</td>
+<td>GitFlow / GitHub Flow / TBD</td>
+<td>It is a start-up / Commits go straight to trunk with toggles hiding
+unfinished screens / It sells food / 20 deployments a day</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-identifying-the-concept">3.2 Identifying the concept</h3>
+<p>Choose one concept letter (A–E) for each situation.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Concept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · At 02:00 one container of the payment API crashes. A replacement
+starts automatically and traffic goes only to the containers that pass
+their health checks.</td>
+<td>A–E</td>
+</tr>
+<tr>
+<td>2 · Every pull request triggers a workflow that installs
+dependencies, builds and runs 400 tests; the merge button stays blocked
+until the run passes.</td>
+<td>A–E</td>
+</tr>
+<tr>
+<td>3 · After each merge to main the pipeline deploys the build to
+staging automatically. A release manager presses “Promote” to send that
+same build to production.</td>
+<td>A–E</td>
+</tr>
+<tr>
+<td>4 · A Terraform file in the repository describes a network, two
+virtual machines and a Cloud SQL instance; running it creates an
+identical environment in a new region.</td>
+<td>A–E</td>
+</tr>
+<tr>
+<td>5 · Every commit that passes all pipeline stages reaches customers
+within 15 minutes. Nobody approves the release.</td>
+<td>A–E</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-pipeline-checks">3.3 Pipeline checks</h3>
+<p>Choose one check letter (K, L, M, N, O, R, S or T) for each
+pull-request problem.</p>
+<table>
+<thead>
+<tr>
+<th>Problem in the pull request</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · The PR upgrades to a version of an XML-parsing library that a
+public CVE lists as allowing remote code execution.</td>
+<td>K / L / M / N / O / R / S / T</td>
+</tr>
+<tr>
+<td>2 · A committed .env file contains STRIPE_SECRET_KEY=sk_live_…</td>
+<td>K / L / M / N / O / R / S / T</td>
+</tr>
+<tr>
+<td>3 · The developer added a 40-line discount calculation, and none of
+the existing tests execute it.</td>
+<td>K / L / M / N / O / R / S / T</td>
+</tr>
+<tr>
+<td>4 · The same 25-line validation block has been copy-pasted into four
+controllers.</td>
+<td>K / L / M / N / O / R / S / T</td>
+</tr>
+<tr>
+<td>5 · The PR contains unused imports, inconsistent indentation and
+snake_case variable names in a camelCase codebase.</td>
+<td>K / L / M / N / O / R / S / T</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="piyanit--quality">Piyanit · Quality</h2>
+<p><strong>Displayed section score:</strong> 56 points. The artifact
+describes these as all seven L12 topics: testing techniques, UX and
+accessibility, security, defects and risk, code quality and debt,
+release readiness, and maintenance.</p>
+<h3 id="scenario-shelfshare">Scenario: ShelfShare</h3>
+<p>ShelfShare is the faculty’s book-lending web app (React UI → Express
+API → Prisma → PostgreSQL). Members borrow books; librarians approve
+requests and record returns.</p>
+<ul>
+<li>A member may borrow for 1 to 14 days.</li>
+<li>A request goes Requested → Approved → Borrowed → Returned; a member
+may cancel while Requested or Approved; Returned and Cancelled are
+terminal.</li>
+<li>Only signed-in members may request; the book must be available.</li>
+</ul>
+<h3 id="p1--equivalence-partitions-and-boundaries">P1 · Equivalence
+partitions and boundaries</h3>
+<p><strong>Displayed score:</strong> 5 points. Rule: a member may borrow
+a book for 1 to 14 days (whole days). For each test value, choose the
+expected result and the reason it is in the test set.</p>
+<table>
+<thead>
+<tr>
+<th>Loan length</th>
+<th>Expected</th>
+<th>Why this value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 days</td>
+<td>Accept / Reject</td>
+<td>Below the minimum / Minimum boundary / Just above the minimum / Just
+below the maximum / Maximum boundary / Above the maximum /
+Valid-partition representative</td>
+</tr>
+<tr>
+<td>1 day</td>
+<td>Accept / Reject</td>
+<td>Below the minimum / Minimum boundary / Just above the minimum / Just
+below the maximum / Maximum boundary / Above the maximum /
+Valid-partition representative</td>
+</tr>
+<tr>
+<td>7 days</td>
+<td>Accept / Reject</td>
+<td>Below the minimum / Minimum boundary / Just above the minimum / Just
+below the maximum / Maximum boundary / Above the maximum /
+Valid-partition representative</td>
+</tr>
+<tr>
+<td>14 days</td>
+<td>Accept / Reject</td>
+<td>Below the minimum / Minimum boundary / Just above the minimum / Just
+below the maximum / Maximum boundary / Above the maximum /
+Valid-partition representative</td>
+</tr>
+<tr>
+<td>15 days</td>
+<td>Accept / Reject</td>
+<td>Below the minimum / Minimum boundary / Just above the minimum / Just
+below the maximum / Maximum boundary / Above the maximum /
+Valid-partition representative</td>
+</tr>
+</tbody>
+</table>
+<p>How many equivalence partitions does this rule define for whole-day
+input? <strong>1 / 2 / 3 / 6</strong></p>
+<h3 id="p2--decision-table-for-a-borrow-request">P2 · Decision table for
+a borrow request</h3>
+<p><strong>Displayed score:</strong> 4 points. The API checks in this
+order: signed in? → member role? → book available? Fill in the expected
+response. “—” means the value does not matter for that rule.</p>
+<table>
+<thead>
+<tr>
+<th>Signed in · member · available</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No · — · —</td>
+<td>201 Created / 400 Bad Request / 401 Unauthorized / 403 Forbidden /
+409 Conflict</td>
+</tr>
+<tr>
+<td>Yes · No (librarian account) · —</td>
+<td>201 Created / 400 Bad Request / 401 Unauthorized / 403 Forbidden /
+409 Conflict</td>
+</tr>
+<tr>
+<td>Yes · Yes · No</td>
+<td>201 Created / 400 Bad Request / 401 Unauthorized / 403 Forbidden /
+409 Conflict</td>
+</tr>
+<tr>
+<td>Yes · Yes · Yes</td>
+<td>201 Created / 400 Bad Request / 401 Unauthorized / 403 Forbidden /
+409 Conflict</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p3--state-transitions">P3 · State transitions</h3>
+<p><strong>Displayed score:</strong> 5 points.</p>
+<table>
+<thead>
+<tr>
+<th>Current state · action</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requested · librarian approves</td>
+<td>→ Approved / → Borrowed / → Returned / → Cancelled / Reject, state
+unchanged</td>
+</tr>
+<tr>
+<td>Approved · member cancels</td>
+<td>→ Approved / → Borrowed / → Returned / → Cancelled / Reject, state
+unchanged</td>
+</tr>
+<tr>
+<td>Borrowed · member cancels</td>
+<td>→ Approved / → Borrowed / → Returned / → Cancelled / Reject, state
+unchanged</td>
+</tr>
+<tr>
+<td>Borrowed · librarian records return</td>
+<td>→ Approved / → Borrowed / → Returned / → Cancelled / Reject, state
+unchanged</td>
+</tr>
+<tr>
+<td>Cancelled · librarian approves</td>
+<td>→ Approved / → Borrowed / → Returned / → Cancelled / Reject, state
+unchanged</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p4--statement-vs-branch-coverage">P4 · Statement vs branch
+coverage</h3>
+<p><strong>Displayed score:</strong> 4 points.</p>
+<pre><code>function lateFee(days, isMember) {
+  let fee = 0;
+  if (days &gt; 14 || !isMember) fee = 20;
+  return fee;
+}</code></pre>
+<ol type="1">
+<li>Which single test gives 100% statement coverage?
+<ul>
+<li>lateFee(3, true)</li>
+<li>lateFee(20, true)</li>
+<li>lateFee(14, true)</li>
+<li>No single test can</li>
+</ul></li>
+<li>What is the smallest number of tests for 100% branch coverage of the
+if?
+<ul>
+<li>1 / 2 / 3 / 4</li>
+</ul></li>
+<li>A teammate’s test calls lateFee(20, true) and asserts nothing.
+Coverage shows 100% of statements. What can you conclude?
+<ul>
+<li>The fee calculation is verified</li>
+<li>Every line ran, but nothing shows the result is correct</li>
+<li>Branch coverage is also 100%</li>
+<li>The test is flaky</li>
+</ul></li>
+</ol>
+<h3 id="p5--level-type-or-technique">P5 · Level, type or technique?</h3>
+<p><strong>Displayed score:</strong> 6 points.</p>
+<p>Choose a <strong>test level</strong> for the first three rows:</p>
+<table>
+<thead>
+<tr>
+<th>What the team does</th>
+<th>Test level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Calls isOverdue(dueDate, today) with fixed dates; no database or
+clock.</td>
+<td>Unit / Integration / System (E2E) / Acceptance</td>
+</tr>
+<tr>
+<td>POSTs a borrow request to the API and checks the row is saved
+through Prisma in a test PostgreSQL.</td>
+<td>Unit / Integration / System (E2E) / Acceptance</td>
+</tr>
+<tr>
+<td>Librarians try realistic lending tasks and confirm it follows the
+library’s policy.</td>
+<td>Unit / Integration / System (E2E) / Acceptance</td>
+</tr>
+</tbody>
+</table>
+<p>Choose a <strong>test type</strong> for the next three rows:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Test type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After a deploy, open the home page, log in and load one book page:
+just enough to continue testing.</td>
+<td>Functional / Usability / Security / Performance / Smoke /
+Regression</td>
+</tr>
+<tr>
+<td>Re-run the whole booking suite after renaming a shared date
+helper.</td>
+<td>Functional / Usability / Security / Performance / Smoke /
+Regression</td>
+</tr>
+<tr>
+<td>Send title=' OR 1=1 -- to the search endpoint.</td>
+<td>Functional / Usability / Security / Performance / Smoke /
+Regression</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p6--severity-vs-priority">P6 · Severity vs priority</h3>
+<p><strong>Displayed score:</strong> 4 points. Choose High or Low for
+severity and priority.</p>
+<table>
+<thead>
+<tr>
+<th>Defect</th>
+<th>Severity</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two members can borrow the same physical copy at once.</td>
+<td>High / Low</td>
+<td>High / Low</td>
+</tr>
+<tr>
+<td>The annual stock-take export crashes; it is used only in May (now
+November).</td>
+<td>High / Low</td>
+<td>High / Low</td>
+</tr>
+<tr>
+<td>The homepage banner for tomorrow’s book fair shows the wrong
+date.</td>
+<td>High / Low</td>
+<td>High / Low</td>
+</tr>
+<tr>
+<td>The “Return” button is 2 px off-centre on the history page.</td>
+<td>High / Low</td>
+<td>High / Low</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p7--is-this-bug-report-usable">P7 · Is this bug report
+usable?</h3>
+<p><strong>Displayed score:</strong> 3 points.</p>
+<blockquote>
+<p>Title: Borrowing broken Description: It doesn't work when I try it.
+Please fix ASAP.</p>
+</blockquote>
+<p>Which fields must be added so a developer can reproduce and later
+verify it? Choose all that apply:</p>
+<ul>
+<li>Environment / build (e.g. staging, 2.3.0-rc1, member account)</li>
+<li>Preconditions (book #42 already Borrowed)</li>
+<li>Exact reproduction steps</li>
+<li>Expected vs actual result</li>
+<li>Evidence: screenshot, request ID, sanitised logs</li>
+<li>The developer who probably caused it</li>
+<li>The reporter’s password so the dev can log in</li>
+</ul>
+<h3 id="p8--ux-consistency-and-accessibility">P8 · UX, consistency and
+accessibility</h3>
+<p><strong>Displayed score:</strong> 5 points.</p>
+<p>The borrow form shows “Error!” in red when the end date is before the
+start date, then clears every field. Which changes are improvements?
+Choose all that apply:</p>
+<ul>
+<li>Say in words what is wrong: “Return date must be after the borrow
+date.”</li>
+<li>Keep the values the user already entered</li>
+<li>Mark the error only with a red border</li>
+<li>Put a visible label on each field instead of a placeholder-only
+“DD/MM”</li>
+<li>Disable keyboard navigation to stop accidental submits</li>
+</ul>
+<p>For each observation, choose a consistency type:</p>
+<table>
+<thead>
+<tr>
+<th>Observation</th>
+<th>Consistency type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The “Save” button is blue on the profile page but green on the
+request page.</td>
+<td>Visual / Behavioural / Logical / External</td>
+</tr>
+<tr>
+<td>Pressing Enter submits the search form but clears the request
+form.</td>
+<td>Visual / Behavioural / Logical / External</td>
+</tr>
+<tr>
+<td>The logout link sits under “Book categories” instead of the account
+menu.</td>
+<td>Visual / Behavioural / Logical / External</td>
+</tr>
+<tr>
+<td>The shopping-cart icon means “saved books”, unlike every other
+site.</td>
+<td>Visual / Behavioural / Logical / External</td>
+</tr>
+</tbody>
+</table>
+<p>Jakob’s Law says…</p>
+<ul>
+<li>Users spend most time on other sites, so they expect yours to work
+the same way</li>
+<li>The time to choose grows with the number of choices</li>
+<li>Every interface needs a loading state</li>
+<li>Accessibility must follow WCAG 2.2</li>
+</ul>
+<h3 id="p9--security-at-the-trust-boundary">P9 · Security at the trust
+boundary</h3>
+<p>The UI hides the “Approve” button from members. A member sends POST
+/requests/42/approve directly and it succeeds. What is the fix?</p>
+<ul>
+<li>Hide the button with CSS as well</li>
+<li>Check the librarian role on the server for that endpoint and add a
+403 API test</li>
+<li>Rename the endpoint so it is hard to guess</li>
+<li>Show a warning dialog in the UI</li>
+</ul>
+<p>Which belong on a security checklist for ShelfShare? Choose all that
+apply:</p>
+<ul>
+<li>Passwords stored with a slow salted hash</li>
+<li>Parameterised queries / ORM instead of string-built SQL</li>
+<li>Error pages show the full stack trace to help users report bugs</li>
+<li>Database password kept in Git so every developer has it</li>
+<li>Members can only view their own requests (ownership check)</li>
+</ul>
+<h3 id="p10--maintenance-type-debt-or-defect">P10 · Maintenance type,
+debt or defect?</h3>
+<p><strong>Displayed score:</strong> 6 points.</p>
+<p>Choose a maintenance type:</p>
+<table>
+<thead>
+<tr>
+<th>Change after release</th>
+<th>Maintenance type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fix: returned books still show as Borrowed.</td>
+<td>Corrective / Adaptive / Perfective / Preventive</td>
+</tr>
+<tr>
+<td>The university moves to a new single-sign-on provider; update the
+login integration.</td>
+<td>Corrective / Adaptive / Perfective / Preventive</td>
+</tr>
+<tr>
+<td>Add a “reserve next copy” feature the librarians asked for.</td>
+<td>Corrective / Adaptive / Perfective / Preventive</td>
+</tr>
+<tr>
+<td>Extract the loan-length validation duplicated in three routes into
+one function and add tests.</td>
+<td>Corrective / Adaptive / Perfective / Preventive</td>
+</tr>
+</tbody>
+</table>
+<p>Choose a finding label:</p>
+<table>
+<thead>
+<tr>
+<th>Finding before release</th>
+<th>Label</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member B can open member A’s borrowing history (violates an accepted
+requirement).</td>
+<td>Defect / Technical debt / Unfinished feature</td>
+</tr>
+<tr>
+<td>Fine calculation is copied in two services; works today, but changes
+must be made twice.</td>
+<td>Defect / Technical debt / Unfinished feature</td>
+</tr>
+<tr>
+<td>The required librarian-approval step was never built.</td>
+<td>Defect / Technical debt / Unfinished feature</td>
+</tr>
+<tr>
+<td>Fines are computed with a hard-coded 5 instead of DAILY_FINE;
+correct today.</td>
+<td>Defect / Technical debt / Unfinished feature</td>
+</tr>
+</tbody>
+</table>
+<h3 id="p11--release-readiness">P11 · Release readiness</h3>
+<p><strong>Displayed score:</strong> 5 points.</p>
+<p>The team says ShelfShare 2.0 is ready because CI is green. What else
+should a defensible release gate show? Choose all that apply:</p>
+<ul>
+<li>Acceptance criteria met and UAT feedback reviewed</li>
+<li>Release notes, deployment and rollback instructions</li>
+<li>Role enforcement and safe error messages verified</li>
+<li>The number of lines of code added this sprint</li>
+<li>Regression and critical-flow test evidence on the release
+candidate</li>
+</ul>
+<p>An hour after deploying, a critical security test fails in
+production. What comes first?</p>
+<ul>
+<li>Write the release notes for 2.1</li>
+<li>Assess impact, notify stakeholders, roll back (or disable the
+feature) and validate recovery</li>
+<li>Delete the failing test so monitoring is green</li>
+<li>Wait for the next sprint to fix it</li>
+</ul>
+<h3 id="p12--quality-grab-bag">P12 · Quality grab-bag</h3>
+<p><strong>Displayed score:</strong> 5 points.</p>
+<p>Choose verification or validation:</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The API rejects a return date earlier than the borrow date, as the
+SRS specifies.</td>
+<td>Verification / Validation</td>
+</tr>
+<tr>
+<td>Members actually find and borrow a book without asking a librarian
+for help.</td>
+<td>Verification / Validation</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>A test passes on Monday, fails on Tuesday and passes on Wednesday
+with no code change. Likely cause?
+<ul>
+<li>It is a regression test</li>
+<li>Shared test data or timing makes it flaky</li>
+<li>Its coverage is too high</li>
+<li>It uses equivalence partitioning</li>
+</ul></li>
+<li>Turning nested if/else into guard clauses without changing behaviour
+is…
+<ul>
+<li>Refactoring</li>
+<li>Perfective maintenance adding a feature</li>
+<li>Technical debt</li>
+<li>Exploratory testing</li>
+</ul></li>
+<li>“Two members click Borrow on the last copy at the same instant” is a
+test idea from…
+<ul>
+<li>Error guessing</li>
+<li>Statement coverage</li>
+<li>Boundary value analysis</li>
+<li>Smoke testing</li>
+</ul></li>
+</ol>
+<hr />
+<h2 id="suthep--git">Suthep · Git</h2>
+<p><strong>Displayed section score:</strong> 25 points.</p>
+<blockquote>
+<p>Fetch/pull, merging, conflict resolution, commit graphs, pushing,
+plus cherry-pick and revert. The sandboxes grade the graph you end up
+with and the commands you used. Stage files by name.</p>
+</blockquote>
+<h3 id="gradebook">GradeBook</h3>
+<p>GradeBook is a Python command-line app. main is the approved release,
+sprint_2_staging is the sprint integration branch. Graphs are drawn from
+one developer’s PC; origin/* is that PC’s last-fetched view of
+GitHub.</p>
+<h3 id="g1--before-and-after-fetch">G1 · Before and after fetch</h3>
+<p><strong>Displayed score:</strong> 4 points.</p>
+<p>Ploy branched feature/export from C and committed D (not pushed).
+Meanwhile a teammate pushed E onto GitHub’s main (E’s parent is C).
+Ploy’s PC before fetching:</p>
+<pre><code>A — B — C — D   HEAD → feature/export
+        ↑
+  main, origin/main → C</code></pre>
+<p>The graph above shows Ploy’s local history. E is on GitHub’s main but
+has not yet been fetched.</p>
+<p>Ploy runs git fetch origin. Where does each reference point now?</p>
+<table>
+<thead>
+<tr>
+<th>Reference on Ploy’s PC</th>
+<th>Commit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>main</td>
+<td>A / B / C / D / E</td>
+</tr>
+<tr>
+<td>feature/export</td>
+<td>A / B / C / D / E</td>
+</tr>
+<tr>
+<td>origin/main</td>
+<td>A / B / C / D / E</td>
+</tr>
+<tr>
+<td>HEAD</td>
+<td>A / B / C / D / E</td>
+</tr>
+<tr>
+<td>Is E now in Ploy’s local graph?</td>
+<td>Yes / No</td>
+</tr>
+</tbody>
+</table>
+<p>Ploy then runs git switch main and git merge origin/main. What
+happens?</p>
+<ul>
+<li>Three-way merge: new commit with parents C and E</li>
+<li>Fast-forward: main moves from C to E, no new commit</li>
+<li>Conflict, because D and E diverge</li>
+<li>Nothing: fetch already merged E into main</li>
+</ul>
+<h3 id="g2--merge-a-divergent-sprint-branch-and-publish">G2 · Merge a
+divergent sprint branch and publish</h3>
+<p><strong>Displayed score:</strong> 4 points.</p>
+<p>A teammate pushed D to GitHub’s sprint_2_staging. You committed E
+locally on the same branch. D and E change different files. You have not
+fetched. Bring D in, keep E, and publish. Use the next free letter (F)
+for any new commit.</p>
+<pre><code>A — B — C — E   HEAD → sprint_2_staging
+        ↑
+  main, origin/main, origin/sprint_2_staging → C</code></pre>
+<p>Type a git command and press Enter. Lines starting with # are editor
+actions. Try: git status. The original interactive page provides an
+answer-check button and a model-answer button.</p>
+<p>The sandbox supports switch, add, commit, merge (--ff-only, --abort),
+fetch, pull, push, status, log, cherry-pick and revert. Lines starting
+with # are editor actions.</p>
+<h3 id="g3--reading-the-divergent-history">G3 · Reading the divergent
+history</h3>
+<p><strong>Displayed score:</strong> 3 points. Same situation as G2,
+right after git fetch origin and before any merge.</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>git fetch origin merged D into local sprint_2_staging.</td>
+<td>True / False</td>
+</tr>
+<tr>
+<td>git merge --ff-only origin/sprint_2_staging will succeed.</td>
+<td>True / False</td>
+</tr>
+<tr>
+<td>A normal merge creates a merge commit even with no file
+conflict.</td>
+<td>True / False</td>
+</tr>
+<tr>
+<td>After merging but before pushing, origin/sprint_2_staging points
+to…</td>
+<td>C / D / E / F</td>
+</tr>
+<tr>
+<td>After pushing, origin/sprint_2_staging points to…</td>
+<td>C / D / E / F</td>
+</tr>
+<tr>
+<td>git pull origin sprint_2_staging (instead of fetch + merge) would
+have produced…</td>
+<td>the same merge commit F / a fast-forward to D / nothing, pull only
+downloads</td>
+</tr>
+</tbody>
+</table>
+<h3 id="g4--resolve-a-conflict-and-finish-the-merge">G4 · Resolve a
+conflict and finish the merge</h3>
+<p><strong>Displayed score:</strong> 7 points.</p>
+<p>Alternative to G2: this time D and E both inserted a comment above
+round_score in grade_calc.py. The team wants to keep both comments. Run
+the merge in the sandbox, fix the file in the editor, then finish and
+publish.</p>
+<p>The initial graph shown is the same as G2: local E is based on C; the
+local main and origin refs point to C before the sandbox commands are
+entered.</p>
+<p>In the conflict, which comment came from the branch you have checked
+out?</p>
+<ul>
+<li>“Round half up, so 49.5 becomes 50.” (between
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD and =======)</li>
+<li>“Scores are rounded before letter grades are assigned.” (between
+======= and &gt;&gt;&gt;&gt;&gt;&gt;&gt;)</li>
+<li>Neither: HEAD means GitHub</li>
+<li>Both came from origin</li>
+</ul>
+<p>GRADE_CALC.PY (EDIT IT: KEEP BOTH COMMENTS, REMOVE EVERY MARKER)</p>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+# Round half up, so 49.5 becomes 50.
+=======
+# Scores are rounded before letter grades are assigned.
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/sprint_2_staging
+def round_score(x):
+    return math.floor(x + 0.5)</code></pre>
+<p>Order of the two comments doesn’t matter. The original interactive
+page provides a file editor, a Git command field, and
+answer/model-answer buttons. The command sandbox supports switch, add,
+commit, merge (--ff-only, --abort), fetch, pull, push, status, log,
+cherry-pick and revert.</p>
+<h3 id="g5--ship-one-fix-without-the-unfinished-work">G5 · Ship one fix
+without the unfinished work</h3>
+<p><strong>Displayed score:</strong> 4 points.</p>
+<p>main (on GitHub too) is the approved release C. On sprint_2_staging:
+D starts an unfinished CSV export, E fixes negative scores being
+accepted (touches only score_check.py, independent of D), F continues
+the export. Production needs E’s fix today and must not get D or F. You
+are on main.</p>
+<pre><code>A — B — C   main, origin/main, HEAD
+         \
+          D — E — F   sprint_2_staging, origin/sprint_2_staging</code></pre>
+<p>After the cherry-pick, the graph shown for G6 has G as a new child of
+C on main, while D–E–F remain on sprint_2_staging:</p>
+<pre><code>A — B — C — G   HEAD → main, origin/main
+         \
+          D — E — F   sprint_2_staging, origin/sprint_2_staging</code></pre>
+<p>Type a git command and press Enter. Lines starting with # are editor
+actions. The sandbox supports switch, add, commit, merge (--ff-only,
+--abort), fetch, pull, push, status, log, cherry-pick and revert.</p>
+<p>(not scored) Does the new commit have the same ID as E?</p>
+<ul>
+<li>Yes, it is the same commit moved to main</li>
+<li>No: same change, but a different parent, so a different commit</li>
+</ul>
+<h3 id="g6--undo-a-published-commit-safely">G6 · Undo a published commit
+safely</h3>
+<p><strong>Displayed score:</strong> 3 points.</p>
+<p>Continuing: the smoke test shows G (the cherry-picked fix) breaks
+report generation in production. Teammates have already fetched G. Undo
+it without rewriting published history, and publish the undo.</p>
+<p>The original interactive page shows the commit graph, a Git command
+field, and Undo last / Reset repo / Check answers / Show model answer
+controls. Type a git command and press Enter. Lines starting with # are
+editor actions. The sandbox supports switch, add, commit, merge
+(--ff-only, --abort), fetch, pull, push, status, log, cherry-pick and
+revert.</p>
+<hr />
+<h2 id="suthep--deploy-uat-metrics-review">Suthep · Deploy, UAT,
+metrics, review</h2>
+<p><strong>Displayed section score:</strong> 45 points.</p>
+<blockquote>
+<p>Dr. Suthep · GCP, UAT, TDD, metrics, AI code review The prep-set
+shapes (exercises 3–5) on a new system.</p>
+</blockquote>
+<h3 id="scenario-clubhub">Scenario: ClubHub</h3>
+<p>ClubHub lets students join university clubs. A member’s join request
+is Pending until a club officer marks it Approved; members may Withdraw.
+Members must not see other students’ applications. Stack: React frontend
+and Express backend as two Docker images, PostgreSQL, GitHub Actions. It
+stores club logos and uploaded application PDFs, uses a DB password and
+a LINE messaging API key, and sends approval notifications.</p>
+<h3 id="j1--place-clubhub-on-gcp">J1 · Place ClubHub on GCP</h3>
+<p><strong>Displayed score:</strong> 5 points. Match each component or
+responsibility to one service.</p>
+<p><strong>Service choices:</strong> Cloud Run · Cloud SQL · Cloud
+Storage · Artifact Registry · Secret Manager · Cloud Logging · Cloud
+Monitoring · GitHub Actions</p>
+<table>
+<thead>
+<tr>
+<th>Component / responsibility</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run the React frontend container</td>
+<td>Choose one service</td>
+</tr>
+<tr>
+<td>Run the Express backend container</td>
+<td>Choose one service</td>
+</tr>
+<tr>
+<td>Membership and application records (PostgreSQL)</td>
+<td>Choose one service</td>
+</tr>
+<tr>
+<td>Club logos and uploaded application PDFs</td>
+<td>Choose one service</td>
+</tr>
+<tr>
+<td>The built frontend and backend images</td>
+<td>Choose one service</td>
+</tr>
+<tr>
+<td>The LINE messaging API key</td>
+<td>Choose one service</td>
+</tr>
+<tr>
+<td>Build, test and deploy on every merge to main</td>
+<td>Choose one service</td>
+</tr>
+<tr>
+<td>Read the stack trace from a failed startup</td>
+<td>Choose one service</td>
+</tr>
+<tr>
+<td>Watch the 5xx error rate and latency over the week</td>
+<td>Choose one service</td>
+</tr>
+</tbody>
+</table>
+<p>(not scored) Who should be able to read the LINE key?</p>
+<ul>
+<li>The React frontend, so it can send messages</li>
+<li>Only the backend service account</li>
+<li>Everyone with repo access</li>
+</ul>
+<h3 id="j2--persistence-and-the-503">J2 · Persistence and the 503</h3>
+<p><strong>Displayed score:</strong> 6 points.</p>
+<table>
+<thead>
+<tr>
+<th>Where PostgreSQL keeps its data files</th>
+<th>Survives a container being replaced?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Docker on a Compute Engine VM, data in a persistent disk volume</td>
+<td>Yes / No</td>
+</tr>
+<tr>
+<td>Inside a Cloud Run container’s local filesystem</td>
+<td>Yes / No</td>
+</tr>
+<tr>
+<td>Docker on a VM, no volume (container writable layer)</td>
+<td>Yes / No</td>
+</tr>
+<tr>
+<td>Cloud SQL, app on Cloud Run</td>
+<td>Yes / No</td>
+</tr>
+</tbody>
+</table>
+<p>All CI checks are green, but the new backend revision answers HTTP
+503. Is the release successful?</p>
+<ul>
+<li>Yes: CI passed, so the release is verified</li>
+<li>No: CI proves the build and tests passed, not that the running
+service starts and reaches its dependencies</li>
+<li>Yes, if the frontend loads</li>
+<li>Only if UAT already passed last week</li>
+</ul>
+<p>What do you inspect first for the 503? Choose all that apply:</p>
+<ul>
+<li>Cloud Logging for startup errors and exceptions</li>
+<li>Which revision and image digest are serving</li>
+<li>Cloud SQL connectivity and Secret Manager permissions for the
+service account</li>
+<li>The colour of the login button</li>
+<li>Port / listening configuration of the container</li>
+</ul>
+<h3 id="j3--release-identifiers-and-checks">J3 · Release identifiers and
+checks</h3>
+<p><strong>Displayed score:</strong> 3 points. Match each need to an
+identifier or check.</p>
+<p><strong>Choices:</strong> Git commit SHA · Docker image digest ·
+Cloud Run revision · Smoke test · UAT</p>
+<table>
+<thead>
+<tr>
+<th>What you need to know</th>
+<th>Identifier / check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactly which source code was built</td>
+<td>Choose one</td>
+</tr>
+<tr>
+<td>Exactly which image content is running</td>
+<td>Choose one</td>
+</tr>
+<tr>
+<td>Which deployed version + config of the service answers requests</td>
+<td>Choose one</td>
+</tr>
+<tr>
+<td>Right after deploy: site loads, API answers, DB reachable</td>
+<td>Choose one</td>
+</tr>
+<tr>
+<td>Real users verify a member can apply and an officer approves</td>
+<td>Choose one</td>
+</tr>
+<tr>
+<td>Rolling back the app means redeploying a previous…</td>
+<td>Choose one</td>
+</tr>
+</tbody>
+</table>
+<h3 id="j4--independent-uat-categories-and-triage">J4 · Independent UAT:
+categories and triage</h3>
+<p><strong>Displayed score:</strong> 8 points.</p>
+<p>Classify each UAT case:</p>
+<table>
+<thead>
+<tr>
+<th>UAT case</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Member applies to the Chess Club; officer approves; member sees
+Approved.</td>
+<td>Normal domain journey / Business rule / boundary / Forbidden role /
+ownership / State / history / persistence</td>
+</tr>
+<tr>
+<td>Member B opens member A’s application by its direct URL.</td>
+<td>Normal domain journey / Business rule / boundary / Forbidden role /
+ownership / State / history / persistence</td>
+</tr>
+<tr>
+<td>Withdraw, reload the page next day: still Withdrawn, with history
+kept.</td>
+<td>Normal domain journey / Business rule / boundary / Forbidden role /
+ownership / State / history / persistence</td>
+</tr>
+<tr>
+<td>Apply with a 10.1 MB PDF when the limit is 10 MB.</td>
+<td>Normal domain journey / Business rule / boundary / Forbidden role /
+ownership / State / history / persistence</td>
+</tr>
+</tbody>
+</table>
+<p>The approved UI text is “APPROVE”; bulk approval is not in Sprint 1
+scope. Classify each finding:</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-1 · Member B can read member A’s application PDF via its URL.</td>
+<td>Critical security defect / Major functional defect / Minor defect /
+Enhancement / Duplicate / Not a defect</td>
+</tr>
+<tr>
+<td>F-2 · An officer can approve an application that was already
+Withdrawn.</td>
+<td>Critical security defect / Major functional defect / Minor defect /
+Enhancement / Duplicate / Not a defect</td>
+</tr>
+<tr>
+<td>F-3 · The officer button reads “Aprove”.</td>
+<td>Critical security defect / Major functional defect / Minor defect /
+Enhancement / Duplicate / Not a defect</td>
+</tr>
+<tr>
+<td>F-4 · A tester asks for bulk approval of 50 applications.</td>
+<td>Critical security defect / Major functional defect / Minor defect /
+Enhancement / Duplicate / Not a defect</td>
+</tr>
+<tr>
+<td>F-5 · Another tester reports F-1 again.</td>
+<td>Critical security defect / Major functional defect / Minor defect /
+Enhancement / Duplicate / Not a defect</td>
+</tr>
+<tr>
+<td>F-6 · A tester expected a Withdrawn member to be re-approved; the AC
+says Withdrawn is final.</td>
+<td>Critical security defect / Major functional defect / Minor defect /
+Enhancement / Duplicate / Not a defect</td>
+</tr>
+</tbody>
+</table>
+<p>F-1 and F-2 are still open. Acceptance decision?</p>
+<ul>
+<li>Accepted</li>
+<li>Accepted with documented minor limitations</li>
+<li>Not Accepted: fix, then the independent team re-tests on the
+identified release</li>
+<li>Accepted, because the developers say the fixes are trivial</li>
+</ul>
+<h3 id="j5--requirement-change-red--green-and-retests">J5 · Requirement
+change: RED → GREEN and retests</h3>
+<p><strong>Displayed score:</strong> 7 points.</p>
+<p>Sprint 1 rule: a member may withdraw an application at any status
+except Withdrawn. Approved change: a member may withdraw only while
+Pending.</p>
+<pre><code>function canWithdraw(status) {
+  return status !== &quot;Withdrawn&quot;;
+}</code></pre>
+<p>Corrected implementation?</p>
+<ul>
+<li>return status === "Pending";</li>
+<li>return status !== "Approved";</li>
+<li>return status === "Pending" || status === "Approved";</li>
+<li>return true;</li>
+</ul>
+<p>Which new test is RED on the old code and GREEN on the corrected
+code?</p>
+<ul>
+<li>expect(canWithdraw("Pending")).toBe(true)</li>
+<li>expect(canWithdraw("Approved")).toBe(false)</li>
+<li>expect(canWithdraw("Withdrawn")).toBe(false)</li>
+<li>expect(canWithdraw("Pending")).toBe(false)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Existing test</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 · An Approved member can withdraw.</td>
+<td>Revise expected result / Keep, rerun / Delete</td>
+</tr>
+<tr>
+<td>T2 · A Pending member can withdraw.</td>
+<td>Revise expected result / Keep, rerun / Delete</td>
+</tr>
+<tr>
+<td>T3 · Officer approval changes Pending to Approved.</td>
+<td>Revise expected result / Keep, rerun / Delete</td>
+</tr>
+<tr>
+<td>T4 · Member B cannot view member A’s application.</td>
+<td>Revise expected result / Keep, rerun / Delete</td>
+</tr>
+</tbody>
+</table>
+<h3 id="j6--metrics-detective">J6 · Metrics detective</h3>
+<p><strong>Displayed score:</strong> 8 points.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Sprint 1</th>
+<th style="text-align: right;">Sprint 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production deployments</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>Deployments causing a production failure</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>MTTR</td>
+<td style="text-align: right;">60 min</td>
+<td style="text-align: right;">45 min</td>
+</tr>
+<tr>
+<td>Authorisation defects in UAT</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Validation defects in UAT</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>UI defects in UAT</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<p>Fill in:</p>
+<ul>
+<li>Change Failure Rate, Sprint 1 (%): ___ %</li>
+<li>Change Failure Rate, Sprint 2 (%): ___ %</li>
+<li>Total UAT defects, Sprint 2: ___</li>
+<li>Percentage drop in total UAT defects, Sprint 1 → 2 (one decimal):
+___ %</li>
+<li>MTTR improvement (%): ___ %</li>
+</ul>
+<p>What does MTTR tell you that Change Failure Rate does not?</p>
+<ul>
+<li>How often deployments fail</li>
+<li>How fast service is restored once an incident happens</li>
+<li>How many defects UAT found</li>
+<li>How long a commit takes to reach production</li>
+</ul>
+<p>The lead says: “Defects fell ~19%, so quality improved ~19%; let’s
+cut UAT time in Sprint 3.” Best response?</p>
+<ul>
+<li>Agree: the arithmetic is right</li>
+<li>The arithmetic is right but the claim isn’t: UI defects doubled,
+feature count/UAT effort and severity may differ; don’t cut UAT</li>
+<li>Disagree: the numbers must be wrong</li>
+<li>Agree, but only cut UI testing</li>
+</ul>
+<h3 id="j7--review-the-ai-generated-pr">J7 · Review the AI-generated
+PR</h3>
+<p><strong>Displayed score:</strong> 8 points.</p>
+<p>Requirements: FR-1 identity comes from the authenticated session ·
+FR-2 only clubs with status Recruiting accept applications · FR-3 active
+members must never exceed max_members · FR-4 no second active
+application to the same club · FR-5 a successful application is saved as
+Pending.</p>
+<pre><code>FUNCTION apply(request, auth_student_id, club_id):
+    student_id = auth_student_id
+    club = find_club(club_id)
+    IF club does not exist: RETURN &quot;Club not found&quot;
+    IF count_active_members(club_id) &gt; club.max_members:
+        RETURN &quot;Club is full&quot;
+    save_application(club_id, student_id, status = &quot;Approved&quot;)
+    RETURN &quot;Application submitted&quot;</code></pre>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-1 identity</td>
+<td>Satisfied / Violated</td>
+</tr>
+<tr>
+<td>FR-2 Recruiting only</td>
+<td>Satisfied / Violated</td>
+</tr>
+<tr>
+<td>FR-3 capacity</td>
+<td>Satisfied / Violated</td>
+</tr>
+<tr>
+<td>FR-4 no duplicate</td>
+<td>Satisfied / Violated</td>
+</tr>
+<tr>
+<td>FR-5 saved as Pending</td>
+<td>Satisfied / Violated</td>
+</tr>
+</tbody>
+</table>
+<p>Club with max 30 and 30 active members. What does the code do?</p>
+<ul>
+<li>Rejects: 30 &gt; 30 is true</li>
+<li>Accepts: 30 &gt; 30 is false, so one extra member gets in; use
+&gt;=</li>
+<li>Crashes</li>
+<li>Rejects because of FR-4</li>
+</ul>
+<p>“The agent wrote it, it compiles, all 31 existing tests pass.
+Merge?”</p>
+<ul>
+<li>Approve: tests pass</li>
+<li>Approve and fix later in production</li>
+<li>Request changes: fix FR-2–FR-5, add positive and negative tests,
+rerun regression, re-review, merge when review and CI pass</li>
+<li>Comment only; merging is the author’s call</li>
+</ul>
+<hr />
+<h2 id="theory-drill">Theory drill</h2>
+<p><strong>Not scored in the parts.</strong> One-mark recall questions
+across all three lecturers. Not counted in the part totals.</p>
+<h3 id="d1">D1</h3>
+<p>A ticket-booking site sells concert seats; the order page is fine but
+the seat-map images load slowly for users in Japan. Which change?</p>
+<ul>
+<li>More web servers</li>
+<li>Read replicas</li>
+<li>CDN</li>
+<li>Message queue</li>
+</ul>
+<h3 id="d2">D2</h3>
+<p>Which architecture is the usual default when nothing must scale
+separately?</p>
+<ul>
+<li>Microservices</li>
+<li>Layered / 3-tier deployed as one unit</li>
+<li>Peer-to-peer</li>
+<li>Serverless</li>
+</ul>
+<h3 id="d3">D3</h3>
+<p>A teammate asks why the Strangler pattern exists. Best answer:</p>
+<ul>
+<li>To give every service its own gateway</li>
+<li>To replace a monolith one domain at a time while both run side by
+side</li>
+<li>To share data between microservices</li>
+<li>To run functions on events</li>
+</ul>
+<h3 id="d4">D4</h3>
+<p>In GitFlow, a hotfix branch starts from…</p>
+<ul>
+<li>develop, merged into develop</li>
+<li>main, merged into main and develop</li>
+<li>a feature branch</li>
+<li>release, merged into main only</li>
+</ul>
+<h3 id="d5">D5</h3>
+<p>A unit test fails because calculateFee(3) returns 250. Which 3.3
+check found it?</p>
+<ul>
+<li>K Linter</li>
+<li>L Unit tests</li>
+<li>N Code quality metrics</li>
+<li>T LB health check</li>
+</ul>
+<h3 id="d6">D6</h3>
+<p>Kubernetes’ etcd is…</p>
+<ul>
+<li>The node agent that runs pods</li>
+<li>The key-value store holding cluster state</li>
+<li>The scheduler</li>
+<li>A CI tool</li>
+</ul>
+<h3 id="d7">D7</h3>
+<p>Declarative IaC means you write…</p>
+<ul>
+<li>the commands in order</li>
+<li>the desired end state; the tool works out the steps</li>
+<li>a Dockerfile</li>
+<li>a GitHub Actions job</li>
+</ul>
+<h3 id="d8">D8</h3>
+<p>In GitHub Actions, two jobs run one after the other when…</p>
+<ul>
+<li>they share a runner</li>
+<li>the second declares needs: <first></li>
+<li>they are in the same file</li>
+<li>always</li>
+</ul>
+<h3 id="d9">D9</h3>
+<p>Cloud Run is closest to…</p>
+<ul>
+<li>IaaS</li>
+<li>PaaS</li>
+<li>SaaS</li>
+<li>On-premises</li>
+</ul>
+<h3 id="d10">D10</h3>
+<p>Which is NOT one of the five DORA metrics?</p>
+<ul>
+<li>Change lead time</li>
+<li>Deployment frequency</li>
+<li>Lines of code per developer</li>
+<li>Failed deployment recovery time</li>
+</ul>
+<h3 id="d11">D11</h3>
+<p>An AI agent writes the code AND the tests for the wrong rule. CI is
+green. What prevents this?</p>
+<ul>
+<li>More CI runners</li>
+<li>Independent AC review, negative tests, backend access checks</li>
+<li>Higher line coverage</li>
+<li>Squash merging</li>
+</ul>
+<h3 id="d12">D12</h3>
+<p>A merge commit’s first parent is…</p>
+<ul>
+<li>the branch you merged in</li>
+<li>the branch that was checked out when you ran git merge</li>
+<li>always main</li>
+<li>the common ancestor</li>
+</ul>
+<h3 id="d13">D13</h3>
+<p>git push is rejected as non-fast-forward. You should…</p>
+<ul>
+<li>push --force</li>
+<li>fetch, merge (or pull), then push</li>
+<li>delete the remote branch</li>
+<li>cherry-pick everything</li>
+</ul>
+<h3 id="d14">D14</h3>
+<p>A Lab 6 defect fix vs a Lab 7 change request: which one revises the
+contract (AC) first?</p>
+<ul>
+<li>The defect fix</li>
+<li>The change request</li>
+<li>Both</li>
+<li>Neither</li>
+</ul>
+<h3 id="d15">D15</h3>
+<p>UAT case: “Member B tries to cancel A’s application and is refused.”
+The tester marks it…</p>
+<ul>
+<li>FAIL, because it was refused</li>
+<li>PASS: correct rejection is the expected result</li>
+<li>Blocked</li>
+<li>Not applicable</li>
+</ul>
+<h3 id="d16">D16</h3>
+<p>Which statement about technical debt is correct?</p>
+<ul>
+<li>It is any defect found after release</li>
+<li>It can be accepted deliberately if its future cost is tracked and
+repaid</li>
+<li>It means a required feature is missing</li>
+<li>It only exists in legacy code</li>
+</ul>
+<hr />
+<h2 id="results-tab-static-snapshot">Results tab (static snapshot)</h2>
+<p>The source page explains: scores count only questions you have
+checked; rubric points count after revealing a model answer and ticking
+what your paper drawing got right. At capture time, all scores were zero
+and no scored question was checked; this is the page’s initial session
+state, not a student result.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th style="text-align: right;">Score shown</th>
+<th style="text-align: right;">Checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Santawat · 1 Architectures</td>
+<td style="text-align: right;">0 / 15</td>
+<td style="text-align: right;">0 / 2</td>
+</tr>
+<tr>
+<td>Santawat · 2 Scaling</td>
+<td style="text-align: right;">0 / 10</td>
+<td style="text-align: right;">0 / 1</td>
+</tr>
+<tr>
+<td>Santawat · 3 Workflow &amp; DevOps</td>
+<td style="text-align: right;">0 / 15</td>
+<td style="text-align: right;">0 / 3</td>
+</tr>
+<tr>
+<td>Piyanit · Quality</td>
+<td style="text-align: right;">0 / 56</td>
+<td style="text-align: right;">0 / 12</td>
+</tr>
+<tr>
+<td>Suthep · Git</td>
+<td style="text-align: right;">0 / 25</td>
+<td style="text-align: right;">0 / 6</td>
+</tr>
+<tr>
+<td>Suthep · Deploy, UAT, metrics, review</td>
+<td style="text-align: right;">0 / 45</td>
+<td style="text-align: right;">0 / 7</td>
+</tr>
+<tr>
+<td>All parts</td>
+<td style="text-align: right;">0 / 166 (0%)</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Theory drill</td>
+<td style="text-align: right;">0 / 16</td>
+<td style="text-align: right;">0 / 16</td>
+</tr>
+</tbody>
+</table>
+<p>The Results tab states that Dr. Santawat’s three tabs copy the
+published 40-point format exactly (5 + 10 + 10 + 5 + 5 + 5). It also
+states that the Piyanit and Suthep point weights are the artifact
+author’s own because those formats were not announced.</p>
+<hr />
+<h2 id="transfer-note-for-gemini">Transfer note for Gemini</h2>
+<p>Use this file as a faithful transcript of visible content from a
+user-created, unverified Claude artifact. Preserve the tab and question
+structure. Do not treat its claims about official format or point
+weights as verified. The source of truth for a course-alignment review
+is the actual CPE334 material:</p>
+<ul>
+<li>lectures/Week 8/CPE334_Lecture08 - Software Architecture-Tech Stacks
+and Scale.pdf</li>
+<li>lectures/Week 9/CPE334_Lecture09 - Git
+workflows_containers_CI_CD.pdf</li>
+<li>lectures/Week 11/CPE334_Lecture11 - Cloud Deployment and Delivery to
+Users.pdf</li>
+<li>lectures/Week 12/CPE334_Lecture12 - Software Quality.pdf</li>
+<li>lectures/Week 13/CPE334_Lecture13 - Metrics and Maintenance.pdf</li>
+<li>lectures/Week 14/CPE334_Lecture14 - Final Exam and Project
+Submission.pdf</li>
+<li>lectures/Week 14/Final_Exam_Prep_Problems_Jogie.pdf</li>
+</ul>
+<h3 id="suggested-gemini-prompt">Suggested Gemini prompt</h3>
+<p>Review the attached Claude-artifact transcript against the attached
+CPE334 lecture and official Week 14 preparation PDFs. Treat the PDFs as
+the authority and the transcript as supplementary user-created practice,
+not an official exam specification. Return:</p>
+<ol type="1">
+<li>A coverage map from every tab/question to the lecture topic and
+exact PDF page or slide that supports it.</li>
+<li>Any factual error, unsupported statement, ambiguous wording, flawed
+answer choice, arithmetic issue or mismatch with the official
+preparation material.</li>
+<li>Topics in the stated final-exam scope that the transcript does not
+cover.</li>
+<li>A clear distinction between official course facts, the artifact
+author’s choices and your own suggestions.</li>
+</ol>
+<p>Do not infer hidden answers, claim an official total or redistribute
+points unless the course files say so. Do not silently rewrite the
+transcript; show proposed edits separately and explain the source for
+each one.</p>
+</body>
+</html>

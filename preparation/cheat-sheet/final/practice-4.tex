@@ -1,0 +1,78 @@
+\band{yellowhead}{Practice Final · Software Quality}
+\k{Aj. Piyanit · ครบ 7 หัวข้อ} (Testing, UX/Accessibility, Security, Defects/Risk, Code Quality/Debt, Release Readiness, Maintenance). กรณีศึกษา \k{ShelfShare}: สมาชิกยืมหนังสือ · บรรณารักษ์อนุมัติ/รับคืน
+
+\topic{P1–P5 · Test Design \& Coverage}
+\k{P1 EP vs BVA (ยืม 1–14 วัน):} \k{EP} แบ่ง 3 กลุ่ม ($<1$, $1\text{–}14$, $>14$) เลือกตัวแทนเช่น 0, 7, 20 · \k{BVA} เจาะขอบ 0 / 1 / 2 และ 13 / 14 / 15 (0, 15 reject; 1, 14 accept)
+
+{\smalltable\begin{tabularx}{\linewidth}{|Y|C{12mm}|}\hline
+\rowcolor{lightrow}P2 Decision Table · login / member / available & Expected\\\hline
+No / — / — & 401\\\hline
+Yes / No / — & 403\\\hline
+Yes / Yes / No & 409\\\hline
+Yes / Yes / Yes & 201\\\hline
+\end{tabularx}}
+
+\k{P3 State Transition:} Requested → Approved → Borrowed → Returned. Member cancel ได้เฉพาะ Requested/Approved → Cancelled. \r{ห้าม} cancel ตอน Borrowed และ\r{ห้าม} approve ตอน Cancelled (Returned/Cancelled เป็น terminal)
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,st/.style={state,minimum width=10.2mm}]
+\node[st] (r) at (5.5,0) {Requested};
+\node[st] (a) at (20.2,0) {Approved};
+\node[st] (b) at (35.5,0) {Borrowed};
+\node[st,fill=minthead!45] (c) at (12.8,-9.0) {Cancelled};
+\node[st,fill=minthead!45] (ret) at (35.5,-9.0) {Returned};
+\draw[flow] (r.east)--(a.west);
+\draw[flow] (a.east)--(b.west);
+\draw[flow] (r.south)--(c.north west);
+\draw[flow] (a.south)--(c.north east);
+\draw[flow] (b.south)--(ret.north);
+\node[tinytext] at (5.3,-4.9) {cancel};
+\node[tinytext] at (20.5,-4.9) {cancel};
+\node[tinytext] at (39.6,-4.5) {return};
+\end{tikzpicture}\end{center}
+
+\k{P4 White-box Coverage:} \code{if (days > 14 || !isMember) fee = 20;}
+· Statement 100\%: \code{(20, true)} · Branch 100\%: เพิ่ม \code{(3, true)} · MC/DC: เพิ่ม \code{(3, false)} พิสูจน์ว่า \code{!isMember} เปลี่ยนผล decision ได้เอง (\r{ขาด assert ก็ยืนยันผลไม่ได้})
+
+\k{P5 Level vs Type:} ฟังก์ชันคิดวันคืน = \k{Unit} · API+test DB = \k{Integration} · login→ยืม→reload เห็นรายการ = \k{System/E2E} · บรรณารักษ์ลองงานจริงเทียบกฎ = \k{Acceptance}. เช็กเว็บหลัง deploy = \k{Smoke} · รันซ้ำหลังแก้ helper = \k{Regression} · ตรวจ input อันตราย = \k{Security}. เคส 403 ที่คาดไว้และ DB คงเดิม = \g{PASS}
+
+\topic{P6–P9 · Defects, UX \& Security}
+{\smalltable\begin{tabularx}{\linewidth}{|Y|C{14mm}|}\hline
+\rowcolor{lightrow}P6 ตัวอย่าง Defect & Sev / Priority\\\hline
+ยืมหนังสือเล่มเดียวกันพร้อมกันได้ & สูง / สูง\\\hline
+รายงานประจำปีล่ม (ใช้อีกหลายเดือน) & สูง / ต่ำ\\\hline
+Banner แจ้งวันงานพรุ่งนี้ผิด & ต่ำ / สูง\\\hline
+ปุ่มประวัติเอียง/สีเพี้ยนเล็กน้อย & ต่ำ / ต่ำ\\\hline
+\end{tabularx}}
+\k{P7 Bug Report:} คำว่า “ยืมไม่ได้” ยังไม่พอ ต้องระบุ build/env, precondition, steps, expected/actual และภาพหรือ log ที่ตัด secret ออก
+
+\k{P8 UX \& Consistency:} วันคืนก่อนวันยืม → ชี้ช่องผิด+วิธีแก้, คงข้อมูลเดิม, มี \code{<label>} จริง/keyboard focus. สีปุ่ม Save ต่างหน้ากัน = \k{Visual} · ปุ่ม Enter ทำงานต่างกัน = \k{Behavioral} · Logout ซ่อนใต้หมวดหนังสือ = \k{Logical} · ไอคอนรถเข็นทำงานสวนความคุ้นเคย = \k{External (Jakob's Law)}
+
+\k{P9 Security:} ซ่อนปุ่ม Approve ใน UI ไม่ใช่ access control · Backend ต้องตรวจ role/owner เองและมี negative test 403 + DB ไม่เปลี่ยน. ใช้ slow hash+salt, parameterized queries, ไม่เผย secret/stack trace
+
+\topic{P10–P12 · Maintenance, Debt \& Release}
+\k{P10 Maintenance:} คืนแล้วค้าง Borrowed = \k{Corrective} · เปลี่ยน SSO/IdP = \k{Adaptive} · เพิ่มฟีเจอร์จองคิว = \k{Perfective} · รวม validation ซ้ำ+เพิ่ม tests = \k{Preventive}
+
+\k{Defect vs Debt vs Unfinished:} หลุด owner check = \k{Defect} · คัดลอก logic ซ้ำ/ฝังค่า \code{5} (magic number) แต่ยังทำงานถูก = \k{Technical Debt} · โจทย์สั่งมี librarian approval แต่ยังไม่สร้าง = \k{Unfinished Requirement}
+
+\k{P11 Release Readiness:} CI เขียวไม่พอ ต้องมี AC/UAT, regression, role/access check, release/rollback notes. เจอ incident ร้ายแรง: ประเมินผล/แจ้งผู้เกี่ยวข้อง → rollback (Full/Partial/Config) หรือปิดส่วนเสีย → ยืนยันว่าฟื้นจริง
+
+\k{P12 ศัพท์มักสับสน:} API ตรง SRS = \k{Verification} · ผู้ใช้ยืมจริงได้ไม่สับสน = \k{Validation} · ผ่านบ้างตกบ้าง = \k{Flaky} · ปรับ if/else โดยพฤติกรรมเดิม = \k{Refactor} · กดยืมเล่มสุดท้ายพร้อมกัน = \k{Error guessing}
+
+\chapterband{yellowhead}{กรณีเปลี่ยนโดเมน · ClubHub (J1–J7)}
+\k{บริบท ClubHub:} Pending → Approved โดย Officer · กฎใหม่ให้ Withdraw เฉพาะ Pending (RED: Approved → false; ปรับ T1 เป็น deny, คง T2–T4). อัปโหลด 10.1 MB เมื่อจำกัด 10 MB = \k{Boundary}
+
+{\smalltable\begin{tabularx}{\linewidth}{|Y|Y|}\hline
+\rowcolor{lightrow}สถานการณ์ ClubHub & คำตอบที่ถูกต้อง\\\hline
+Logo/PDF · Records · LINE key & Cloud Storage · Cloud SQL · Secret Manager (เฉพาะ BE)\\\hline
+PG อยู่ใน writable layer & หายเมื่อแทน container (VM + persistent disk อยู่ข้ามได้)\\\hline
+5xx trend vs startup exception & Cloud Monitoring vs Cloud Logging\\\hline
+รายงานว่า Withdrawn อนุมัติไม่ได้ & \k{Not a defect} (อ้าง AC ที่ห้ามอนุมัติไว้แล้ว)\\\hline
+\end{tabularx}}
+
+\k{J4 Triage:} PDF คนอื่นรั่ว = Critical · Approve Withdrawn = Major · สะกด \code{Aprove} = Minor · ขอ Bulk approve นอก scope = Enhancement · รายงานซ้ำ = Duplicate (Critical/Major เปิดอยู่ → Not Accepted)
+
+\k{J6 Metrics:} CFR $3/12\to 2/16$ ($25\%\to 12.5\%$: \b{−12.5 pp หรือลด 50\% จากเดิม}) · UAT $16\to 13$ (ลด $18.75\%$, แต่ UI เพิ่ม $3\to 6$) · MTTR $60\to 45$ นาที (ลด $25\%$)
+
+\k{J7 Review:} FR-1 session ถูก · FR-2 ขาดตรวจ \code{Recruiting} · FR-3 ใช้ \code{>} ทำให้ 30/30 ยังรับได้ (ต้อง \code{>=}) · FR-4 ขาดตรวจซ้ำ · FR-5 ต้อง \code{Pending} → \r{Request Changes} พร้อม tests ก่อน merge
+
+\topic{คำตอบเหตุผลสั้น ๆ ที่ออกสอบบ่อย}
+\k{Git/Cloud:} First parent ของ merge commit คือ branch ที่ checkout อยู่ · Push non-FF ให้ fetch + integrate ก่อน · Cloud Run = PaaS · ย้อนรอยด้วย \code{commit SHA → image digest → revision}. \k{Quality:} LOC ไม่ใช่ DORA · AI ทำ code+tests ผิดพร้อมกันได้จึงต้องเทียบ AC อิสระ · Change ปรับ contract ก่อน ส่วน Defect ยึดสัญญาเดิม · ห้ามเรียกงานไม่เสร็จว่า technical debt

@@ -1,0 +1,43 @@
+\band{yellowhead}{Lecture 12 · Quality / Maintenance (ต่อ)}
+\topic{UX, Accessibility \& Security}
+\k{6 UI States:} \k{Loading} (กันกดซ้ำ), \k{Empty} (มีทางไปต่อ), \k{Validation error} (ชี้ช่องผิด+วิธีแก้), \k{Conflict} (อธิบาย+เลือกใหม่), \k{Success} (ยืนยันผล/ขั้นถัดไป), \k{Network failure} (retry ไม่ล้างฟอร์ม)
+
+\k{Consistency:} \k{Visual} (รูปลักษณ์), \k{Behavioral} (โต้ตอบ), \k{Logical} (จัดวางในหมวดที่คาด) × Internal / External (\k{Jakob's Law}). \k{Accessibility (WCAG):} ใส่ \code{<label>} จริง, error เป็นข้อความ, keyboard focus/tab order, responsive, contrast. \k{แยก 3 ตรวจ:} UAT (ตรง AC) · UX review (ใช้ง่าย/เข้าถึง) · Product validation (แก้ปัญหาผู้ใช้จริง)
+
+\k{Security \& Trust Boundary:} UI แค่ช่วยเตือน · \k{Backend บังคับ} AuthN, role, ownership, state, validation (401/403/404) พร้อม negative tests ว่าไม่รั่วและ DB ไม่เปลี่ยน. \k{Controls:} slow hash+salt, session หมดอายุ/เพิกถอนได้, ORM/parameterized SQL, HTTPS, least privilege, ไม่โชว์ stack trace, ห้ามใส่ secrets ใน Git/log/AI prompt. \k{AI:} ข้อมูลสังเคราะห์+sanitized logs, จำกัดสิทธิ์ tool, คนตรวจ diff/tests/deps และรับผิดชอบผลทั้งหมด
+
+\topic{Defects, Debt, Maintenance \& Release}
+\k{Bug report:} ID, Title, Status, Env/Build, Preconditions, Steps, Expected vs Actual, Evidence. \k{Severity (รุนแรง)} ≠ \k{Priority (เร่งด่วน):} สูง/สูง (จองซ้อนได้) · สูง/ต่ำ (รายงานประจำปีล่ม แต่อีกหลายเดือนถึงใช้) · ต่ำ/สูง (วันงานพรุ่งนี้ผิด) · ต่ำ/ต่ำ (สีปุ่มเพี้ยน)
+
+\k{แยก 3 คำ:} \k{Defect} = ผิด req เดิม · \k{Technical Debt} = ทางลัดที่ยังถูกแต่เพิ่มภาระอนาคต (validation ซ้ำ 3 จุด; ต้องบันทึกและวางแผนคืน) · \k{Unfinished} = req หลักที่ยังไม่สร้าง (\r{อย่าเรียกงานไม่เสร็จว่า debt}). \k{Code quality:} ชื่อชัด, guard clauses เลี่ยงซ้อนลึก, ลดซ้ำ, ฟังก์ชันเล็ก, เลี่ยง magic numbers, คุมพารามิเตอร์. \k{Refactor:} Characterize ด้วย tests → ปรับโครงสร้าง → Regression → Review diff. \k{Docs:} Relevant, Durable, Validated, Centralized, Collaborative
+
+{\smalltable\begin{tabularx}{\linewidth}{|p{12.5mm}|Y|}\hline
+\rowcolor{lightrow}Maintenance & จุดประสงค์ / ตัวอย่าง\\\hline
+Corrective & แก้ defect ที่เกิดแล้ว (ยอมให้จองเวลาชน)\\\hline
+Adaptive & ปรับตามสภาพแวดล้อม/นโยบายใหม่ (เปลี่ยน IdP/PHP ใหม่)\\\hline
+Perfective & เพิ่มคุณค่า/ความเร็ว/ฟีเจอร์ (ค้นหาเร็วขึ้น, offline)\\\hline
+Preventive & ลดความเสี่ยงอนาคตเชิงรุก (refactor, เพิ่ม tests, แพตช์ CVE)\\\hline
+\end{tabularx}}
+\k{PHP2Shell:} ทีม PHP แก้บั๊ก = Corrective · Admin แพตช์กันโจมตี = Preventive · ทีมแอปแก้ให้เข้า PHP ใหม่ = Adaptive. \k{Post-release:} Observe → Record → Triage → Implement → Verify
+
+\k{Release \& Rollback:} PR → CI → Freeze RC → Release gate (AC/UAT, regression, security/UX, release notes, backup, rollback plan) → Controlled deploy. \k{Rollback:} Full / Partial / Config · \k{Incident 4 ขั้น:} ประเมินผล → แจ้งผู้เกี่ยวข้อง → rollback/ปิดส่วนเสีย → ยืนยันฟื้นจริง
+
+\chapterband{yellowhead}{Lecture 13 · UAT / Metrics / Maintenance}
+\k{5 Checkpoints:} Built → Deployed → Accepted → Changeable → Released. \k{Lab 6 UAT:} คู่ทดสอบข้ามทีมบนรุ่นที่ระบุ · \b{ขั้นต่ำ 4 เคสจาก 4 หมวด} (normal, rule/boundary, role/owner, state/history/persistence — คนละบริบทกับ $\ge 5$ เคสใน Ex. 3). บันทึก tester, เวลา, version, expected/actual, หลักฐาน
+
+\k{Triage:} Accepted defect (critical/major = block; minor = แก้หรือ UAT ยอมรับแบบมีข้อจำกัด), Duplicate, Enhancement (นอก scope), Not a defect (อ้าง AC). วงจร: \b{FAIL → triage → RED → GREEN/regression → PR/CI/deploy → independent retest → sign-off} (Accepted / Accepted with minor limitations / Not Accepted)
+
+\k{Lab 7 Change vs Bug:} Bug แก้ตรง AC เดิม · \k{Change} เปลี่ยนสัญญาเดิม (เช่น ยกเลิกได้เฉพาะ Open/Assigned ห้าม In Progress): อนุมัติ Issue → วิเคราะห์ 6 ส่วน (SRS, SDS, AC/STS, API+UI, Data, Regression) → แก้ contract ก่อน → RED บนโค้ดเดิม → GREEN กฎใหม่ → ปรับเฉพาะ test ที่เปลี่ยนและรัน regression ที่เหลือ (\r{ห้ามลบ test})
+
+\k{Code Review 5 มุม:} Requirement, Security, Data, Tests, Maintainability (ระบุความเสี่ยง+ตำแหน่ง+test ที่ต้องเพิ่ม). \r{AI Failure Mode:} AI ทำ code+tests ผิดกฎเดียวกันได้ → เทียบ AC อิสระ+negative tests
+
+\topic{Metrics, DORA, Evals \& Final Delivery}
+\k{Lab 7 Metrics 5 ตัว:} Completed Issues, Merged PRs, Tests (pass/fail/skip), UAT defects, CI outcomes (มีนิยาม ช่วงเวลา แหล่ง และ action+owner). \k{DORA 5:} Throughput (Lead time, Deploy frequency, MTTR) + Instability (CFR, Deployment rework rate)
+
+\b{CFR = failed ÷ total × 100\%}. \k{เทียบ 2 ค่า \%:} ผลต่างตรง = \k{จุดร้อยละ (pp)} ($25\% \to 10\% = -15$ pp) · \k{ลดลงจากค่าเดิม} = $(25-10)\div 25 \times 100\% = 60\%$. แยก Activity (LOC/commits) ≠ Outcome (AC/defect) ≠ Efficiency (lead time/rework)
+
+\k{Retro \& Evals:} Retro (Helped/Hurt/Will change → owner+เวลาตรวจ). \k{Agent Eval:} คุม task/repo/tools/time วัด hidden tests/security/repairs (\r{ระวัง:} Wrong oracle, Missing req, Contamination)
+
+\k{D2 / Final / Handoff:} D2 = S1 เดิม+S2 ครบ+S3 เริ่มแล้ว+RC/finish plan. Final = ครบ S1–S3, regression+UAT บน commit สุดท้าย, persistence หลัง restart, clean-clone, tag/SHA/CI/revision, AI disclosure, demo 4 นาที. \r{4 ห้าม:} อย่าปั้นหลักฐาน, อย่าซ่อน fail/skip, อย่าหลุด secrets, อย่าใช้ผล AI แทนเทสต์จริง
+
+\boxnote{\k{จุดตัดสินคุณภาพ:} อย่าดูแค่ยอดรวม defect (อาจซ่อนหมวดที่แย่ลง) และแยกให้ขาด: Defect (ผิดกฎเดิม) ≠ Change (เปลี่ยนกฎ) ≠ Debt (ทางลัดที่ยังถูก) ≠ Unfinished (ยังไม่ทำ)}

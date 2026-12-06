@@ -1,0 +1,249 @@
+\solpart{1}{(40 คะแนน) สถาปัตยกรรมซอฟต์แวร์ การขยายระบบ และ DevOps}
+
+% ============================================================================
+\solhead{1.1 จับคู่ระบบกับสถาปัตยกรรม (ข้อละ 1 คะแนน)}{5 คะแนน}
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{8mm}|C{14mm}|L{46mm}|Y|}\hline
+\rowcolor{headblue}\textbf{ข้อ} & \textbf{คำตอบ} & \textbf{ข้อเท็จจริงที่ตัดสิน} & \textbf{เหตุผล / วิธีคิด}\\\hline
+1 & \ans{F} & เซ็นเซอร์ 80 จุดส่ง \code{air\_reading} ให้ 3 บริการรับไปทำแบบ async โดยไม่รู้จักกัน & รูปแบบ producer ส่ง event ให้หลาย consumer ตอบสนองแยกกัน = \textbf{Event-driven}\\\hline
+2 & \ans{D} & นิ่งทั้งปี พีค 25,000 คนปลายปี งานสั้น 600 ms จ่ายตามใช้ ผูก cloud เดียวได้ & โหลดพีคเป็นช่วง + ฟังก์ชันสั้น + pay-per-execution = \textbf{Serverless}\\\hline
+3 & \ans{A} & ดูแลคนเดียว, ราว 55 ผู้ใช้, CRUD ไม่ซับซ้อน, server เครื่องเดียวของภาค & ระบบเล็ก ทีมเดียว ไม่มีเหตุแยก deploy/scale = \textbf{Monolithic}\\\hline
+4 & \ans{B} & 5 ทีม deploy แยกอิสระ, GPS tracking ขยาย 12$\times$ แยกจาก billing, DB แยกต่อบริการ & แยกทีม + แยก scale ตาม domain + DB แยกต่อบริการ = \textbf{Microservices}\\\hline
+5 & \ans{C} & รวมระบบหลักจาก 3 สายการบินผ่านสัญญามาตรฐานและ ESB ส่วนกลาง & การเชื่อมระบบองค์กรเดิมข้ามระบบเพื่อใช้บริการซ้ำผ่าน bus = \textbf{SOA}\\\hline
+\end{tabularx}
+\end{center}
+\textit{หมายเหตุ:} ตัวอักษร \textbf{E (Peer-to-peer)} ไม่ถูกใช้ในข้อ 1.1 ตามกติกาที่ตัวอักษรสามารถใช้ซ้ำหรือไม่ใช้เลยได้
+
+% ============================================================================
+\solhead{1.2 ตรวจสอบความเหมาะสมของสถาปัตยกรรมที่เสนอ (ข้อละ 2 คะแนน)}{10 คะแนน}
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{8mm}|C{16mm}|L{48mm}|Y|}\hline
+\rowcolor{headblue}\textbf{ข้อ} & \textbf{คำตอบ} & \textbf{ข้อเท็จจริงที่ตัดสิน} & \textbf{เหตุผล / วิธีคิด}\\\hline
+1 & \ans{No} & งานกล้องโทรทรรศน์ใช้ CPU 100\% ต่อเนื่องนานราว 45 นาที & Serverless ไม่เหมาะกับงาน compute หนัก/รันนาน เพราะติด timeout และค่าใช้จ่ายสูง\\\hline
+2 & \ans{No} & 4 โบรกเกอร์ต้องเห็นลำดับคำสั่งตรงกันทันทีอย่างเคร่งครัด (strict consistency) & P2P กระจายศูนย์ ทำ strict global ordering/consistency ข้ามโหนดทันทีได้ยากและเสี่ยงจับคู่หุ้นซ้ำ\\\hline
+3 & \ans{Yes} & — (นักพัฒนาคนเดียว ราว 35 ผู้ใช้ ฟอร์มง่าย บน VPS เครื่องเดียวของร้าน) & Monolithic เหมาะกับระบบเล็ก ทีมเดียว ออกงานไวโดยไม่มี overhead กระจายระบบ\\\hline
+4 & \ans{No} & แอปเดี่ยวไม่ได้แชร์ข้ามระบบองค์กร และต้องตอบ POS ภายใน 35 ms & ภาระของ service bus/contract ทำให้ latency เพิ่มเกินจำเป็นโดยไม่มีประโยชน์ด้าน reuse\\\hline
+5 & \ans{No} & แอปเล็ก (ราว 90 คน ทำ 2 วัน) และทีม 2 คนไม่เคยดูแลเกิน 1 เซิร์ฟเวอร์ & Overhead ของ distributed systems, network และ CI/CD ไม่คุ้มค่าและเกินกำลังทีม\\\hline
+\end{tabularx}
+\end{center}
+
+\clearpage
+% ============================================================================
+\solhead{2.1 การแก้ปัญหาการขยายระบบ UniTick (ข้อละ 2 คะแนน)}{10 คะแนน}
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{8mm}|L{34mm}|L{44mm}|Y|}\hline
+\rowcolor{headblue}\textbf{ข้อ} & \textbf{ช่องที่ติ๊ก (\checkmark)} & \textbf{ข้อเท็จจริงที่ตัดสิน} & \textbf{เหตุผล / วิธีคิด}\\\hline
+1 & \ans{More web servers} & Web CPU 100\% แต่ DB CPU แค่ 12\% & คอขวดอยู่ที่ชั้น web server จึงเพิ่มเครื่อง web หลัง load balancer (ไม่ต้องแก้ DB)\\\hline
+2 & \ans{Shared session store} & สลับเครื่องหลัง LB แล้วหลุดล็อกอิน/ที่นั่งหาย & เดิมเก็บ session ใน RAM เครื่องใดเครื่องหนึ่ง ต้องย้ายไป shared store (เช่น Redis) ให้ web เป็น stateless\\\hline
+3 & \ans{Read replicas} และ \ans{Cache} & DB CPU 96\% โดย 92\% อ่านรายการงาน/ราคาเดิมซ้ำ (เขียน 8\%) & \textbf{ติ๊ก 2 ช่อง:} Cache ลด query ซ้ำจาก RAM และ Read replicas กระจายโหลดอ่านที่เหลือออกจาก primary\\\hline
+4 & \ans{CDN} & โปสเตอร์ 10 MB/JS/ฟอนต์โหลดช้า 6 s จากยุโรป/ญี่ปุ่น แต่ API เร็ว 70 ms & ปัญหาคือระยะทางของไฟล์ static จึงใช้ CDN เสิร์ฟจาก edge ใกล้ผู้ใช้ (API ยังวิ่งเข้า origin)\\\hline
+5 & \ans{Message queue} & ยืนยันช้า 14 s เพราะสร้าง PDF/ส่งอีเมลแบบ sync และพังเมื่อ SMTP ล่ม & แยกงานช้าเป็น async: web ลงคิวแล้วตอบทันที worker สร้าง PDF/ส่งเมลและ retry เมื่อ SMTP กลับมา\\\hline
+\end{tabularx}
+\end{center}
+
+% ============================================================================
+\solhead{3.1 เลือก Branching Workflow (ข้อละ 1 คะแนน)}{5 คะแนน}
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{8mm}|C{24mm}|L{46mm}|Y|}\hline
+\rowcolor{headblue}\textbf{ทีม} & \textbf{คำตอบ} & \textbf{ข้อเท็จจริงที่ตัดสิน} & \textbf{เหตุผล / วิธีคิด}\\\hline
+1 & \ans{GitHub Flow} & 1 รุ่นบน production, branch สั้น 1–2 วัน, review PR แล้วปล่อยทันที, ไม่ใช้ flags & ตรงตามแนว GitHub Flow (\code{main} deploy ได้เสมอ); ไม่ใช้ feature flags จึงไม่เลือก TBD\\\hline
+2 & \ans{GitFlow} & ดูแลทั้ง v2.x และ v3.x + ผู้ตรวจสอบการบินต้องอนุมัติก่อนปล่อยทุกรุ่น & ต้องบำรุงรักษาหลายรุ่นคู่ขนานและมีรอบ release approval ที่เข้มงวด\\\hline
+3 & \ans{TBD} & วิศวกรอาวุโส + เทสต์เร็ว/ครอบคลุม + merge เข้า \code{main} วันละหลายครั้ง + ใช้ flags & Trunk-Based Development ลด merge conflict และซ่อนงานค้างด้วย feature flags\\\hline
+4 & \ans{GitHub Flow} & 1 รุ่นใช้งานจริง, branch สั้น, review PR และ deploy หลัง merge โดยไม่ใช้ flags & ทีมเล็กดูแลเว็บเดียว ส่งงานต่อเนื่องผ่าน PR review\\\hline
+5 & \ans{GitFlow} & ลูกค้าใช้ทั้ง v5 และ v6 ต้องเตรียม release, QA sign-off และ hotfix แยกต่อรุ่น & สนับสนุนหลายเวอร์ชันในตลาดและมีรอบ QA sign-off ก่อนปล่อย\\\hline
+\end{tabularx}
+\end{center}
+
+% ============================================================================
+\solhead{3.2 จำแนกแนวคิด DevOps (ข้อละ 1 คะแนน)}{5 คะแนน}
+\begin{itemize}
+\item \textbf{ข้อ 1:} \ans{C (CI)} $\rightarrow$ รัน install/build/test ทุก PR และ block การ merge เมื่อไม่ผ่าน $\rightarrow$ Continuous Integration
+\item \textbf{ข้อ 2:} \ans{D (Continuous Delivery)} $\rightarrow$ ปล่อยขึ้น staging อัตโนมัติ แต่รอผู้จัดการรุ่นกดอนุมัติขึ้น production $\rightarrow$ พร้อมปล่อยเสมอแต่ยังไม่ auto-release สู่ผู้ใช้
+\item \textbf{ข้อ 3:} \ans{A (Container orchestration)} $\rightarrow$ Kubernetes ทำ rolling rollout ตรวจ health probe และกู้คืน v3.1 อัตโนมัติ $\rightarrow$ การจัดการ container ขณะรัน
+\item \textbf{ข้อ 4:} \ans{E (Continuous Deployment)} $\rightarrow$ ผ่านด่านอัตโนมัติทั้งหมดแล้วออกสู่ผู้ใช้จริงทันทีโดยไม่มีคนกดอนุมัติ
+\item \textbf{ข้อ 5:} \ans{B (IaC)} $\rightarrow$ นิยาม VPC/Redis/Cloud SQL ด้วยไฟล์ Terraform แบบ declarative ใน Git เพื่อสร้างสภาพแวดล้อมซ้ำได้
+\end{itemize}
+
+% ============================================================================
+\solhead{3.3 จับคู่ปัญหาใน PR กับ Pipeline Check (ข้อละ 1 คะแนน)}{5 คะแนน}
+\begin{itemize}
+\item \textbf{ข้อ 1:} \ans{R (Secret scanning)} $\rightarrow$ เผลอ commit ไฟล์คีย์ลับ GCP (\code{config/gcp-key.json})
+\item \textbf{ข้อ 2:} \ans{N (Code quality metrics)} $\rightarrow$ วัดความยาวฟังก์ชัน (220 บรรทัด) ค่า cyclomatic complexity (28) และ code duplication (40 บรรทัด)
+\item \textbf{ข้อ 3:} \ans{L (Unit tests)} $\rightarrow$ \code{calcParkingFee(4)} คืน \code{240} แทน \code{160} ไม่ผ่าน assertion ของลอจิก
+\item \textbf{ข้อ 4:} \ans{O (Dependency security scanner)} $\rightarrow$ แพ็กเกจใน \code{package-lock.json} มี CVE ระดับวิกฤต
+\item \textbf{ข้อ 5:} \ans{M (Code coverage report)} $\rightarrow$ 55 บรรทัดใหม่มีอัตราการถูกรันเทสต์เพียง 0\%
+\end{itemize}
+\textit{หมายเหตุ:} \textbf{K (Linter)} จับกฎสไตล์/syntax, ส่วน \textbf{S (Feature flag)} และ \textbf{T (LB health check)} เป็นตัวลวงด้าน runtime ไม่ใช่ PR check
+
+\clearpage
+\solpart{2}{(20 คะแนน) คุณภาพซอฟต์แวร์ ความมั่นคงปลอดภัย และการบำรุงรักษา}
+
+% ============================================================================
+\solhead{ข้อ 4: เทคนิคการทดสอบซอฟต์แวร์ (MakerQueue)}{8 คะแนน}
+\textbf{4.1 EP และ BVA สำหรับน้ำหนัก 15–500 กรัม (2 คะแนน):}
+\begin{itemize}
+\item \textbf{(ก) Equivalence Partitions (3 กลุ่ม):} (1) น้อยกว่า 15 กรัม — Invalid (เช่น \ans{10} g $\rightarrow$ Reject); (2) 15–500 กรัม — Valid (เช่น \ans{200} g $\rightarrow$ Accept); (3) มากกว่า 500 กรัม — Invalid (เช่น \ans{650} g $\rightarrow$ Reject)
+\item \textbf{(ข) BVA:} ค่าขอบล่างและบนคือ \ans{14, 15, 16} และ \ans{499, 500, 501} (14, 501 $\rightarrow$ Reject; 15, 16, 499, 500 $\rightarrow$ Accept) \textit{(2-value BVA ที่ 14, 15, 500, 501 พร้อมเหตุผลก็รับได้)}. \textbf{เหตุผลที่ใช้คู่กัน:} EP สุ่มตัวแทนกลางช่วงจึงมักพลาดบั๊กขอบเขต (เช่น เขียน \code{< 500} แทน \code{<= 500}) ซึ่ง BVA ออกแบบมาดักจุดนั้นโดยเฉพาะ
+\end{itemize}
+
+\textbf{4.2 Decision Table (2 คะแนน):} ลำดับตรวจ: Valid Session $\rightarrow$ Role = Student $\rightarrow$ Filament Stock OK
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{10mm}|C{24mm}|C{26mm}|C{28mm}|Y|}\hline
+\rowcolor{headblue}\textbf{Rule} & \textbf{Valid Session?} & \textbf{Role = Student?} & \textbf{Filament Stock OK?} & \textbf{Expected HTTP Status}\\\hline
+R1 & No & — & — & \ans{401 Unauthorized} (ยังไม่ยืนยันตัวตน)\\\hline
+R2 & Yes & No & — & \ans{403 Forbidden} (บทบาทไม่ใช่ Student)\\\hline
+R3 & Yes & Yes & No & \ans{409 Conflict} (เส้นพลาสติกไม่เพียงพอ)\\\hline
+R4 & Yes & Yes & Yes & \ans{201 Created} (รับคำขอพิมพ์สำเร็จ)\\\hline
+\end{tabularx}
+\end{center}
+
+\textbf{4.3 State Transition Testing (2 คะแนน):}
+(1) \code{Queued} + Student cancels $\rightarrow$ \ans{Allowed, เปลี่ยนเป็น Cancelled};
+(2) \code{Printing} + Student attempts cancel $\rightarrow$ \ans{Rejected, สถานะคงเดิม Printing};
+(3) \code{Cancelled} + Staff attempts start $\rightarrow$ \ans{Rejected, คงเดิม Cancelled} (terminal);
+(4) \code{Collected} + Staff attempts revert $\rightarrow$ \ans{Rejected, คงเดิม Collected} (terminal)
+
+\textbf{4.4 White-Box Coverage และ Verification เทียบกับ Validation (2 คะแนน):} เงื่อนไขคือ \code{if (grams > 250 || !hasSafetyCert)}
+\begin{itemize}
+\item \textbf{(ก) Coverage:} \textbf{100\% Statement} ใช้ \ans{1 เคส} เช่น \ans{(300, true)} (เข้าบล็อก \code{if} รันครบทุกบรรทัด); \textbf{100\% Branch} ใช้ \ans{2 เคส} ให้ได้ทั้ง True เช่น \ans{(300, true)} [คืน 120] และ False เช่น \ans{(100, true)} [คืน 0]
+\item \textbf{(ข) เหตุผล:} Statement coverage บอกเพียงว่าทุกบรรทัด “ถูกรัน” แต่ไม่รับประกันว่ามี assertion ตรวจผลลัพธ์ตรงตามสเปก (เช่น โค้ดกำหนด \code{fee = 999} หรือไม่มี \code{expect} ก็ยังได้ coverage 100\%)
+\item \textbf{(ค) Verification vs. Validation:} (1) API ปฏิเสธงาน 501 กรัมตามกฎ SRS = \ans{Verification} (ตรวจว่าสร้างระบบตรงตาม spec); (2) นักศึกษาสั่งพิมพ์งานจนเสร็จได้เองโดยไม่ต้องถาม = \ans{Validation} (ตรวจว่าตอบโจทย์การใช้งานจริง)
+\end{itemize}
+
+% ============================================================================
+\solhead{ข้อ 5: UX, Accessibility, ความมั่นคงปลอดภัย และการใช้ AI อย่างรับผิดชอบ}{6 คะแนน}
+\textbf{5.1 UX, Accessibility \& UI Consistency (3 คะแนน):}
+\begin{itemize}
+\item \textbf{(ก) ปัญหา UX/Accessibility 3 ข้อ:}
+(1) \textit{แจ้ง error ด้วยสีอย่างเดียวและล้างไฟล์:} ไม่บอกเหตุผลเป็นข้อความและลบไฟล์ที่แนบไว้ $\rightarrow$ แสดงข้อความอธิบายที่ชัดเจน (“กรุณากรอกขนาดไม่เกินฐานเครื่อง”) และ\textbf{คงไฟล์/ค่าที่กรอกไว้};
+(2) \textit{ขาด \code{<label>} และใช้ \code{<div>} แทน \code{<button>}:} ทำให้ screen reader และผู้ใช้คีย์บอร์ด (\code{Tab}) ใช้งานไม่ได้ $\rightarrow$ ใส่ \code{<label for=...>} และใช้ปุ่ม \code{<button type="submit">} มาตรฐาน;
+(3) \textit{ไม่ปิดปุ่มขณะกำลังส่ง:} กดซ้ำเกิดงานซ้ำ $\rightarrow$ แสดง loading state และ disable ปุ่มชั่วคราว
+\item \textbf{(ข) จำแนก Consistency:} 1 = \ans{Visual}; 2 = \ans{Behavioral}; 3 = \ans{Logical}; 4 = \ans{External / Jakob's Law}
+\end{itemize}
+
+\textbf{5.2 Security Trust Boundary \& AI Responsibility (3 คะแนน):}
+\begin{itemize}
+\item \textbf{(ก) Trust Boundary \& Negative Test:}
+\textbf{เหตุผล:} UI ในเบราว์เซอร์ถูกข้ามหรือแก้ไข request payload ได้เสมอ จึงต้องไม่เชื่อ \code{quotedFee} จาก client และต้องตรวจบทบาทใน backend middleware/session ก่อนอนุญาต priority หรือคำนวณค่าบริการฝั่ง server เท่านั้น.
+\textbf{Backend Negative Test:} \textit{Arrange:} ล็อกอินบัญชี \code{STUDENT} ปกติ; \textit{Act:} ยิง \code{POST /api/print-jobs} ส่ง \code{priority: true, quotedFee: 0}; \textit{Assert:} ได้ \ans{403 Forbidden} (หรือปฏิเสธคำขอ) และจำนวน/สถานะงานในตาราง DB ไม่มีการบันทึกงานสิทธิ์เร่งด่วน
+\item \textbf{(ข) SQL Stack Trace \& การใช้ AI ดีบัก:} \textbf{Stack trace:} เปิดเผยชื่อตาราง คอลัมน์ และโครงสร้าง SQL ให้ผู้โจมตีช่วยวางแผน SQL injection/ช่องโหว่ $\rightarrow$ แก้โดยแสดงข้อความทั่วไปที่ปลอดภัยให้ผู้ใช้และเก็บ stack trace ไว้เฉพาะใน backend logs ที่ไม่มี secrets. \textbf{การใช้ AI (ความเสี่ยง 2 ข้อ):} (1) Bearer token หลุดทำให้ผู้ไม่หวังดีสวมสิทธิ์เข้าถึงระบบจริง; (2) PII (เบอร์โทร/เลขบัตรนักศึกษา) รั่วไหลละเมิด PDPA. \textbf{แนวปฏิบัติปลอดภัย 2 ข้อ:} (1) ใช้ \textbf{sanitized logs} ตัด tokens/PII ออกก่อนส่งเข้าโมเดลและใช้ข้อมูลสังเคราะห์; (2) ให้มนุษย์ตรวจ diff, กฎสิทธิ์ และรัน tests ก่อนรับโค้ด
+\end{itemize}
+
+% ============================================================================
+\solhead{ข้อ 6: ข้อบกพร่อง หนี้ทางเทคนิค การบำรุงรักษา และความพร้อมก่อนปล่อยรุ่น}{6 คะแนน}
+\textbf{6.1 Severity vs. Priority (2 คะแนน):}
+(a) \ans{Severity สูง / Priority ต่ำ} — ฟีเจอร์ออกรายงานพังสนิทจึงรุนแรงสูง แต่ใช้ในอีก 7 เดือนจึงไม่เร่งด่วน;
+(b) \ans{Severity ต่ำ / Priority สูง} — การทำงานหลักยังปกติผลกระทบเชิงระบบต่ำ แต่ป้ายเวลาปิดวันนี้ผิดกระทบนักศึกษาทันทีจึงต้องรีบแก้
+
+\textbf{6.2 Defect vs. Debt vs. Unfinished Requirement (2 คะแนน):}
+(a) \ans{Technical Debt} (ทำงานถูกต้องตามสเปกวันนี้ แต่โค้ดซ้ำ 4 จุดแก้ยากในอนาคต);
+(b) \ans{Defect} (ละเมิดกฎสิทธิ์เจ้าของที่ตกลงไว้แล้ว);
+(c) \ans{Unfinished Requirement} (ฟีเจอร์ตาม SRS ที่ยังไม่เคยถูกสร้าง)
+
+\textbf{6.3 Maintenance \& Release Readiness (2 คะแนน):}
+\textbf{(ก)} (1) \ans{Preventive}; (2) \ans{Corrective}; (3) \ans{Adaptive}; (4) \ans{Perfective}.
+\textbf{(ข) Release Readiness (อย่างน้อย 3 ข้อ):} ผ่านเกณฑ์รับงาน/UAT อิสระ, รัน API/DB integration และ regression ของ flow สำคัญ, ตรวจสิทธิ์/security และ UX/accessibility, มี release notes + แผน rollback และ backup/restore.
+\textbf{รับมือ Incident 4 ขั้น:} (1) ประเมินผลกระทบ (Assess impact); (2) แจ้งผู้เกี่ยวข้อง (Notify stakeholders); (3) Rollback รุ่นหรือปิด endpoint/feature ที่เสี่ยง; (4) ทดสอบยืนยันว่าระบบปลอดภัยและฟื้นตัวจริง (Validate recovery)
+
+\clearpage
+\solpart{3}{(40 คะแนน) Git Workflow การติดตั้งบนคลาวด์ UAT ตัวชี้วัด และ Code Review}
+
+% ============================================================================
+\solhead{ข้อ 7: Git Commit Graphs, Conflict, Hotfix \& Rollback (ShuttleCLI)}{10 คะแนน}
+\textbf{7.1 ก่อน Fetch บนเครื่อง Tonkla (1.5 คะแนน):} \ans{ไม่ควรวาด D} เพราะยังไม่ได้สั่ง \code{git fetch} เครื่อง Tonkla จึงไม่รู้จัก \code{D} และ \code{origin/sprint\_3\_staging} บนเครื่องยังคงค้างอยู่ที่ \code{C}
+\begin{gitpanel}
+A---B---C---E   [HEAD -> sprint_3_staging]
+        |
+        +-- [main, origin/main, origin/sprint_3_staging (stale)]
+\end{gitpanel}
+
+\textbf{7.2 หลัง \code{git fetch origin} (2 คะแนน):}\\
+\code{main} = \ans{C}, \code{sprint\_3\_staging} = \ans{E}, \code{origin/main} = \ans{C}, \code{origin/sprint\_3\_staging} = \ans{D}, \code{HEAD} = \ans{E} (บน \code{sprint\_3\_staging})
+\begin{gitpanel}
+          D   [origin/sprint_3_staging]
+         /
+A---B---C     [main, origin/main]
+         \
+          E   [HEAD -> sprint_3_staging]
+\end{gitpanel}
+\textbf{(ก)} \ans{ไม่เปลี่ยน} — \code{fetch} ดาวน์โหลด objects และเลื่อน \code{origin/*} เท่านั้น ไม่แก้ working directory;
+\textbf{(ข)} \ans{ไม่สำเร็จ (NO)} — \code{D} และ \code{E} แยกสายจาก \code{C} ทำให้ \code{E} ไม่ใช่ ancestor ของ \code{D}
+
+\textbf{7.3 Automatic 3-Way Merge \& Push (1.5 คะแนน):} คำสั่ง \code{git merge origin/sprint\_3\_staging} แล้ว \code{git push origin sprint\_3\_staging}
+\begin{gitpanel}
+          D-----------+
+         /             \
+A---B---C               F   [HEAD -> sprint_3_staging, origin/sprint_3_staging]
+         \             /
+          E-----------+
+C: [main, origin/main]
+\end{gitpanel}
+\ans{First parent = E} (สาขาที่ checkout อยู่), \ans{Second parent = D} (สาขาที่ merge เข้ามา). \textbf{เหตุผลที่ต้องสร้าง F:} ประวัติของ \code{D} และ \code{E} แตกสายกันหลัง \code{C} การสร้าง merge commit \code{F} ที่มี 2 parents เป็นการเชื่อมสายงานทั้งสองกลับมารวมกัน แม้ไฟล์ที่แก้ไขจะไม่ชนกันก็ตาม (ไม่เกี่ยวกับ merge conflict)
+
+\textbf{7.4 แก้ Conflict ใน \code{schedule\_rules.py} (2 คะแนน):}
+\textbf{(ก)} คอมเมนต์ของ \code{HEAD} (\code{E}) คือ \code{\# Treat arrival delays of 5 minutes or less as on time.}
+\textbf{(ข)} เนื้อหาไฟล์ที่แก้เสร็จแล้ว (เก็บสองคอมเมนต์ ลำดับสลับได้ ลบ markers ออกทั้งหมด):
+\begin{gitpanel}
+# Treat arrival delays of 5 minutes or less as on time.
+# Campus shuttles allow a 5-minute grace window at peak hours.
+def is_on_time(delay_min):
+    return delay_min <= 5
+\end{gitpanel}
+\textbf{(ค)} \code{git add schedule\_rules.py} $\rightarrow$ \code{git commit -m "Keep both shuttle schedule comments"} $\rightarrow$ \code{git push origin sprint\_3\_staging}. \ans{ไม่ต้องสั่ง git merge ซ้ำ}
+
+\textbf{7.5 Hotfix เฉพาะจุด \& Safe Revert (3 คะแนน):}
+\textbf{(ก)} \ans{\code{git cherry-pick E}} แล้ว \ans{\code{git push origin main}}. ห้าม \code{git merge sprint\_3\_staging} เพราะจะติดฟีเจอร์ GPS (\code{D}) ที่ยังไม่เสร็จไปด้วย; \code{F} \ans{ไม่ได้มี SHA เดียวกับ E} เพราะ \code{F} เป็น commit ใหม่ที่มี parent เป็น \code{C} ขณะที่ \code{E} มี parent เป็น \code{D}.
+\textbf{(ข)} \ans{\code{git revert F}} แล้ว \ans{\code{git push origin main}} เพื่อสร้าง commit ใหม่ \code{G} ย้อนผลของ \code{F} โดยไม่เขียนประวัติร่วมทับ
+\begin{gitpanel}
+A---B---C---F---G   [HEAD -> main, origin/main]
+         \
+          D---E     [sprint_3_staging, origin/sprint_3_staging]
+\end{gitpanel}
+
+% ============================================================================
+\solhead{ข้อ 8: ClinicSlot — การติดตั้งบน GCP, UAT อิสระ และการเปลี่ยนกฎด้วย TDD}{14 คะแนน}
+\textbf{8.1 GCP Service Mapping \& Incidents (5 คะแนน):}
+\begin{itemize}
+\item \textbf{(ก) Service Mapping:} (1) React FE $\rightarrow$ \ans{Cloud Run (FE)}; (2) Express BE $\rightarrow$ \ans{Cloud Run (BE)}; (3) PostgreSQL data $\rightarrow$ \ans{Cloud SQL}; (4) Medical PDFs/maps $\rightarrow$ \ans{Cloud Storage}; (5) Docker images $\rightarrow$ \ans{Artifact Registry}; (6) DB pass \& SMS key $\rightarrow$ \ans{Secret Manager (BE เท่านั้น)}; (7) Crash logs $\rightarrow$ \ans{Cloud Logging} / 5xx metrics $\rightarrow$ \ans{Cloud Monitoring}. ผังต้องแสดง Deploy flow (GitHub $\rightarrow$ GitHub Actions $\rightarrow$ Artifact Registry $\rightarrow$ Cloud Run FE/BE) และ Runtime flow (Browser $\xrightarrow{\text{HTTPS}}$ Cloud Run FE/BE $\rightarrow$ Cloud SQL, Cloud Storage, Secret Manager, External SMS, Cloud Logging/Monitoring)
+\item \textbf{(ข) CI/CD \& Incident B (HTTP 503):} \textbf{ขั้นตอน CI/CD:} Merge PR เข้า \code{main} $\rightarrow$ GitHub Actions install/build/test $\rightarrow$ build Docker images (FE/BE) $\rightarrow$ push เข้า \textbf{Artifact Registry} $\rightarrow$ deploy Cloud Run FE/BE revisions $\rightarrow$ รัน post-deployment smoke test. \textbf{เมื่อได้ HTTP 503:} Release \ans{ยังไม่สำเร็จ} เพราะ CI สีเขียวพิสูจน์แค่ build/tests ใน pipeline แต่ไม่ได้พิสูจน์ว่าบริการที่รันจริงสตาร์ทขึ้น ต่อ DB และอ่าน secrets ได้ ควรตรวจ Cloud Logging, Cloud Run revision/image digest, port/health check, การเชื่อม Cloud SQL, IAM permissions ต่อ Secret Manager และ Cloud Monitoring จากนั้น\textbf{ชะลอ/rollback} ไปรุ่นก่อนที่ใช้งานได้
+\item \textbf{(ค) Incident A (ข้อมูลหาย):} local filesystem ของ Cloud Run เป็น ephemeral เมื่อ deploy/เปลี่ยน instance ข้อมูลจึงหาย ควรใช้ \textbf{Cloud SQL}; ส่วน PostgreSQL ใน Docker บน VM ที่ผูก persistent disk/named volume อย่างถูกต้อง \ans{ไม่เกิดปัญหาข้อมูลหายแบบนี้} (Docker เก็บถาวรได้เมื่อใช้ volume ที่เหมาะสม)
+\end{itemize}
+
+\textbf{8.2 Independent UAT, Triage \& Defect Test (5 คะแนน):}
+\begin{itemize}
+\item \textbf{(ก) ตัวอย่าง 5 เคส UAT ($\geq 3$ ขั้นตอน):} (1) Patient A จองนัดว่าง $\rightarrow$ ได้ \code{Scheduled}; (2) Nurse เช็กชื่อนัด \code{Scheduled} $\rightarrow$ ได้ \code{CheckedIn}; (3) Patient A ยกเลิกนัดขณะ \code{CheckedIn} (กฎเดิม) $\rightarrow$ ได้ \code{Cancelled}; (4) Nurse ลองเช็กชื่อนัดที่ \code{Cancelled} $\rightarrow$ ถูกปฏิเสธและคง \code{Cancelled} (PASS); (5) Patient B เปิด URL นัด/ใบรับรองของ Patient A $\rightarrow$ ถูกปฏิเสธและไม่เห็นข้อมูล
+\item \textbf{(ข) Triage:} \code{F-01} = \ans{Critical security defect} (แก้ก่อนอันดับ 1); \code{F-02} = \ans{Major functional defect} (อันดับ 2); \code{F-03} = \ans{Minor defect} (สะกดผิด); \code{F-04} = \ans{Enhancement / Out of scope}; \code{F-05} = \ans{Duplicate} (ผูกกับ F-01). \textbf{Acceptance:} \ans{Not Accepted} จนกว่าแก้ F-01/F-02 แล้วผ่าน \textbf{independent re-test + regression} พร้อมหลักฐาน version, tester, date/time และผลจริง
+\item \textbf{(ค) Automated RED$\rightarrow$GREEN Test (ตัวอย่าง F-01 หรือ F-02):} \textit{F-01:} Arrange: สร้างนัดของ Patient A และล็อกอินเป็น Patient B; Act: เรียก API/URL นัดหรือไฟล์ PDF ของ A ด้วย session ของ B; Assert: ได้ \code{403/404} และไม่ได้ข้อมูล. \textbf{RED:} โค้ดที่มีบั๊กคืนข้อมูลของ A (เทสต์ fail) $\rightarrow$ \textbf{GREEN:} หลังตรวจ ownership ฝั่ง backend จึงปฏิเสธ (เทสต์ pass). \textit{(หรือเลือก F-02: Arrange นัด Cancelled + session Nurse; Act ยิง Check In; Assert 409/400 และสถานะคงเป็น Cancelled)}
+\end{itemize}
+
+\textbf{8.3 เปลี่ยนกฎหลังเปิดตัว \& Test Maintenance (4 คะแนน):}
+\begin{itemize}
+\item \textbf{(ก)} โค้ดเดิม \code{return status !== "Cancelled"} คืน \code{true} ให้ \code{CheckedIn} จึงผิดกฎใหม่. แก้เป็น \ans{\code{return status === "Scheduled";}}. \textbf{RED$\rightarrow$GREEN:} \code{expect(canCancelVisit("CheckedIn")).toBe(false);} (RED บนโค้ดเดิม $\rightarrow$ GREEN หลังแก้). ผล 3 สถานะ: \code{Scheduled} $\rightarrow$ \ans{true}, \code{CheckedIn} $\rightarrow$ \ans{false}, \code{Cancelled} $\rightarrow$ \ans{false}
+\item \textbf{(ข)} \code{T01} $\rightarrow$ \ans{Revise เป็น Reject/false}; \code{T02, T03, T04, T05} $\rightarrow$ \ans{Keep \& rerun} ทั้งหมดเพื่อ regression
+\end{itemize}
+
+% ============================================================================
+\solhead{ข้อ 9: Engineering Metrics Detective (ClinicSlot)}{8 คะแนน}
+\begin{itemize}
+\item \textbf{9.1 คำนวณและแปลผล (3 คะแนน):}
+(ก) \textbf{CFR:} Sprint 1 $= \frac{2}{8}\times 100\% = \ans{25.0\%}$, Sprint 2 $= \frac{3}{20}\times 100\% = \ans{15.0\%}$ $\Rightarrow$ ลดลง \ans{10.0 pp} หรือลดลงจากค่าเดิม \ans{40.0\%} ($\frac{10}{25}\times 100\%$).
+(ข) \textbf{UAT Defects:} Sprint 1 $= 10+6+4 = \ans{20}$, Sprint 2 $= 4+4+8 = \ans{16}$ (ลดลง $4$ ข้อ $= \ans{20.0\%}$); หมวดที่ดีขึ้นคือ Authorization ($10\to 4$) และ Input validation ($6\to 4$) ส่วนหมวดที่\warn{แย่ลงคือ UI / accessibility ($4\to 8$ เพิ่มขึ้น 2 เท่า)}.
+(ค) \textbf{MTTR:} ลดจาก $80 \to 48$ นาที (เร็วขึ้น 32 นาที $= \ans{40.0\%}$). MTTR วัดความเร็วในการกู้คืนบริการหลังเกิดเหตุ ขณะที่ CFR วัดความถี่ที่การ deploy ก่อ incident
+\item \textbf{9.2 วิจารณ์คำอ้าง \& การปรับปรุง (3 คะแนน):}
+\ans{ไม่เห็นด้วย} — ตัวเลขรวมลดลง 20\% จริง แต่ไม่สามารถสรุปว่าคุณภาพเพิ่ม 20\% และไม่ควรลด UAT เพราะงาน UI แย่ลงเท่าตัว, จำนวน/ความซับซ้อนของฟีเจอร์และความเข้มข้นของ UAT อาจต่างกัน และความเสี่ยงต่อ defect แต่ละหมวดไม่เท่ากัน. ควรแก้ \textbf{Authorization} ก่อนเพราะกระทบความเป็นส่วนตัวข้อมูลทางการแพทย์ (ใช้ centralized backend ownership guard + negative API tests) ควบคู่กับเพิ่มเกณฑ์ UI/accessibility checklist และตรวจหลายขนาดหน้าจอก่อนเข้า UAT
+\item \textbf{9.3 การวัดใน Sprint 3 อย่างยุติธรรม (2 คะแนน):} ติดตาม Auth defects, UI/a11y defects, CFR และ MTTR ต่อเนื่องโดยคุมเกณฑ์จำแนกเดิม, เทียบต่อจำนวน story points/ขอบเขตฟีเจอร์, จำนวนเคส UAT ที่รัน และระดับ severity ของ defect
+\end{itemize}
+
+% ============================================================================
+\solhead{ข้อ 10: AI-Generated Code Review (ClinicSlot — \code{reserve\_clinic\_slot})}{8 คะแนน}
+\begin{itemize}
+\item \textbf{10.1 จุดผิดและจุดที่ถูก (3 คะแนน):} \ans{FR-02 ทำถูกต้องแล้ว} (ตรวจทั้ง \code{slot.status != "Open"} และ \code{now() >= slot.booking\_cutoff}) ส่วนที่ละเมิดทั้ง 4 ข้อคือ:
+(1) \textbf{FR-01 (เสี่ยงสูงสุด):} ใช้ \code{request.patient\_id} แทน \code{authenticated\_patient\_id} $\rightarrow$ สวมสิทธิ์จองแทนผู้ป่วยคนอื่นได้;
+(2) \textbf{FR-03:} ใช้ \code{active\_count > slot.capacity} แทน \code{>=} $\rightarrow$ เมื่อเต็มพอดี (เช่น 20/20) เงื่อนไขเป็นเท็จจึงจองเกินความจุได้อีก 1 คน;
+(3) \textbf{FR-04:} ไม่มีคำสั่งตรวจว่าผู้ป่วยมีนัด active เดิมใน slot นี้แล้วหรือยัง $\rightarrow$ จองซ้ำกั๊กคิวได้;
+(4) \textbf{FR-05:} บันทึกสถานะเป็น \code{"CheckedIn"} แทน \code{"Scheduled"} $\rightarrow$ ข้ามขั้นตอนเช็กชื่อพยาบาล
+\item \textbf{10.2 แก้ไขและออกแบบ Test 2 ข้อ (3 คะแนน — ตัวอย่าง 2 ข้อสำคัญ):}\\
+(1) \textbf{แก้ FR-01:} ใช้ค่า \code{authenticated\_patient\_id} เสมอ — \textit{Test:} Setup: มี slot เปิด, session เป็น \code{patA}; Action: เรียก \code{reserve\_clinic\_slot} พร้อมส่ง \code{request.patient\_id = "patB"}; Expected: บันทึกเฉพาะในชื่อ \code{patA} (หรือปฏิเสธ 403) และไม่มีรายการของ \code{patB} ใน DB\\
+(2) \textbf{แก้ FR-03:} เปลี่ยนเป็น \code{active\_count >= slot.capacity} — \textit{Test:} Setup: slot มี \code{capacity = 10} และมี active bookings (\code{Scheduled} หรือ \code{CheckedIn}) ครบ 10 แล้ว; Action: \code{pat11} ขอจอง slot เดียวกัน; Expected: ระบบปฏิเสธ “Slot is full” และจำนวนใน DB คงที่ 10
+\item \textbf{10.3 การตัดสินใจต่อ PR และขั้นตอนก่อนปล่อย (2 คะแนน):} \ans{ไม่อนุมัติ (Request Changes)} เพราะคอมไพล์ผ่านพิสูจน์แค่ syntax/types และเทสต์เดิมผ่านพิสูจน์แค่ชุดเทสต์เก่า ไม่ได้ยืนยันครบ FR-01..FR-05. \textbf{ขั้นตอน:} (1) แก้ให้ครบทั้ง 4 ข้อ; (2) เพิ่ม positive/negative/boundary tests; (3) รัน regression + CI ผ่านทั้งหมด; (4) ให้ทีม re-review ก่อน merge เข้า \code{sprint\_3\_staging}; (5) หลัง deploy ต้องตรวจ image digest/Cloud Run revision, รัน smoke test และ UAT อิสระยืนยันก่อนเปิดให้ผู้ใช้จริง
+\end{itemize}

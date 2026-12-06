@@ -1,0 +1,57 @@
+\band{bluehead}{Lecture 8 · Architecture / Scaling}
+\topic{Architecture / Design / UML}
+\k{Architecture} คือโครงสร้างหลักของระบบที่กำหนดว่าแต่ละส่วนทำหน้าที่ใด สื่อสารอย่างไร รันที่ไหน และมีข้อจำกัดอะไร ใช้ NFR (peak load, latency, uptime, security, budget) คุมการตัดสินใจซึ่งเปลี่ยนย้อนหลังแพง. \k{SDD/SDS} เก็บขอบเขต โครงสร้าง ข้อมูล interface และ UI. Architecture diagram แสดงส่วนประกอบ/ทางสื่อสาร · UML class = โครงสร้าง · state/sequence = พฤติกรรม. \k{Class} มีข้อมูล + methods (\code{+/-/\#/}\textasciitilde{} = public/private/protected/package)
+
+\k{Component} ห่อหุ้มหน้าที่เดียวผ่าน interface (reusable, replaceable, independent) · \k{Service} คือ component ที่ deploy แยกและรับหลาย client · \k{Distributed}: หลาย node คุยผ่านเครือข่าย ต้องเผื่อ latency และ partial failure
+
+\k{Structured design} แบ่ง module ให้ \k{cohesion สูง} (รวมหน้าที่เดียวกันไว้ด้วยกัน) และ \k{coupling ต่ำ} (พึ่งกันน้อย แก้จุดหนึ่งไม่กระทบอื่น). \k{OOAD} ออกแบบ objects/ความสัมพันธ์ (class) แล้วไล่การโต้ตอบ (sequence). \extra นัดแพทย์: State Waiting→Testing→With doctor; Sequence ส่งคำขอเลือกหมอ/เวลาจนยืนยัน
+
+\topic{เลือก Architecture Style จากข้อเท็จจริง}
+{\smalltable\begin{tabularx}{\linewidth}{|p{10.5mm}|Y|}\hline
+\rowcolor{lightrow}Style & เหมาะเมื่อ / ไม่เหมาะเมื่อ\\\hline
+Monolithic & deploy หน่วยเดียว (แบ่งชั้นภายในได้) · ทีมเดียว งานไม่ซับซ้อน ออกเร็ว · \r{ไม่เหมาะ:} โตเร็วหรือปล่อยแยกบ่อย\\\hline
+Microservices & ระบบใหญ่ แยกตาม domain · หลายทีม deploy/scale แยก ต่างคนต่างดูแล DB · \r{ไม่เหมาะ:} แอปเล็ก/ทีมไม่เคยคุมหลาย server\\\hline
+SOA & เชื่อมหลายระบบองค์กร/legacy ให้ใช้บริการร่วมผ่าน contract และ ESB · \r{ไม่เหมาะ:} ระบบเดียวหรือ latency ต่ำมาก\\\hline
+Serverless & FaaS + BaaS · โหลดพีคเป็นช่วง จ่ายตามใช้ ออกไว · \r{ไม่เหมาะ:} งานรันนาน/CPU หนัก หรือห้าม vendor lock-in\\\hline
+Peer-to-peer & กระจายศูนย์ แชร์ตรง ทนทานไร้จุดกลาง · \r{ไม่เหมาะ:} ต้องได้ strict consistency ทันทีทุก node\\\hline
+Event-driven & งาน async/real-time แยก producer–consumer ให้ scale อิสระ · \r{ไม่เหมาะ:} ต้อง trace เส้นทางคำขอตรงไปตรงมา\\\hline
+\end{tabularx}}
+
+\k{Client–server} คุมข้อมูลกลาง (เว็บทั่วไป) · \r{ไม่เหมาะ:} server เดียวรับไม่ไหว. \k{2-tier} client คุย data/server ตรง · \k{3-tier (Layered)} presentation → business logic → data (แยกชั้นตรรกะได้แม้ deploy รวม). \k{ค่าเริ่มต้น:} 3-tier deploy หน่วยเดียว ถ้าไม่มีเหตุให้แยก scale/release
+
+\k{Patterns}: \k{MVC} แยก model/view/controller · \k{SPA} โหลดหน้าเดียวแล้วเรียก REST API · \k{BFF} แยก backend ตามช่องทาง (web/iOS/Android) · \k{Strangler} ย้าย monolith ทีละ domain (Transform→Coexist→Eliminate) · \k{Service discovery} หา instance ที่พร้อมรับงาน · \k{API Gateway} ทางเข้าเดียวคุม auth/rate limit (\r{อย่าแยก gateway ทุก service และอย่าทำ nanoservices})
+
+\k{ขั้นตัดสินใจ:} ระบุ NFR → นับทีม → ชี้ส่วนที่ต้อง scale แยก → ยึด 3-tier ค่าเริ่มต้น → บันทึกเหตุผล 1 ประโยคที่บังคับทางเลือก
+
+\topic{Scaling · หาคอขวดก่อนเพิ่มทรัพยากร}
+\k{Vertical (scale up)} เพิ่ม CPU/RAM/disk เครื่องเดิม (มีเพดานและเป็น SPOF) · \k{Horizontal (scale out)} เพิ่มเครื่องใน pool. เริ่มจากเครื่องเดียวเมื่อ web/DB แย่ง CPU/RAM/I/O → แยก data tier ก่อน แล้ววาง \k{Load Balancer} (public IP เดียว) กระจายงานให้ web ที่ผ่าน health check
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+\node[act] (u) at (3,0) {User};
+\node[act,fill=bluehead!38] (lb) at (11.5,0) {LB};
+\node[act,minimum width=9mm] (w1) at (23,3.5) {Web 1};
+\node[act,minimum width=9mm] (w2) at (23,-3.5) {Web 2};
+\node[act,fill=minthead!38,minimum width=14.5mm] (state) at (39.5,0) {Session store};
+\draw[flow] (u.east)--(lb.west);
+\draw[flow] (lb.east)--(w1.west);\draw[flow] (lb.east)--(w2.west);
+\draw[flow] (w1.east)--(state.west);\draw[flow] (w2.east)--(state.west);
+\end{tikzpicture}\end{center}
+
+{\smalltable\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{10.8mm}|Y|}\hline
+\rowcolor{lightrow}อาการคอขวด & วิธีแก้ตรงชั้น / ข้อควรระวัง\\\hline
+Web CPU 100\% & เพิ่ม web servers หลัง LB + auto-scale ตาม CPU หรือ queue\\\hline
+Session หลุด & ย้าย state ไป \k{Shared session store} (Redis/JWT) ให้ทุก web stateless\\\hline
+DB อ่านหนัก & \k{Read replicas} แบ่งอ่าน (primary เขียน; ระวัง replication lag; primary ล่ม → promote replica)\\\hline
+อ่านค่าเดิมซ้ำ & \k{Cache} (read-through: hit คืนเลย · miss อ่าน DB แล้วเติม) · คุม TTL, LRU eviction และแผนตอน cache ว่าง\\\hline
+Static ไกลช้า & \k{CDN} เสิร์ฟ JS/CSS/ภาพ/วิดีโอจาก edge ใกล้ผู้ใช้ · \r{API ยังวิ่งเข้า origin} · invalidate/version URL (\code{?v=2})\\\hline
+งานหนัก/ค้าง & \k{Message queue} รับงานแล้วตอบทันที ให้ worker ทำ async · ทน worker ล่มและ scale worker แยกได้\\\hline
+\end{tabularx}}
+
+\k{Multi-region}: GeoDNS + data center สำรอง ลด RTT/กัน region ล่ม · แลกกับ routing, async replication lag และต้องทดสอบทุก region. \k{Sharding}: แบ่งแถวตาม sharding key (เช่น \code{hash(user\_id)\%4}) ที่กระจายสม่ำเสมอ อยู่ใน query บ่อย และเปลี่ยนยาก · ระวัง resharding (consistent hashing), hot shard และ cross-shard join (ต้อง denormalize). \r{Replica = สำเนาชุดเดิม · Shard = คนละส่วน · Read replica/Cache ไม่แก้ DB write bottleneck ตรง ๆ}
+
+\k{Observability}: \k{Logs} = เหตุการณ์ตามลำดับ · \k{Metrics} = ตัวเลขตามเวลา (host, tier, business). \k{Availability}: stateless + redundancy + multi-region + monitoring · \k{Performance}: cache, CDN, shard, split services
+
+\topic{เลือก Tech Stack ตามงานและทีม}
+\k{MERN} (MongoDB/Express/React/Node.js): JS ทั้งทีม, one-way binding/Virtual DOM, UI โต้ตอบไว · \k{MEAN} (Angular): two-way/Real DOM, โครงสร้างชัดสำหรับองค์กร · \k{LAMP} (Linux/Apache/MySQL/PHP): เว็บสัมพันธ์ดั้งเดิม ทีมถนัด PHP · \k{Rails} (Ruby/PostgreSQL): convention over configuration ออกงาน CRUD เร็ว. \k{SQL} เด่น join/schema (ค่าเริ่มต้น) · \k{NoSQL} ไม่เน้น join. \b{หลักเลือก:} stack ที่ทีม debug ได้จริงสำคัญกว่าความหรู
+
+\boxnote{\k{สูตรวิเคราะห์ Scaling:} อาการ → ชั้นที่ตัน → วิธีแก้ตรงจุด → ข้อแลกเปลี่ยน (แยกให้ชัด: web CPU, session, DB read, DB write, static asset หรือ async job)}

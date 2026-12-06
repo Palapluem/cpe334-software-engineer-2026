@@ -1,0 +1,87 @@
+\band{orangehead}{Practice Final · Git Commit Graphs}
+\topic{Ex. 1 · ExamScore: Divergent Sprint History}
+\k{ตั้งต้น:} ประวัติร่วม \code{A–B–C} (\code{main}, \code{origin/main} → C). User A ทำ \code{D} (เอกสาร) แล้ว push ขึ้น GitHub \code{sprint\_1\_staging}. User B ทำ \code{E} (แก้ \code{scores.csv}) บนเครื่อง B (คนละไฟล์ ไม่ชน). \k{ทุกข้อวาดจากเครื่อง B}. ย่อ: \b{s = sprint\_1\_staging · o/s = origin/sprint\_1\_staging}
+
+{\smalltable\begin{tabularx}{\linewidth}{|Y|C{6.8mm}|C{5.6mm}|C{6.2mm}|C{5.6mm}|}\hline
+\rowcolor{lightrow}Ref บนเครื่อง B & ก่อน fetch & หลัง fetch & หลัง merge & หลัง push\\\hline
+main, o/main & C & C & C & C\\\hline
+HEAD → s & E & E & F & F\\\hline
+o/s (local ref) & C (เก่า) & D & D & F\\\hline
+s บน GitHub & D & D & D & F\\\hline
+\end{tabularx}}
+
+\k{1.1 ก่อน fetch:} เครื่อง B รู้จักแค่ \code{A–B–C–E} (\r{ไม่วาด D} เพราะยังไม่ fetch; \code{o/s} ยังค้างที่ C). \k{1.2 หลัง \code{git fetch origin}:} ดึง D และเลื่อนเฉพาะ \code{o/s} C→D; \code{HEAD}, \code{s} และไฟล์ใน working tree ไม่เปลี่ยน. \k{1.3 ตอบ:} (a) \k{No} (fetch ไม่ merge), (b) \k{No} (\code{--ff-only} ล้มเพราะ E ไม่ใช่ ancestor ของ D), (c) \k{Yes} (ประวัติแตกสายต้องสร้าง merge commit แม้ไฟล์ไม่ชน)
+
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,gc/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.3mm,font=\fontsize{7.0}{7.2}\selectfont}]
+\node[gc] (a) at (2,0) {A};\node[gc] (b) at (7.8,0) {B};\node[gc,fill=bluehead!30] (c) at (13.6,0) {C};
+\node[gc] (e) at (28,0) {E};\node[gc] (d) at (28,6.2) {D};
+\draw (a)--(b)--(c)--(e);\draw (c)--(d);
+\node[tinytext,below=1pt of c] {main, o/main};
+\node[tinytext,below=1pt of e] {HEAD → s};
+\node[tinytext,right=1.5pt of d] {o/s};
+\node[tinytext,above=0.5pt of c,text=keyblue] {\scriptsize base};
+\end{tikzpicture}\end{center}
+
+\k{1.4 Merge \& Push (ไม่ conflict):} อยู่บน \code{s} ที่ E → รัน 2 คำสั่ง:
+\cl{git merge origin/sprint\_1\_staging}
+\cl{git push origin sprint\_1\_staging}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,gc/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.3mm,font=\fontsize{7.0}{7.2}\selectfont}]
+\node[gc] (a) at (2,0) {A};\node[gc] (b) at (8,0) {B};\node[gc,fill=bluehead!30] (c) at (14,0) {C};
+\node[gc] (e) at (24.5,0) {E};\node[gc] (d) at (24.5,6) {D};\node[gc,fill=minthead!55] (f) at (36.5,0) {F};
+\draw (a)--(b)--(c)--(e)--(f);\draw (c)--(d)--(f);
+\node[tinytext,below=1pt of c] {main, o/main};
+\node[tinytext,below=1pt of f] {HEAD → s, o/s};
+\end{tikzpicture}\end{center}
+\k{อ่าน F:} base คือ C · \k{parent 1 = E} (สาขาที่ checkout), \k{parent 2 = D} (ที่ merge เข้า). ก่อน push \code{o/s} อยู่ที่ D; หลัง push เลื่อนมาที่ F
+
+\topic{1.5 ทางเลือกหลัง fetch (ก่อนมี F): แก้ Conflict}
+D และ E เพิ่ม comment ต่างกันในตำแหน่งเดียวกันของ \code{score\_data.py} → \code{git merge} หยุดรอแก้. ช่วง \mbox{\code{<<<<<<< HEAD}} ถึง \code{=======} มาจาก \k{E} · ช่วงล่างถึง \code{>>>>>>> origin/sprint\_1\_staging} มาจาก \k{D}. เก็บทั้ง 2 comment, ลบ markers, คงฟังก์ชันเดิม:
+\cl{\# Include boundary values 0 and 100 as valid scores.}
+\cl{\# Reject scores outside 0-100 before calculating statistics.}
+\cl{def validate\_score(score):}
+\cl{\hspace*{1em}return 0 <= score <= 100}
+จากนั้นจบ merge เดิม (\r{ไม่ต้องสั่ง \code{git merge} ซ้ำ}) และ push:
+\cl{git add score\_data.py}
+\cl{git commit -m "Keep both validation comments"}
+\cl{git push origin sprint\_1\_staging}
+\k{เทียบกราฟกับ 1.4:} โครงกราฟ, parents (E, D) และ pointers เหมือน 1.4 ทุกจุด ต่างแค่เนื้อหา/SHA ของ F
+
+\topic{Ex. 2 · ExamScore (กราฟใหม่แยกอิสระ): Hotfix \& Revert}
+\k{ตั้งต้นใหม่:} \code{main, o/main} ที่ \code{C} · \code{s, o/s} มี \code{C–D–E} (D = export ยังไม่เสร็จ, E = แก้คะแนนติดลบไม่ขึ้นกับ D). เอาเฉพาะ E ขึ้น \code{main} (\r{ห้าม merge \code{s} เพราะจะติด D}):
+\cl{git switch main}
+\cl{git cherry-pick E}
+\cl{git push origin main}
+เกิด commit ใหม่ \code{F} บน \code{main} (parent = C จึงคนละ SHA กับ E; \code{s} ยังอยู่ที่ E). Smoke test พบ F พัง → ย้อนโดยไม่ลบประวัติร่วม:
+\cl{git revert F}
+\cl{git push origin main}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm,gc/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3.3mm,font=\fontsize{7.0}{7.2}\selectfont}]
+\node[gc] (a) at (2,0) {A};\node[gc] (b) at (8,0) {B};\node[gc,fill=bluehead!30] (c) at (14,0) {C};
+\node[gc] (f) at (24.5,0) {F};\node[gc,fill=minthead!55] (g) at (36,0) {G};
+\node[gc] (d) at (24.5,-6.2) {D};\node[gc] (e) at (36,-6.2) {E};
+\draw (a)--(b)--(c)--(f)--(g);\draw (c)--(d)--(e);
+\node[tinytext,anchor=south east] at (42.5,2.2) {HEAD → main, o/main};
+\draw[flow] (36,2.3)--(g.north);
+\node[tinytext,below=1pt of e] {s, o/s};
+\end{tikzpicture}\end{center}
+\k{ผล:} \code{G} กลับผลของ F โดยยังเก็บ F ไว้ในประวัติ (ปลอดภัยต่อทีม) และ D–E บน \code{s} คงเดิม
+
+\topic{คำสั่ง Git สำคัญ \& จุดที่มักสับสน}
+{\smalltable\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{21.5mm}|Y|}\hline
+\rowcolor{lightrow}คำสั่ง Git & ผลต่อกราฟและ refs\\\hline
+\code{git switch <b> / -c} & ย้าย HEAD ไป branch เดิม / สร้างใหม่ที่ HEAD\\\hline
+\code{git status / diff} & ดู branch/conflict · \code{diff --cached} ดู staged\\\hline
+\code{git log --oneline --graph --decorate --all} & ดู SHA สั้น เส้นประวัติ และทุก refs (ไม่ fetch)\\\hline
+\code{git fetch origin} & ดึง commits + เลื่อน \code{origin/*} เท่านั้น ไม่ merge\\\hline
+\code{git pull origin <b>} & fetch + integrate เข้า branch ปัจจุบัน (เช็ก \code{HEAD})\\\hline
+\code{git merge --ff-only} & ยอมเฉพาะ FF · \code{--abort} ยกเลิก merge ค้าง\\\hline
+\code{git add <file>} & stage เฉพาะไฟล์ที่ระบุ (\r{ห้ามใช้ \code{git add .}})\\\hline
+\code{git commit / push} & สร้าง commit · \code{push} ส่งขึ้น GitHub\\\hline
+\end{tabularx}}
+
+\topic{กรณีเปลี่ยนชื่อ Branch / Commit (GradeBook)}
+\r{ห้ามยืมชื่อ commit ข้ามข้อ!} แต่ละข้อเริ่มจากกราฟของตน:
+· \k{G1 (FF):} \code{main} ที่ C, \code{feature/export} ที่ D, GitHub \code{main} มี E (ลูก C). \code{fetch} → \code{origin/main} E, \code{main} C, \code{HEAD→feature} D · \code{switch main} + \code{merge origin/main} → \k{FF} ตรงไป E (\code{feature} ยัง D)
+· \k{G2–G4:} แทนด้วย \code{sprint\_2\_staging} และ \code{grade\_calc.py}; ฝั่งบน conflict (\code{HEAD}) คือสาขาที่ checkout อยู่
+· \k{G5–G6:} staging มี D–E–F → cherry-pick E ได้ \code{G} บน \code{main}; revert G ได้ \code{H} (ไม่ปนกับ F/G ของ Ex. 2)
+
+\boxnote{\k{ลำดับวาดกราฟทุกข้อ:} 1) นับ commits ที่เครื่องรู้จักจริง 2) วาง ancestry/parents 3) วาง local branches 4) วาง \code{origin/*} 5) ติด \code{HEAD → current\_branch}}

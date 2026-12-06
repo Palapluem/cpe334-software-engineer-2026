@@ -1,0 +1,118 @@
+% Shared styling for CPE334 Final Mock Exam and Thai Solutions.
+% Matches Midterm mock exam margins, header/footer clearance, typography, and KMUTT cover assets.
+\providecommand{\MidtermAssets}{../midterm}
+\usepackage{fontspec,polyglossia,graphicx,tikz,geometry,enumitem,array,lastpage,amssymb,amsmath,tabularx,longtable,fancyvrb,multirow}
+\usepackage[table]{xcolor}
+\usepackage[unicode,hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\setmainlanguage{thai}
+\setotherlanguage{english}
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip=0pt plus 1pt
+\setmainfont[Scale=1.33,Path=\MidtermAssets/fonts/,Extension=.ttf,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{THSarabunNew}
+\newfontfamily\thaifont[Scale=1.33,Script=Thai,Path=\MidtermAssets/fonts/,Extension=.ttf,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{THSarabunNew}
+\newfontfamily\coverfont[Path=\MidtermAssets/fonts/,Extension=.ttf,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{THSarabunNew}
+\newfontfamily\thaifonttt[Scale=0.92]{Menlo}
+\setmonofont[Scale=0.92]{Menlo}
+
+\definecolor{headblue}{HTML}{D6E6F5}
+\definecolor{subhead}{HTML}{EEF4FA}
+\definecolor{gitpanelborder}{RGB}{190,193,197}
+\definecolor{gitpanelbackground}{RGB}{243,244,246}
+\definecolor{ansblue}{HTML}{1B479C}
+\definecolor{ansred}{HTML}{B42318}
+
+% Match Midterm print-safe margins and generous header/footer clearance.
+\geometry{top=0.8in,bottom=1in,left=0.8in,right=0.8in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.10}
+\setlist{leftmargin=1.5em,itemsep=2pt,parsep=0pt,topsep=2pt}
+
+\pagestyle{headandfoot}
+\extraheadheight{0.2in}
+\providecommand{\BookKind}{ข้อสอบ}
+\newcommand{\examheader}{\makebox[\textwidth][l]{{\fontsize{9}{11}\selectfont ชื่อ-นามสกุล \hrulefill\quad รหัสนักศึกษา \makebox[1.9in]{\hrulefill}}}}
+\firstpageheader{\examheader}{}{}
+\runningheader{\examheader}{}{}
+\firstpagefooter{{\fontsize{9}{11}\selectfont\textit{\BookKind รายวิชา CPE334 Software Engineering ปลายภาคการศึกษาที่ 1/2569}}}{}{{\fontsize{9}{11}\selectfont\textit{หน้าที่ \thepage/\pageref{LastPage}}}}
+\runningfooter{{\fontsize{9}{11}\selectfont\textit{\BookKind รายวิชา CPE334 Software Engineering ปลายภาคการศึกษาที่ 1/2569}}}{}{{\fontsize{9}{11}\selectfont\textit{หน้าที่ \thepage/\pageref{LastPage}}}}
+
+\newcommand{\code}[1]{\leavevmode{\ttfamily\fontsize{9.5}{12.5}\selectfont #1}}
+\newcommand{\ans}[1]{\textcolor{ansblue}{\textbf{#1}}}
+\newcommand{\warn}[1]{\textcolor{ansred}{\textbf{#1}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Bilingual instruction / scenario block: English left, Thai right in a ruled two-column box.
+\newlength{\contentcolwidth}
+\newenvironment{contenttable}{%
+  \par\begingroup
+  \setlength{\parskip}{0pt}%
+  \linespread{1.05}\selectfont
+  \setlength{\LTpre}{2pt}\setlength{\LTpost}{3pt}%
+  \setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}%
+  \setlength{\extrarowheight}{1.8pt}%
+  \setlength{\contentcolwidth}{\dimexpr(\linewidth-4\tabcolsep-3\arrayrulewidth)/2\relax}%
+  \begin{longtable}{|>{\raggedright\arraybackslash}p{\contentcolwidth}|>{\raggedright\arraybackslash}p{\contentcolwidth}|}\hline
+  \endfirsthead
+  \hline
+  \endhead
+}{%
+  \end{longtable}\endgroup\vspace{2pt}}
+\newcommand{\crow}[2]{#1 & #2\\[3pt]\hline}
+
+% Clean Midterm-style Part, Question, and Sub-question headings (no meta tags or colored banners on exam).
+\newcommand{\parthead}[3]{%
+  \par\vspace{1pt}%
+  \noindent\textbf{\large ส่วนที่ #1\quad (#2 คะแนน)\quad #3}\par\medskip}
+\newcommand{\qhead}[3]{%
+  \par\vspace{4pt}%
+  \noindent\textbf{ข้อ #1\quad (#3 คะแนน): #2}\par\vspace{2pt}}
+\newcommand{\subhead}[3]{%
+  \par\vspace{4pt}%
+  \noindent\textbf{#1\quad (#2 คะแนน)\quad #3}\par\vspace{2pt}}
+\newcommand{\continued}[1]{%
+  \par\vspace{1pt}\noindent\textbf{#1}\par\vspace{2pt}}
+
+% Bilingual inline pair inside table cells (EN on top, TH below).
+\newcommand{\bi}[2]{{\fontsize{9.0}{10.9}\selectfont #1\par\vspace{1.2pt}#2}}
+
+% Writable answer areas with explicit height or auto-fill to footer.
+\newcommand{\blankbox}[1]{%
+  \par\vspace{2pt}\noindent\fbox{\parbox[t][#1][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\strut}}\par\vspace{3pt}}
+\newcommand{\labeledbox}[2]{%
+  \par\vspace{2pt}\noindent\textbf{#1}\par\vspace{1.5pt}%
+  \noindent\fbox{\parbox[t][#2][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\strut}}\par\vspace{3pt}}
+\newcommand{\ansline}[1]{\par\vspace{2pt}\noindent\textbf{#1}\ \hrulefill\par\vspace{2pt}}
+\newdimen\answerroom
+\newcommand{\answerfill}{%
+  \par\smallskip\begingroup
+  \answerroom=\dimexpr\pagegoal-\pagetotal-2\fboxsep-2\fboxrule-14pt\relax
+  \ifdim\answerroom>20mm
+    \noindent\fbox{\parbox[t][\answerroom][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\strut}}\par
+  \else
+    \PackageError{final-exam}{Only \the\answerroom\space remains for answerfill on page \thepage}{Move part of this prompt to another page.}%
+  \fi\endgroup}
+
+% Monospace framed panel for Git graphs, commands, and pseudocode.
+\newsavebox{\gitpanelbox}
+\newcommand{\gitpanelfont}{\fontsize{9.8}{13}\selectfont}
+\newenvironment{gitpanel}{%
+  \VerbatimEnvironment
+  \par\smallskip\begingroup
+  \setlength{\fboxsep}{6pt}\setlength{\fboxrule}{.4pt}%
+  \begin{lrbox}{\gitpanelbox}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+  \begin{Verbatim}[fontsize=\gitpanelfont,baselinestretch=1]%
+}{%
+  \end{Verbatim}
+  \end{minipage}%
+  \end{lrbox}%
+  \noindent\fcolorbox{gitpanelborder}{gitpanelbackground}{\usebox{\gitpanelbox}}%
+  \par\endgroup\smallskip
+}

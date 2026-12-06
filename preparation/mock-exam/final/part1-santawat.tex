@@ -1,0 +1,168 @@
+\parthead{1}{40}{สถาปัตยกรรมซอฟต์แวร์ การขยายระบบ และ DevOps}
+
+% ============================================================================
+\subhead{1.1}{5}{Matching systems to architectures --- จับคู่ระบบกับสถาปัตยกรรมซอฟต์แวร์}
+\begin{contenttable}
+\crow{For each system, write the letter of the architecture that best suits it. A letter may be used more than once, or not at all.}
+{สำหรับแต่ละระบบ ให้ระบุตัวอักษรของสถาปัตยกรรมที่เหมาะสมที่สุด ตัวอักษรหนึ่งตัวสามารถใช้ซ้ำได้มากกว่าหนึ่งครั้ง หรืออาจไม่ถูกใช้เลยก็ได้}
+\end{contenttable}
+
+\begin{center}\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\linewidth}{|C{10mm}|Y|C{10mm}|Y|C{10mm}|Y|}\hline
+\rowcolor{headblue}\textbf{Letter} & \textbf{Architecture} & \textbf{Letter} & \textbf{Architecture} & \textbf{Letter} & \textbf{Architecture}\\\hline
+\textbf{A} & Monolithic & \textbf{C} & Service-oriented architecture (SOA) & \textbf{E} & Peer-to-peer\\\hline
+\textbf{B} & Microservices & \textbf{D} & Serverless & \textbf{F} & Event-driven\\\hline
+\end{tabularx}
+\end{center}
+\vspace{-4pt}
+\begin{center}\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\linewidth}{|C{8mm}|Y|C{23mm}|}\hline
+\rowcolor{headblue}\textbf{No.} & \textbf{System and facts / ระบบและข้อเท็จจริง} & \textbf{Architecture (letter)}\\\hline
+1 & \bi{Smart-factory air monitor. Eighty sensors publish an \code{air\_reading} message whenever dust rises. An exhaust controller, safety siren, and audit logger independently subscribe and react asynchronously without knowing one another.}
+{ระบบตรวจคุณภาพอากาศในโรงงานอัจฉริยะ เซ็นเซอร์ 80 จุดส่งข้อความ \code{air\_reading} เมื่อฝุ่นเกินเกณฑ์ โดยตัวคุมพัดลม ไซเรนเตือน และตัวบันทึกข้อมูลรับข้อความไปทำงานแบบอะซิงโครนัสแยกกันโดยไม่ต้องรู้จักกัน} & \\[1pt]\hline
+2 & \bi{Charity year-end e-receipt generator. Nearly idle for 11 months, then in late December about 25,000 donors submit requests taking around 600 ms each. Wants pay-per-execution billing and accepts one cloud provider.}
+{ระบบออกใบเสร็จภาษีอิเล็กทรอนิกส์ปลายปี แทบไม่มีคนใช้ตลอด 11 เดือน แต่ปลายเดือนธันวาคมมีผู้บริจาคราว 25,000 คนส่งคำขอที่ใช้เวลาราว 600 ms ต่อครั้ง ต้องการจ่ายเงินตามจำนวนครั้งที่รันและยอมรับคลาวด์รายเดียวได้} & \\[1pt]\hline
+3 & \bi{Music-department repair log. One staff programmer builds and maintains this simple CRUD web app for about 55 instructors on the department's single on-premises server.}
+{ระบบบันทึกการซ่อมเครื่องดนตรีของภาควิชาดนตรี โปรแกรมเมอร์คนเดียวพัฒนาและดูแลระบบ CRUD พื้นฐานสำหรับอาจารย์ราว 55 คน บนเซิร์ฟเวอร์เครื่องเดียวของภาควิชา} & \\[1pt]\hline
+4 & \bi{Multi-city parcel-courier platform. Five separate teams own dispatch, customs, billing, live courier GPS tracking, and customer portal, deploying independently. Tracking scales 12$\times$ during flash sales; each service owns its database.}
+{แพลตฟอร์มส่งพัสดุหลายเมือง มี 5 ทีมดูแลงานส่ง ศุลกากร คิดเงิน ติดตาม GPS และหน้าเว็บลูกค้า โดยปล่อยงานแยกอิสระ ช่วงแฟลชเซลบริการ GPS ขยาย 12 เท่าจากคิดเงิน และแต่ละบริการแยกฐานข้อมูลของตนเอง} & \\[1pt]\hline
+5 & \bi{Regional airline integration. Three acquired airlines keep legacy reservation, baggage, and loyalty systems from separate vendors. New apps reuse shared enterprise services via standardized contracts and a central service bus.}
+{ระบบเชื่อมโยงเครือสายการบิน สายการบิน 3 แห่งคงระบบจอง สัมภาระ และสะสมไมล์เดิมจากคนละผู้พัฒนา แอปใหม่ต้องเรียกใช้บริการร่วมขององค์กรผ่านสัญญามาตรฐานและ Enterprise Service Bus ส่วนกลาง} & \\[1pt]\hline
+\end{tabularx}
+\end{center}
+
+\clearpage
+% ============================================================================
+\subhead{1.2}{10}{Checking proposed architectures --- ตรวจสอบความเหมาะสมของสถาปัตยกรรมที่เสนอ}
+\begin{contenttable}
+\crow{For each proposal, write \textbf{Yes} if it suits the system and \textbf{No} if it does not. If you write \textbf{No}, state in a few words the fact about the system that makes the proposal unsuitable.}
+{สำหรับแต่ละข้อเสนอ ให้เขียน \textbf{Yes} หากเหมาะสมกับระบบ และเขียน \textbf{No} หากไม่เหมาะสม หากตอบ \textbf{No} ให้ระบุสั้น ๆ ถึงข้อเท็จจริงของระบบที่ทำให้ข้อเสนอนั้นไม่เหมาะ}
+\end{contenttable}
+\vspace{-4pt}
+\begin{center}\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\linewidth}{|C{8mm}|Y|C{22mm}|C{14mm}|L{38mm}|}\hline
+\rowcolor{headblue}\textbf{No.} & \textbf{System and facts / ข้อเท็จจริงของระบบ} & \textbf{Proposed architecture} & \textbf{Suits? (Yes/No)} & \textbf{If No: the fact that makes it unsuitable}\\\hline
+1 & \bi{Nightly telescope calibration pipeline. Twenty raw sky datasets each keep CPU at 100\% continuously for about 45 minutes before writing calibrated output.}
+{ระบบประมวลผลภาพกล้องโทรทรรศน์ประจำคืน ชุดข้อมูลดิบ 20 ชุดใช้ CPU เต็ม 100\% ต่อเนื่องราว 45 นาทีต่อชุดจึงจะเสร็จ} & Serverless & & \\[3pt]\hline
+2 & \bi{Inter-broker securities order book. Across 4 partner brokers, every node must immediately reflect one strictly consistent global sequence so no share matches twice.}
+{ระบบจับคู่คำสั่งซื้อขายหลักทรัพย์ข้าม 4 โบรกเกอร์ ทุกโหนดต้องเห็นลำดับตรงกันทันทีอย่างเคร่งครัด เพื่อไม่ให้จับคู่หุ้นซ้ำสองครั้ง} & Peer-to-peer & & \\[3pt]\hline
+3 & \bi{Neighborhood bakery ingredient ledger. One developer builds and maintains this simple recipe and cost app for about 35 staff on the bakery's single VPS.}
+{ระบบคำนวณต้นทุนวัตถุดิบร้านเบเกอรี่ นักพัฒนาคนเดียวสร้างและดูแลระบบสำหรับพนักงานราว 35 คน บน VPS เครื่องเดียวของร้าน} & Monolithic & & \\[3pt]\hline
+4 & \bi{Coffee-chain POS coupon checker. Standalone app not reused by any enterprise system; checkout barcode checks must reply within 35 ms.}
+{ระบบตรวจคูปองที่จุดขายร้านกาแฟ เป็นแอปเดี่ยวที่ไม่ได้แชร์ให้ระบบองค์กรอื่นใช้ และต้องตรวจบาร์โค้ดตอบกลับเครื่องคิดเงินภายใน 35 ms} & Service-oriented architecture (SOA) & & \\[3pt]\hline
+5 & \bi{Campus debate-tournament pairing sheet. Two sophomore students build it over one weekend for about 90 debaters; neither has ever managed more than one server.}
+{เว็บจัดคู่แข่งโต้วาทีของชมรม นักศึกษาปี 2 สองคนสร้างในสุดสัปดาห์เดียวสำหรับผู้แข่งราว 90 คน และทั้งคู่ไม่เคยดูแลหลายเซิร์ฟเวอร์มาก่อน} & Microservices & & \\[3pt]\hline
+\end{tabularx}
+\end{center}
+
+\clearpage
+% ============================================================================
+\subhead{2.1}{10}{Resolving scaling problems --- การแก้ปัญหาการขยายระบบ}
+\begin{contenttable}
+\crow{For each row, put a tick (\checkmark) under \textbf{every} change that removes the problem, and leave the other cells empty. \textbf{A row may need more than one tick.}}
+{ในแต่ละแถว ให้ทำเครื่องหมายถูก (\checkmark) ใต้\textbf{ทุก}วิธีการที่ช่วยแก้ปัญหานั้นได้ และเว้นช่องอื่นว่างไว้ \textbf{หนึ่งแถวอาจต้องทำเครื่องหมายถูกมากกว่าหนึ่งช่อง}}
+\end{contenttable}
+\vspace{-4pt}
+\begin{center}\renewcommand{\arraystretch}{1.02}
+\begin{tabularx}{\linewidth}{|C{7mm}|Y|C{11.5mm}|C{12.5mm}|C{12mm}|C{10mm}|C{9.5mm}|C{12.5mm}|}\hline
+\rowcolor{headblue}\textbf{No.} & \textbf{Problem / ปัญหา (ระบบ UniTick)} & {\fontsize{9.2}{10.5}\selectfont\textbf{More web servers}} & {\fontsize{9.2}{10.5}\selectfont\textbf{Shared session store}} & {\fontsize{9.2}{10.5}\selectfont\textbf{Read replicas}} & {\fontsize{9.2}{10.5}\selectfont\textbf{Cache}} & {\fontsize{9.2}{10.5}\selectfont\textbf{CDN}} & {\fontsize{9.2}{10.5}\selectfont\textbf{Message queue}}\\\hline
+1 & \bi{When concert tickets go on sale at 10:00, the only UniTick web server hits 100\% CPU rendering seat pages and requests time out, while PostgreSQL CPU is only 12\%.}
+{เมื่อเปิดขายบัตรเวลา 10:00 น. เว็บเซิร์ฟเวอร์เครื่องเดียวของ UniTick ใช้ CPU เต็ม 100\% จนคำขอหมดเวลา ขณะที่ฐานข้อมูล PostgreSQL ใช้ CPU เพียง 12\%} & & & & & & \\[1pt]\hline
+2 & \bi{After adding 3 web servers behind a load balancer, buyers must log in again and lose held seats whenever the next HTTP request hits a different web server.}
+{หลังเพิ่มเว็บเซิร์ฟเวอร์เป็น 3 เครื่องหลัง load balancer ผู้ซื้อถูกบังคับให้ล็อกอินใหม่และที่นั่งที่เลือกไว้หายไปเมื่อคำขอถัดไปถูกส่งไปอีกเครื่อง} & & & & & & \\[1pt]\hline
+3 & \bi{On the lineup page, primary DB CPU reaches 96\%. Monitoring shows 92\% of queries repeatedly read the same unchanged event catalog and price tables (8\% writes).}
+{ในหน้ารายการงาน CPU ของฐานข้อมูลหลักพุ่ง 96\% โดย 92\% เป็นการอ่านตารางรายการงานและราคาเดิมซ้ำ ๆ ขณะที่การเขียนมีเพียง 8\%} & & & & & & \\[1pt]\hline
+4 & \bi{Overseas fans wait 6 s for 10 MB venue maps, JS bundles, and fonts to download from Bangkok, while JSON API responses return in 70 ms.}
+{ผู้ชมในยุโรปและญี่ปุ่นรอโหลดรูปผังที่นั่ง 10 MB ไฟล์ JS และฟอนต์จากกรุงเทพฯ นาน 6 วินาที แม้ว่า API แบบ JSON จะตอบกลับใน 70 ms} & & & & & & \\[1pt]\hline
+5 & \bi{Checkout takes 14 s because it synchronously builds a PDF ticket and calls an external SMTP server; when SMTP drops for 5 min, orders fail and receipts are lost.}
+{การยืนยันซื้อช้าถึง 14 วินาทีเพราะต้องรอสร้าง PDF และส่งอีเมลผ่าน SMTP ทันที และเมื่อ SMTP ล่ม 5 นาที คำสั่งซื้อจะล่มและใบเสร็จสูญหาย} & & & & & & \\[1pt]\hline
+\end{tabularx}
+\end{center}
+
+\clearpage
+% ============================================================================
+\subhead{3.1}{5}{Matching teams to branching workflows --- เลือก Branching Workflow ให้เหมาะกับทีม}
+\begin{contenttable}
+\crow{For each team, write the workflow that best suits it (\textbf{GitFlow}, \textbf{GitHub Flow}, or \textbf{TBD}), and state in a few words the fact about the team that decides your choice.}
+{สำหรับแต่ละทีม ให้ระบุ workflow ที่เหมาะสมที่สุด (\textbf{GitFlow}, \textbf{GitHub Flow} หรือ \textbf{TBD}) พร้อมอธิบายสั้น ๆ ถึงข้อเท็จจริงของทีมที่เป็นตัวตัดสิน}
+\end{contenttable}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{10mm}|Y|C{23mm}|L{39mm}|}\hline
+\rowcolor{headblue}\textbf{Team} & \textbf{Facts / ข้อเท็จจริงของทีม} & \textbf{Workflow} & \textbf{Reason: the fact that decides it}\\\hline
+1 & \bi{Five developers operate a dormitory repair portal with a single version in production. Each change stays on a short branch for 1–2 days, passes a PR review, and deploys right after merge without feature flags.}
+{ทีม 5 คนดูแลเว็บแจ้งซ่อมหอพักที่มีเพียง 1 เวอร์ชันบน production งานแต่ละชิ้นอยู่บน branch สั้น 1–2 วัน ผ่านการ review PR แล้วปล่อยใช้งานทันทีหลัง merge โดยไม่ใช้ feature flags} & & \\[4pt]\hline
+2 & \bi{An avionics flight-log tablet app has airlines running both v2.x and v3.x in active fleets; both receive security fixes, and aviation auditors must approve every release formally before rollout.}
+{แอปบันทึกการบินบนแท็บเล็ตมีสายการบินใช้งานอยู่ทั้ง v2.x และ v3.x ซึ่งต้องออกแพตช์ความปลอดภัยให้ทั้งสองรุ่น และผู้ตรวจสอบด้านการบินต้องอนุมัติอย่างเป็นทางการก่อนปล่อยทุกรุ่น} & & \\[4pt]\hline
+3 & \bi{Nine senior engineers build a single-version B2B billing analytics SaaS backed by a fast 3-minute test suite. Developers merge tiny changes into \code{main} several times per day and hide incomplete screens behind feature flags.}
+{วิศวกรอาวุโส 9 คนพัฒนา SaaS วิเคราะห์บิล B2B ที่มี 1 เวอร์ชัน พร้อมชุดทดสอบอัตโนมัติ 3 นาทีที่ครอบคลุมสูง ทุกคนรวมงานชิ้นเล็กเข้า \code{main} วันละหลายครั้ง และซ่อนหน้าจอที่ยังไม่เสร็จด้วย feature flags} & & \\[4pt]\hline
+4 & \bi{Two developers maintain the university gym locker-booking app (one live version). Fixes sit on brief branches reviewed via PRs and ship automatically right after merging; the team uses no feature flags.}
+{นักพัฒนา 2 คนดูแลระบบจองตู้ล็อกเกอร์ศูนย์กีฬาที่มีรุ่นใช้งานจริงเพียงรุ่นเดียว การแก้ไขอยู่บน branch สั้น ผ่านการตรวจ PR และ deploy ทันทีหลัง merge โดยไม่ใช้ feature flags} & & \\[4pt]\hline
+5 & \bi{An enterprise hotel PMS software is installed on-premises by clients on versions 5 and 6; each edition needs separate release stabilization, formal QA sign-off, and targeted hotfixes.}
+{ซอฟต์แวร์บริหารโรงแรมติดตั้งในองค์กรที่ลูกค้ายังใช้งานทั้งรุ่น 5 และ 6 ต้องมีสาขาเตรียมรุ่น การเซ็นรับรอง QA และ hotfix แยกตามแต่ละรุ่นที่สนับสนุน} & & \\[4pt]\hline
+\end{tabularx}
+\end{center}
+
+\clearpage
+% ============================================================================
+\subhead{3.2}{5}{Container orchestration, IaC, CI and CD --- จำแนกแนวคิด DevOps จากสถานการณ์}
+\begin{contenttable}
+\crow{For each situation, write the letter of the concept it illustrates. A letter may be used more than once, or not at all.}
+{สำหรับแต่ละสถานการณ์ ให้เขียนตัวอักษรของแนวคิดที่สอดคล้องที่สุด ตัวอักษรหนึ่งตัวสามารถใช้ซ้ำหรือไม่ใช้เลยก็ได้}
+\end{contenttable}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{10mm}|Y|C{10mm}|Y|C{10mm}|Y|}\hline
+\rowcolor{headblue}\textbf{Letter} & \textbf{Concept} & \textbf{Letter} & \textbf{Concept} & \textbf{Letter} & \textbf{Concept}\\\hline
+\textbf{A} & Container orchestration (e.g. Kubernetes) & \textbf{C} & Continuous Integration (CI) & \textbf{E} & Continuous Deployment\\\hline
+\textbf{B} & Infrastructure as Code (IaC) & \textbf{D} & Continuous Delivery & & \\\hline
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{8mm}|Y|C{23mm}|}\hline
+\rowcolor{headblue}\textbf{No.} & \textbf{Situation / สถานการณ์} & \textbf{Concept (letter)}\\\hline
+1 & \bi{On every pull request, GitHub Actions installs packages, builds the TypeScript server, and runs automated tests; any failure keeps the merge button blocked.}
+{ทุกครั้งที่เปิดหรืออัปเดต PR ระบบ GitHub Actions จะติดตั้งแพ็กเกจ คอมไพล์ TypeScript และรันชุดทดสอบอัตโนมัติ หากไม่ผ่านจะไม่อนุญาตให้ merge} & \\[2pt]\hline
+2 & \bi{After every merge to \code{main}, the pipeline builds a container image, verifies tests, and automatically deploys it to staging, where it waits until a release manager approves promotion to production.}
+{หลังการ merge เข้า \code{main} ทุกครั้ง pipeline จะสร้าง image ทดสอบ และปล่อยขึ้น staging อัตโนมัติ จากนั้นรอจนผู้จัดการรุ่นกดอนุมัติจึงปล่อยขึ้น production} & \\[2pt]\hline
+3 & \bi{Kubernetes rolls out v3.2 billing pods gradually; when new pods fail liveness and readiness probes, it automatically stops the rollout and restores v3.1 pods.}
+{Kubernetes ค่อย ๆ ทยอยปล่อย pod ของบริการคิดเงินรุ่น v3.2 เมื่อ pod ใหม่ไม่ผ่าน health probe ระบบจะหยุดอัปเดตและกู้คืนรุ่น v3.1 กลับอัตโนมัติ} & \\[2pt]\hline
+4 & \bi{Every commit passing automated unit, security, and smoke checks reaches production customers within minutes with zero human approval step.}
+{ทุก commit ที่ผ่านการตรวจ unit, security และ smoke อัตโนมัติทั้งหมดจะถูกปล่อยสู่ผู้ใช้จริงบน production ทันทีโดยไม่มีขั้นตอนรอคนอนุมัติ} & \\[2pt]\hline
+5 & \bi{A versioned Terraform definition in Git declaratively specifies the VPC, Redis cluster, Cloud SQL database, and load balancer so engineers can spin up an identical QA region in one command.}
+{ไฟล์ Terraform ที่เก็บเวอร์ชันไว้ใน Git กำหนดโครงสร้าง VPC, Redis, Cloud SQL และ load balancer แบบ declarative เพื่อให้ทีมสร้างสภาพแวดล้อม QA ชุดเดิมซ้ำได้ทันที} & \\[2pt]\hline
+\end{tabularx}
+\end{center}
+
+\clearpage
+% ============================================================================
+\subhead{3.3}{5}{Pipeline checks --- จับคู่ปัญหาใน Pull Request กับการตรวจสอบใน Pipeline}
+\begin{contenttable}
+\crow{Each row describes a problem in a pull request. Write the letter of the check that detects it. A letter may be used more than once, or not at all.}
+{แต่ละแถวระบุปัญหาที่พบใน PR ให้เขียนตัวอักษรของตัวตรวจสอบที่ตรวจจับปัญหานั้นได้ ตัวอักษรหนึ่งตัวสามารถใช้ซ้ำหรือไม่ใช้เลยก็ได้}
+\end{contenttable}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{8mm}|Y|C{8mm}|Y|C{8mm}|Y|C{8mm}|Y|}\hline
+\rowcolor{headblue}\textbf{Ltr} & \textbf{Check} & \textbf{Ltr} & \textbf{Check} & \textbf{Ltr} & \textbf{Check} & \textbf{Ltr} & \textbf{Check}\\\hline
+\textbf{K} & Linter & \textbf{M} & Code coverage report & \textbf{O} & Dependency security scanner & \textbf{S} & Feature flag\\\hline
+\textbf{L} & Unit tests & \textbf{N} & Code quality metrics & \textbf{R} & Secret scanning & \textbf{T} & Load balancer health check\\\hline
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{8mm}|Y|C{23mm}|}\hline
+\rowcolor{headblue}\textbf{No.} & \textbf{Problem in the pull request / ปัญหาใน Pull Request} & \textbf{Check (letter)}\\\hline
+1 & \bi{A developer accidentally commits a live Google Cloud service-account private key file (\code{config/gcp-key.json}) in the PR.}
+{นักพัฒนาเผลอ commit ไฟล์คีย์ลับ service account ของ Google Cloud ที่ใช้งานจริง (\code{config/gcp-key.json}) เข้ามาใน PR} & \\[2pt]\hline
+2 & \bi{All tests pass, yet the automated analysis flags a new 220-line helper with cyclomatic complexity 28 and 40 duplicated lines across three handlers.}
+{เทสต์ผ่านทั้งหมด แต่เครื่องมือวิเคราะห์รายงานว่าฟังก์ชันใหม่ยาว 220 บรรทัดมี cyclomatic complexity สูงถึง 28 และคัดลอกโค้ดซ้ำ 40 บรรทัดใน 3 จุด} & \\[2pt]\hline
+3 & \bi{The \code{calcParkingFee(hours)} helper returns \code{240} instead of \code{160} for 4 parked hours, failing an assertion.}
+{ฟังก์ชัน \code{calcParkingFee(hours)} คืนค่า \code{240} แทนที่จะเป็น \code{160} สำหรับการจอด 4 ชั่วโมง จนไม่ผ่าน assertion} & \\[2pt]\hline
+4 & \bi{\code{package-lock.json} upgrades a CSV parser package to a version listed under a critical remote-code-execution CVE.}
+{ไฟล์ \code{package-lock.json} อัปเดตแพ็กเกจอ่านไฟล์ CSV เป็นรุ่นที่มีประกาศช่องโหว่ CVE ระดับวิกฤตที่เปิดให้รันโค้ดจากระยะไกล} & \\[2pt]\hline
+5 & \bi{A PR adds 55 lines of refund calculation logic, and the pipeline report shows 0\% of those new lines were executed during test runs.}
+{PR เพิ่มลอจิกคำนวณการคืนเงิน 55 บรรทัด และรายงานของ pipeline แสดงว่า 0\% ของบรรทัดใหม่เหล่านั้นถูกเรียกใช้งานระหว่างการทดสอบ} & \\[2pt]\hline
+\end{tabularx}
+\end{center}

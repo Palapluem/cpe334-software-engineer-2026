@@ -1,0 +1,26 @@
+% Compile with XeLaTeX via build.py from this directory.
+\documentclass[12pt,a4paper]{exam}
+\providecommand{\MidtermAssets}{../midterm}
+\newcommand{\BookKind}{เฉลยชุดฝึก}
+\input{style.tex}
+\hypersetup{
+  pdftitle={CPE334 Software Engineering - Final Practice Exam Solutions (Thai)},
+  pdfauthor={Wisit Suwannao},
+  pdfsubject={Thai Worked Solutions and Marking Guide for CPE334 Final Practice Exam}
+}
+\newcommand{\solpart}[2]{%
+  \par\vspace{6pt}\noindent\colorbox{headblue}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \textbf{\large ส่วนที่ #1\quad #2}%
+  }}\par\vspace{3pt}}
+\newcommand{\solhead}[2]{\par\vspace{5pt}\noindent\colorbox{subhead}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{#1}\hfill\textbf{#2}}}\par\vspace{2pt}}
+\newcommand{\altbox}[1]{\par\vspace{2pt}\noindent{\fontsize{9.5}{12.5}\selectfont\textcolor{ansblue}{\textbf{เกณฑ์รับคำตอบอื่น:}} #1}\par\vspace{2pt}}
+\begin{document}
+\linespread{1.08}\fontsize{10.5}{14}\selectfont
+\setlength{\parskip}{2.5pt}
+\begin{center}
+{\fontsize{16}{20}\selectfont\textbf{เฉลยและแนวทางการตรวจ ชุดฝึกสอบปลายภาค CPE334 Software Engineering}}\par
+{\fontsize{11}{14}\selectfont คู่กับ \texttt{CPE334\_Final\_Mock\_TH\_EN.pdf} · โครงสร้างทุกข้อ: \textbf{คำตอบ $\rightarrow$ ข้อเท็จจริงที่ตัดสิน $\rightarrow$ เหตุผล/วิธีคิด}}
+\end{center}
+\vspace{2pt}
+\input{answers.tex}
+\end{document}
