@@ -1,37 +1,38 @@
-\parthead{3}{40}{Git Workflow, GCP, UAT, ตัวชี้วัด และ Code Review}
+\parthead{3}{35}{Git Workflow, GCP, UAT, Metrics, and Code Review --- Git, คลาวด์ GCP, UAT, ตัวชี้วัด และ Code Review}
 
 % ============================================================================
-\qhead{7}{Git Commit Graphs, การแก้ Conflict, Hotfix เฉพาะจุด และการย้อนรุ่นอย่างปลอดภัย}{10}
+\qhead{7}{Git Commit Graphs, การแก้ Conflict, Hotfix เฉพาะจุด และการย้อนรุ่นอย่างปลอดภัย}{8}
 
 \begin{contenttable}
 \crow{\textbf{Context — ShuttleCLI (7.1–7.4):} Python CLI reading \code{routes.csv} and \code{schedule\_rules.py}; shared start \code{A---B---C} (\code{main}, \code{origin/main} at \code{C}). \textbf{Dev Namo} commits \code{D} (\code{README.md}) and pushes to GitHub \code{sprint\_3\_staging}. \textbf{Dev Tonkla} commits \code{E} (\code{routes.csv}) on local \code{sprint\_3\_staging} without fetching (\code{origin/sprint\_3\_staging} is still at \code{C}). Working trees are clean.}
 {\textbf{บริบท — ShuttleCLI (7.1–7.4):} โปรแกรม CLI อ่าน \code{routes.csv} และ \code{schedule\_rules.py} เริ่มร่วมกันที่ \code{A---B---C} (\code{main}, \code{origin/main} อยู่ที่ \code{C}) \textbf{Dev Namo} ทำ commit \code{D} (\code{README.md}) และ push ขึ้น GitHub \code{sprint\_3\_staging} ส่วน \textbf{Dev Tonkla} อยู่บน \code{sprint\_3\_staging} ในเครื่องและทำ commit \code{E} (\code{routes.csv}) โดยยังไม่เคยสั่ง \code{fetch} (\code{origin/sprint\_3\_staging} ยังค้างที่ \code{C}) และ working tree สะอาด}
 \end{contenttable}
-สำหรับข้อ 7.1–7.3 ให้วาดกราฟทั้งหมดจากมุมมองของ \textbf{เครื่อง Tonkla} และในการ stage ไฟล์ห้ามใช้ \code{git add .}
+สำหรับข้อ 7.1–7.3 ให้วาดกราฟทั้งหมดจากมุมมองของ \textbf{เครื่อง Tonkla}
 
-\subhead{7.1}{1.5}{ก่อน Fetch: กราฟ Local บนเครื่อง Tonkla}
+\subhead{7.1}{1}{ก่อน Fetch: กราฟ Local บนเครื่อง Tonkla}
 วาด commit graph ทั้งหมดบนเครื่องของ \textbf{Tonkla} ก่อนสั่ง \code{git fetch} โดยระบุ \code{main}, \code{sprint\_3\_staging}, \code{origin/main}, \code{origin/sprint\_3\_staging} และ \code{HEAD} พร้อมอธิบายสั้น ๆ ว่าควรวาด \code{D} หรือไม่
 \blankbox{3.1cm}
 
 \subhead{7.2}{2}{หลัง Fetch: ตาราง Reference, กราฟ และเงื่อนไข Fast-Forward}
-Tonkla สั่ง \code{git fetch origin} จงเติมตารางอ้างอิงด้านล่าง วาดกราฟหลัง fetch แล้วตอบ: (ก) \code{fetch} เปลี่ยนไฟล์ใน working directory หรือรวม \code{D} เข้า \code{sprint\_3\_staging} ทันทีหรือไม่ (ข) \code{git merge --ff-only origin/sprint\_3\_staging} ขณะอยู่ที่ \code{E} จะสำเร็จหรือไม่ เพราะเหตุใด
+Tonkla สั่ง \code{git fetch origin} จงเติมตารางอ้างอิงด้านล่าง ระบุว่า \textbf{pointer ใดเปลี่ยนตำแหน่งบ้าง} วาดกราฟหลัง fetch แล้วตอบ: (ก) \code{fetch} เปลี่ยนไฟล์ใน working directory หรือรวม \code{D} เข้า \code{sprint\_3\_staging} ทันทีหรือไม่ (ข) \code{git merge --ff-only origin/sprint\_3\_staging} ขณะอยู่ที่ \code{E} จะสำเร็จหรือไม่ เพราะเหตุใด
 \begin{center}
-\begin{tabularx}{\linewidth}{|Y|C{24mm}|Y|C{24mm}|}\hline
-\rowcolor{headblue}\textbf{Reference on Tonkla's PC} & \textbf{Commit} & \textbf{Reference on Tonkla's PC} & \textbf{Commit}\\\hline
+\begin{tabularx}{0.82\linewidth}{|Y|C{24mm}|Y|C{24mm}|}\hline
+\rowcolor{headblue}\textbf{Ref on Tonkla's PC} & \textbf{Commit} & \textbf{Ref on Tonkla's PC} & \textbf{Commit}\\\hline
 \code{main} & & \code{origin/sprint\_3\_staging} & \\\hline
-\code{sprint\_3\_staging} & & \code{HEAD} & \\\hline
-\code{origin/main} & & & \\\hline
+\code{sprint\_3\_staging} & & \code{HEAD} (ชี้ที่ branch/commit ใด) & \\\hline
+\code{origin/main} & & \cellcolor{subhead}\textit{Pointers ที่เปลี่ยนหลัง fetch} & \\\hline
 \end{tabularx}
 \end{center}
-\blankbox{3.6cm}
+\blankbox{4.1cm}
 
 \clearpage
 \subhead{7.3}{1.5}{Automatic Three-Way Merge, First/Second Parent และ Push}
 ขณะที่ยังอยู่บน \code{sprint\_3\_staging} ที่ \code{E} จงเขียนคำสั่งเพื่อรวมสาขาที่ fetch มา (เกิด merge commit \code{F} โดยไม่มี conflict) และส่งขึ้น GitHub จากนั้นวาดกราฟสุดท้าย (\code{A}–\code{F} พร้อมทุก ref หลัง push) ระบุ \textbf{first/second parent} ของ \code{F} และอธิบายว่าเหตุใดจึงต้องสร้าง merge commit ทั้งที่ไฟล์ไม่ชนกัน
-\ansline{Merge \& Push commands:}
-\blankbox{4.2cm}
+\ansline{Merge command:}
+\ansline{Push command:}
+\blankbox{4.0cm}
 
-\subhead{7.4}{2}{ทางเลือกก่อนเกิด \code{F}: แก้ Conflict ในไฟล์ \code{schedule\_rules.py}}
+\subhead{7.4}{1.5}{ทางเลือกก่อนเกิด \code{F}: แก้ Conflict ในไฟล์ \code{schedule\_rules.py}}
 \begin{contenttable}
 \crow{Return to the post-fetch graph \textbf{before \code{F} exists}. Suppose instead that \code{D} and \code{E} both inserted different comments immediately above \code{def is\_on\_time(delay\_min):} in \code{schedule\_rules.py}, causing \code{git merge origin/sprint\_3\_staging} to pause with the conflict below.}
 {ย้อนกลับไปหลัง fetch \textbf{ก่อนเกิด \code{F}} สมมติว่า \code{D} และ \code{E} เพิ่มคอมเมนต์คนละข้อความเหนือ \code{def is\_on\_time(delay\_min):} จนเกิด conflict ดังนี้}
@@ -45,11 +46,11 @@ Tonkla สั่ง \code{git fetch origin} จงเติมตารางอ
 def is_on_time(delay_min):
     return delay_min <= 5
 \end{gitpanel}
-(ก) คอมเมนต์ใดมาจาก \code{HEAD} (\code{E}); (ข) เขียนเนื้อหา \code{schedule\_rules.py} ที่แก้เสร็จโดยเก็บ\textbf{ทั้งสองคอมเมนต์}ไร้ markers; (ค) เขียนคำสั่งปิด merge ด้วยข้อความ \code{"Keep both shuttle schedule comments"} แล้ว push (ห้าม \code{git add .} และระบุว่าต้องสั่ง \code{git merge} ซ้ำหรือไม่)
-\blankbox{5.2cm}
+(ก) คอมเมนต์ใดมาจาก \code{HEAD} (\code{E}); (ข) เขียนเนื้อหา \code{schedule\_rules.py} ที่แก้เสร็จโดยเก็บ\textbf{ทั้งสองคอมเมนต์}ไร้ markers; (ค) เขียนคำสั่งปิด merge ด้วยข้อความ \code{"Keep both shuttle schedule comments"} แล้ว push (ในการ stage ไฟล์\textbf{ห้ามใช้ \code{git add .}} และระบุว่าต้องสั่ง \code{git merge} ซ้ำหรือไม่)
+\blankbox{5.0cm}
 
 \clearpage
-\subhead{7.5}{3}{สถานการณ์อิสระใหม่: การทำ Hotfix เฉพาะ Commit และย้อนรุ่นอย่างปลอดภัย}
+\subhead{7.5}{2}{สถานการณ์อิสระใหม่: การทำ Hotfix เฉพาะ Commit และย้อนรุ่นอย่างปลอดภัย}
 \begin{contenttable}
 \crow{\textbf{New independent graph:} Approved production \code{main} is at \code{C}. On \code{sprint\_3\_staging}, commit \code{D} starts an \textbf{unfinished} GPS telemetry parser, and commit \code{E} is an urgent \textbf{holiday timetable boundary fix} in \code{schedule\_rules.py} independent of \code{D}. Working tree is clean and \code{HEAD} is on \code{main}.}
 {\textbf{กราฟใหม่แยกอิสระจาก 7.1–7.4:} \code{main} อยู่ที่รุ่น \code{C} บน \code{sprint\_3\_staging} มี \code{D} เป็นตัวอ่าน GPS ที่\textbf{ยังไม่เสร็จ} ตามด้วย \code{E} ที่แก้บั๊กด่วนตารางวันหยุดใน \code{schedule\_rules.py} โดย\textbf{ไม่ขึ้นกับ \code{D}} working tree สะอาดและ \code{HEAD} อยู่ที่ \code{main}}
@@ -66,7 +67,7 @@ A---B---C          [HEAD -> main, origin/main]
 
 \clearpage
 % ============================================================================
-\qhead{8}{ClinicSlot: การติดตั้งบน GCP, Independent UAT และการเปลี่ยนกฎด้วย TDD}{14}
+\qhead{8}{ClinicSlot: การติดตั้งบน GCP, Independent UAT และการเปลี่ยนกฎด้วย TDD}{13}
 
 \begin{contenttable}
 \crow{\textbf{Case Study — ClinicSlot:} University health-clinic appointment and triage system. \textbf{Patients} book open slots and manage their own visits; authorized \textbf{Nurses} check patients in. Stack: React + TypeScript frontend and Express + TypeScript backend packaged as \textbf{two separate Docker images}; PostgreSQL stores clinic slots and appointments; durable object storage holds signed medical-certificate PDFs and clinic floor maps; backend needs a DB password and an external SMS OTP API key; GitHub Actions automates CI/CD.}
@@ -76,19 +77,32 @@ A---B---C          [HEAD -> main, origin/main]
 \end{contenttable}
 
 \subhead{8.1}{5}{การเลือกบริการ GCP, ผังสถาปัตยกรรม, CI/CD และการวิเคราะห์ Production Incident}
-(ก) จับคู่แต่ละหน้าที่กับบริการ GCP ที่เหมาะสม (\textbf{Cloud Run}, \textbf{Cloud SQL}, \textbf{Cloud Storage}, \textbf{Artifact Registry}, \textbf{Secret Manager}, \textbf{Cloud Logging}, \textbf{Cloud Monitoring}) แล้ววาด\textbf{ผัง Deployment + Production} แสดง GitHub/Actions, 2 Docker images, เส้นทาง HTTPS ขณะรัน, ฐานข้อมูล/ไฟล์ถาวร, secrets, บริการ SMS ภายนอก และการเฝ้าระวัง
-
-\begin{center}
-\begin{tabularx}{\linewidth}{|L{55mm}|Y|L{50mm}|Y|}\hline
-\rowcolor{headblue}\textbf{Responsibility} & \textbf{GCP Service} & \textbf{Responsibility} & \textbf{GCP Service}\\\hline
-1. Run React FE container & & 5. Store built Docker images & \\\hline
-2. Run Express BE container & & 6. Protect DB pass \& SMS key & \\\hline
-3. Store PostgreSQL visit data & & 7. Read startup crash log / 5xx metric & \\\hline
-4. Store medical PDFs \& maps & & & \\\hline
+(ก) จับคู่แต่ละหน้าที่ทั้ง 9 ข้อด้านล่างกับบริการที่เหมาะสมจาก: \textbf{Cloud Run}, \textbf{Cloud SQL}, \textbf{Cloud Storage}, \textbf{Artifact Registry}, \textbf{Secret Manager}, \textbf{Cloud Logging}, \textbf{Cloud Monitoring} (ใช้ซ้ำได้) พร้อมอธิบายเหตุผลสำคัญด้านความปลอดภัยหรือความเสถียรมา 1–2 ข้อ
+\begin{center}\renewcommand{\arraystretch}{1.04}
+\begin{tabularx}{\linewidth}{|C{8mm}|Y|C{46mm}|}\hline
+\rowcolor{headblue}\textbf{No.} & \textbf{Component / Responsibility} & \textbf{Selected GCP Service}\\\hline
+1 & Host the React frontend Docker container & \\[2pt]\hline
+2 & Host the Node.js / Express backend Docker container & \\[2pt]\hline
+3 & Keep clinic slots and appointment records in PostgreSQL & \\[2pt]\hline
+4 & Store signed medical-certificate PDFs and clinic floor maps durably & \\[2pt]\hline
+5 & Store the built frontend and backend Docker images before deployment & \\[2pt]\hline
+6 & Protect the production database password & \\[2pt]\hline
+7 & Protect the external third-party SMS OTP API key & \\[2pt]\hline
+8 & Examine application logs and stack traces after a crash & \\[2pt]\hline
+9 & Monitor HTTP 5xx request errors and service latency trends & \\[2pt]\hline
 \end{tabularx}
 \end{center}
-\textbf{ผัง Deployment และ Production Architecture:}
+\textbf{เหตุผลสำคัญด้านความเสถียรหรือความปลอดภัย (เลือกอธิบาย 1–2 บริการข้างต้น):}
 \answerfill
+
+\clearpage
+\continued{ข้อ 8.1 (ก — ต่อ): วาดผัง Deployment และ Production Architecture}
+\begin{contenttable}
+\crow{Draw the \textbf{DEPLOYMENT} and \textbf{PRODUCTION} architectures using GitHub and GCP services (rectangles with labeled arrows). Explicitly indicate which components run inside \textbf{Docker containers}, where persistent data and credentials live, HTTPS traffic, external SMS provider, and logs/monitoring. You may draw them as two separate diagrams below or one clearly partitioned diagram.}
+{วาด\textbf{ผัง Deployment} และ\textbf{ผัง Production (Runtime)} โดยใช้กล่องสี่เหลี่ยมและลูกศรกำกับข้อความ ชี้ให้ชัดว่าองค์ประกอบใดรันภายใน \textbf{Docker containers}, ที่เก็บข้อมูลถาวร, ที่เก็บความลับ (ใครเข้าถึงได้), เส้นทาง HTTPS, บริการ SMS ภายนอก และ Logs/Monitoring (วาดแยก 2 ผังด้านล่างนี้)}
+\end{contenttable}
+\labeledbox{1. Deployment Architecture Diagram (Source Code $\rightarrow$ Build/Test $\rightarrow$ Docker Images $\rightarrow$ Deployed Cloud Run Services):}{7.4cm}
+\labeledbox{2. Production / Runtime Architecture Diagram (Browser $\rightarrow$ HTTPS $\rightarrow$ FE / BE Containers $\rightarrow$ Data, Secrets, External SMS, Observability):}{8.8cm}
 
 \clearpage
 \continued{ข้อ 8.1 (ต่อ): กระบวนการ CI/CD และการวิเคราะห์ 2 Production Incidents}
@@ -97,45 +111,44 @@ A---B---C          [HEAD -> main, origin/main]
 {(ข–ค) เมื่อ PR ที่อนุมัติถูก merge เข้า \code{main} ไปป์ไลน์ CI/CD จะ build และ deploy ขึ้น GCP ก่อนหน้านี้ทีมเคยรัน PostgreSQL ใน container ของ Cloud Run โดยเก็บไฟล์ DB ไว้\textbf{เฉพาะบน local filesystem ของ container} หลัง deploy รุ่นใหม่พบว่า: \textbf{(Incident A)} ข้อมูลนัดหมายเดิมหายหมด; \textbf{(Incident B)} backend ตอบ \textbf{HTTP 503} ระหว่าง smoke test ทั้งที่ CI ใน GitHub Actions ผ่านหมด}
 \end{contenttable}
 (ข) อธิบายลำดับขั้นตอน CI/CD ตั้งแต่ merge PR เข้า \code{main} จนถึง smoke test บน GCP และตอบว่าเมื่อ smoke test ได้ \textbf{HTTP 503 (Incident B)} release นี้ถือว่าสำเร็จหรือไม่ (CI สีเขียวพิสูจน์ถึงแค่อะไร) ควรตรวจ log/config/dependency ใดบ้าง และควรตัดสินใจอย่างไร
-\blankbox{5.2cm}
+\blankbox{8.0cm}
 (ค) อธิบายสาเหตุของ \textbf{Incident A} (ข้อมูลสูญหาย) พร้อมระบุว่าการรัน PostgreSQL ใน Docker บน VM ที่ผูก \textbf{persistent disk / named volume} อย่างถูกต้องจะเกิดปัญหาเก็บข้อมูลแบบเดียวกันหรือไม่ และควรเลือกใช้บริการ GCP ใดแทน
-\blankbox{4.4cm}
+\answerfill
 
 \clearpage
 \subhead{8.2}{5}{Independent UAT, การจัดลำดับผลพบ และ Test ป้องกัน Defect}
-(ก) ในฐานะทีม UAT อิสระ จงออกแบบ\textbf{เคส UAT เชิงฟังก์ชัน 5 กรณีหลัก}ตามกฎ Sprint 1 (อย่างน้อย \textbf{3 ขั้นตอนการปฏิบัติ}และผลลัพธ์ที่สังเกตได้ ครอบคลุมการทำงานปกติ การปฏิเสธสถานะต้องห้าม และการป้องกันสิทธิ์ข้ามเจ้าของ)
+(ก) ในฐานะทีม UAT อิสระ จงออกแบบ\textbf{เคส UAT เชิงฟังก์ชัน 4 กรณีหลัก}ตามกฎ Sprint 1 (อย่างน้อย \textbf{3 ขั้นตอนการปฏิบัติ}และผลลัพธ์ที่สังเกตได้ ครอบคลุม 4 ด้าน: การจองปกติ, การทำงานของพยาบาล/เจ้าของ, การปฏิเสธสถานะต้องห้าม และสิทธิ์ข้ามเจ้าของ; ไม่ต้องสมมติเรื่องความจุหรือวันหมดเขต)
 
 \begin{center}
-\begin{tabularx}{\linewidth}{|C{13mm}|L{28mm}|Y|L{40mm}|}\hline
-\rowcolor{headblue}\textbf{ID} & \textbf{Objective} & \textbf{Action Steps ($\geq 3$ steps)} & \textbf{Expected Result}\\\hline
-UAT-01 & & & \\[82pt]\hline
-UAT-02 & & & \\[82pt]\hline
-UAT-03 & & & \\[82pt]\hline
-UAT-04 & & & \\[82pt]\hline
-UAT-05 & & & \\[82pt]\hline
+\begin{tabularx}{\linewidth}{|C{14mm}|L{32mm}|Y|L{42mm}|}\hline
+\rowcolor{headblue}\textbf{ID} & \textbf{Objective / Category} & \textbf{Action Steps ($\geq 3$ steps)} & \textbf{Expected Result}\\\hline
+UAT-01 & \scriptsize\textit{Normal journey} & & \\[112pt]\hline
+UAT-02 & \scriptsize\textit{Staff / Owner rule} & & \\[112pt]\hline
+UAT-03 & \scriptsize\textit{Forbidden transition} & & \\[112pt]\hline
+UAT-04 & \scriptsize\textit{Cross-patient ownership} & & \\[112pt]\hline
 \end{tabularx}
 \end{center}
 
 \clearpage
 \continued{ข้อ 8.2 (ต่อ): จัดลำดับผลพบ, Acceptance Decision และ Automated Defect Test}
-(ข) จำแนกผลพบจาก UAT (\code{F-01}–\code{F-05}) พร้อมลำดับการแก้ (ข้อความปุ่มที่อนุมัติคือ \code{"Check In"}; dark mode นอกขอบเขต Sprint 1) แล้วระบุ\textbf{ผลการตัดสินใจตรวจรับงาน}หาก \code{F-01} และ \code{F-02} ยังเปิดอยู่ พร้อมหลักฐานที่ทีม UAT อิสระต้องจัดทำหลังแก้เสร็จ
+(ข) จำแนกผลพบจาก UAT (\code{F-01}–\code{F-05}) พร้อมลำดับการแก้/การจัดการ (ข้อความปุ่มที่อนุมัติคือ \code{"Check In"}; dark mode นอกขอบเขต Sprint 1) แล้วระบุ\textbf{ผลการตัดสินใจตรวจรับงาน}หาก \code{F-01} และ \code{F-02} ยังเปิดอยู่ พร้อมหลักฐานที่ทีม UAT อิสระต้องจัดทำหลังแก้เสร็จ
 \begin{center}
-\begin{tabularx}{\linewidth}{|C{12mm}|Y|L{34mm}|L{40mm}|}\hline
+\begin{tabularx}{\linewidth}{|C{12mm}|Y|L{35mm}|L{42mm}|}\hline
 \rowcolor{headblue}\textbf{ID} & \textbf{Observation / สิ่งที่พบ} & \textbf{Classification} & \textbf{Priority / Action}\\\hline
-F-01 & Patient B downloads Patient A's medical certificate PDF via its direct URL. & & \\[6pt]\hline
-F-02 & An authorized nurse checks in an appointment already marked \code{Cancelled}. & & \\[6pt]\hline
-F-03 & The nurse button displays \code{"Chek In"} instead of \code{"Check In"}. & & \\[6pt]\hline
-F-04 & A tester requests a dark-mode color toggle on the clinic dashboard. & & \\[6pt]\hline
-F-05 & Another tester reports the same cross-patient PDF URL leak as F-01. & & \\[6pt]\hline
+F-01 & Patient B downloads Patient A's medical certificate PDF via its direct URL. & & \\[15pt]\hline
+F-02 & An authorized nurse checks in an appointment already marked \code{Cancelled}. & & \\[15pt]\hline
+F-03 & The nurse button displays \code{"Chek In"} instead of \code{"Check In"}. & & \\[15pt]\hline
+F-04 & A tester requests a dark-mode color toggle on the clinic dashboard. & & \\[15pt]\hline
+F-05 & Another tester reports the same cross-patient PDF URL leak as F-01. & & \\[15pt]\hline
 \end{tabularx}
 \end{center}
 \textbf{Acceptance Decision และหลักฐานการตรวจรับงานซ้ำหลังแก้ไข:}
-\blankbox{3.4cm}
+\blankbox{3.2cm}
 (ค) เลือกข้อบกพร่องจากกฎเดิม (\code{F-01} หรือ \code{F-02}) มา \textbf{1 ข้อ} แล้วออกแบบ \textbf{Automated RED $\rightarrow$ GREEN Test} ที่จับบั๊กดังกล่าวได้ (ระบุ Arrange/Setup, Act, Assert และอธิบายว่าเหตุใดจึงเป็น RED ก่อนแก้และ GREEN หลังแก้)
-\blankbox{4.0cm}
+\answerfill
 
 \clearpage
-\subhead{8.3}{4}{การเปลี่ยนกฎหลังเปิดตัว, TDD และ Test Maintenance}
+\subhead{8.3}{3}{การเปลี่ยนกฎหลังเปิดตัว, TDD และ Test Maintenance}
 \begin{contenttable}
 \crow{After Sprint 1, the clinic approves a \textbf{NEW} rule: patients may cancel an appointment \textbf{only} while its status is \code{Scheduled}; once \code{CheckedIn}, patient self-cancellation must be rejected. All other rules remain unchanged.}
 {หลังเปิดตัวรุ่นแรก คลินิกอนุมัติ\textbf{กฎใหม่}: ผู้ป่วยยกเลิกนัดเองได้\textbf{เฉพาะ}ขณะอยู่ในสถานะ \code{Scheduled} เท่านั้น หากพยาบาลเช็กชื่อเป็น \code{CheckedIn} แล้วต้องปฏิเสธการยกเลิก ส่วนกฎอื่นคงเดิม}
@@ -146,22 +159,22 @@ function canCancelVisit(status: string): boolean {
   return status !== "Cancelled";
 }
 \end{gitpanel}
-\blankbox{3.2cm}
+\blankbox{5.2cm}
 (ข) สำหรับชุดทดสอบเดิมแต่ละข้อ (\code{T01}–\code{T05}) จงระบุว่าควร \textbf{Revise} (ปรับผลคาดหวัง) หรือ \textbf{Keep \& rerun} เพื่อทำ regression พร้อมเหตุผล
 \begin{center}
-\begin{tabularx}{\linewidth}{|C{11mm}|Y|C{26mm}|L{42mm}|}\hline
+\begin{tabularx}{\linewidth}{|C{11mm}|Y|C{26mm}|L{46mm}|}\hline
 \rowcolor{headblue}\textbf{Test} & \textbf{Existing test / expected outcome} & \textbf{Revise / Keep?} & \textbf{Why / เหตุผล}\\\hline
-T01 & A \code{CheckedIn} patient can cancel their own appointment. & & \\[3pt]\hline
-T02 & A \code{Scheduled} patient can cancel their own appointment. & & \\[3pt]\hline
-T03 & Nurse check-in changes \code{Scheduled} to \code{CheckedIn}. & & \\[3pt]\hline
-T04 & Patient B cannot view Patient A's private visit details. & & \\[3pt]\hline
-T05 & A \code{Cancelled} appointment cannot be checked in. & & \\[3pt]\hline
+T01 & A \code{CheckedIn} patient can cancel their own appointment. & & \\[22pt]\hline
+T02 & A \code{Scheduled} patient can cancel their own appointment. & & \\[22pt]\hline
+T03 & Nurse check-in changes \code{Scheduled} to \code{CheckedIn}. & & \\[22pt]\hline
+T04 & Patient B cannot view Patient A's private visit details. & & \\[22pt]\hline
+T05 & A \code{Cancelled} appointment cannot be checked in. & & \\[22pt]\hline
 \end{tabularx}
 \end{center}
 
 \clearpage
 % ============================================================================
-\qhead{9}{การวิเคราะห์ตัวชี้วัดวิศวกรรมซอฟต์แวร์ (Metrics Detective)}{8}
+\qhead{9}{การวิเคราะห์ตัวชี้วัดวิศวกรรมซอฟต์แวร์ (Metrics Detective)}{6}
 
 \begin{contenttable}
 \crow{The ClinicSlot team completes two consecutive two-week sprints using pull requests, automated CI/CD, production deployments, and independent UAT under identical defect rules:}
@@ -178,13 +191,16 @@ Input-validation defects in UAT & 6 & 4\\\hline
 User-interface (UI / accessibility) defects in UAT & 4 & 8\\\hline
 \end{tabularx}
 \end{center}
-\textbf{9.1 (3 คะแนน)} คำนวณ: (ก) \textbf{Change Failure Rate (CFR)} ของแต่ละ sprint (ทั้ง pp และ \% จากค่าเดิม); (ข) ยอดรวม UAT defects และหมวดที่ดีขึ้น/แย่ลง; (ค) การเปลี่ยนของ \textbf{MTTR} และสิ่งที่ MTTR บอกแต่ CFR ไม่ได้บอก
-\blankbox{3.6cm}
-\textbf{9.2 (3 คะแนน)} หัวหน้าทีมสรุปว่า \textit{“UAT defects ลดลง 20\% แสดงว่าคุณภาพดีขึ้น 20\% จึงลดเวลา UAT ใน Sprint 3 ได้”} จงวิจารณ์ข้อสรุปนี้ เลือก\textbf{2 หมวดข้อบกพร่อง}เพื่อเสนอสาเหตุและวิธีแก้เชิงกระบวนการ พร้อมเหตุผลว่าควรแก้หมวดใดก่อน\\
-\textbf{9.3 (2 คะแนน)} ระบุสิ่งที่จะวัดใน Sprint 3 เพื่อพิสูจน์ผลและปัจจัยเทียบอย่างยุติธรรม
-\answerfill
+\textbf{9.1 (2 คะแนน)} คำนวณ: (ก) \textbf{Change Failure Rate} ($\text{failed} \div \text{total} \times 100\%$) ของแต่ละ sprint ระบุว่าช่วงใดผลดีกว่า (pp และ \% จากค่าเดิม พร้อมข้อสังเกตขนาดตัวอย่าง); (ข) ยอดรวม UAT defects และหมวดที่ดีขึ้น/แย่ลง; (ค) การเปลี่ยนของ \textbf{MTTR} และสิ่งที่ MTTR บอกแต่ CFR ไม่ได้บอก
+\blankbox{4.4cm}
+\textbf{9.2 (2 คะแนน)} หัวหน้าทีมสรุปว่า \textit{“UAT defects ลดลง 20\% แสดงว่าคุณภาพดีขึ้น 20\% จึงลดเวลา UAT ใน Sprint 3 ได้”} จงวิจารณ์ข้อสรุปนี้ เลือก\textbf{2 หมวดข้อบกพร่อง}เพื่อเสนอสาเหตุและวิธีแก้เชิงกระบวนการ พร้อมเหตุผลว่าควรแก้หมวดใดก่อน
+\blankbox{5.2cm}
 
 \clearpage
+\continued{ข้อ 9 (ต่อ): การตรวจสอบผลลัพธ์ใน Sprint 3}
+\textbf{9.3 (2 คะแนน)} หากนำวิธีแก้ทั้งสองข้อไปใช้ใน Sprint 3 จงระบุสิ่งที่จะวัดและเปรียบเทียบใน Retrospective ถัดไปเพื่อพิสูจน์ว่าได้ผลจริง พร้อมข้อมูล/เงื่อนไขที่ต้องควบคุมเพื่อให้การเทียบระหว่าง Sprint 2 กับ Sprint 3 ยุติธรรม
+\blankbox{3.5cm}
+
 % ============================================================================
 \qhead{10}{การตรวจโค้ด Pull Request ที่สร้างโดย AI (AI-Generated Code Review)}{8}
 
@@ -193,7 +209,7 @@ User-interface (UI / accessibility) defects in UAT & 4 & 8\\\hline
 {AI coding agent สร้างฟังก์ชัน \code{reserve\_clinic\_slot} ด้านล่างสำหรับระบบ ClinicSlot โค้ดคอมไพล์ผ่านและผ่านเทสต์เดิมทั้งหมด จงตรวจเทียบกับข้อกำหนดเชิงฟังก์ชัน (FR) ทั้ง 5 ข้อก่อนตัดสินใจ merge เข้า \code{sprint\_3\_staging} (นัดที่ \textbf{active} คือสถานะ \code{Scheduled} หรือ \code{CheckedIn} ส่วน \code{Cancelled} ไม่นับรวมในความจุและไม่กันการจองใหม่)}
 \end{contenttable}
 
-\begin{center}\renewcommand{\arraystretch}{1.04}
+\begin{center}\vspace{-4pt}\renewcommand{\arraystretch}{0.96}
 \begin{tabularx}{\linewidth}{|C{14mm}|Y|}\hline
 \rowcolor{headblue}\textbf{ID} & \textbf{Approved Functional Requirement / ข้อกำหนดที่อนุมัติ}\\\hline
 \textbf{FR-01} & \bi{Only authenticated patients may book. Identity must come from \code{authenticated\_patient\_id} in the session, \textbf{not} from request body/params.}{เฉพาะผู้ป่วยที่ยืนยันตัวตนแล้วจึงจองได้ รหัสผู้ป่วยต้องมาจาก \code{authenticated\_patient\_id} ใน session \textbf{ไม่ใช่}ข้อมูลที่ส่งมากับ request}\\\hline
@@ -201,7 +217,7 @@ User-interface (UI / accessibility) defects in UAT & 4 & 8\\\hline
 \textbf{FR-03} & \bi{Active bookings for the slot must \textbf{never exceed} \code{slot.capacity}.}{จำนวนนัดที่ active ของช่วงเวลานั้นต้อง\textbf{ไม่เกิน} \code{slot.capacity}}\\\hline
 \textbf{FR-04} & \bi{A patient must \textbf{not} hold more than one active booking in the same clinic slot.}{ผู้ป่วยคนเดียวกันต้อง\textbf{ไม่มี}นัดที่ active มากกว่า 1 รายการในรอบเวลานี้}\\\hline
 \textbf{FR-05} & \bi{Every successful booking must be saved with initial status \code{"Scheduled"}.}{การจองที่สำเร็จทุกครั้งต้องบันทึกด้วยสถานะเริ่มต้น \code{"Scheduled"}}\\\hline
-\end{tabularx}
+\end{tabularx}\vspace{-4pt}
 \end{center}
 
 \begin{gitpanel}
@@ -218,13 +234,25 @@ FUNCTION reserve_clinic_slot(request, authenticated_patient_id, slot_id):
     RETURN "Booking confirmed"
 END FUNCTION
 \end{gitpanel}
-\textbf{10.1 (3 คะแนน)} ระบุข้อกำหนดที่โค้ดละเมิดให้ครบทั้ง 4 ข้อ (\code{FR ID} $\rightarrow$ จุดบกพร่องในโค้ด $\rightarrow$ ผลกระทบที่เกิดขึ้น) ระบุด้วยว่า \code{FR} ข้อใดทำถูกต้องแล้ว และข้อบกพร่องใดมีความเสี่ยงสูงสุดเพราะเหตุใด
-\answerfill
 
 \clearpage
-\continued{ข้อ 10 (ต่อ): แก้ไขโค้ด ออกแบบ Test และตัดสินใจ Merge Pull Request}
-\textbf{10.2 (3 คะแนน)} เลือกข้อบกพร่องวิกฤตจากข้อ 10.1 มา \textbf{2 ข้อ} อธิบายวิธีแก้ไขโค้ดให้ถูกต้อง และออกแบบ \textbf{Automated Test ข้อละ 1 เคส} (ระบุ Setup, Action, Expected Result) ที่สามารถจับบั๊กเดิมได้จริง
-\blankbox{7.2cm}
+\continued{ข้อ 10 (ต่อ): สรุปผลการ Review, แก้ไขโค้ด และตัดสินใจ Pull Request}
+\textbf{10.1 (3 คะแนน)} ตรวจเทียบโค้ดกับ \code{FR-01} ถึง \code{FR-05} ให้ครบทั้งจุดที่\textbf{ทำถูกต้อง}และจุดที่\textbf{ละเมิด} พร้อมผลกระทบและระบุว่า\textbf{ข้อใดเสี่ยงอันตรายสูงสุดเพราะเหตุใด}
+\begin{center}
+\begin{tabularx}{\linewidth}{|C{14mm}|C{22mm}|Y|L{44mm}|}\hline
+\rowcolor{headblue}\textbf{FR} & \textbf{Pass / Violate} & \textbf{Code observation / จุดในโค้ด} & \textbf{Consequence / ผลกระทบ}\\\hline
+FR-01 & & & \\[12pt]\hline
+FR-02 & & & \\[12pt]\hline
+FR-03 & & & \\[12pt]\hline
+FR-04 & & & \\[12pt]\hline
+FR-05 & & & \\[12pt]\hline
+\end{tabularx}
+\end{center}
+\textbf{ข้อบกพร่องที่มีความเสี่ยงสูงสุดและเหตุผล:}
+\blankbox{1.8cm}
 
-\textbf{10.3 (2 คะแนน)} ผู้พัฒนากล่าวว่า \textit{“AI เขียนให้ คอมไพล์ผ่าน และเทสต์เดิมทั้งหมดผ่านแล้ว เรากด merge เลยได้ไหม”} จงระบุการตัดสินใจต่อ PR นี้พร้อมเหตุผล และสรุปขั้นตอนทั้งหมดตั้งแต่ก่อน merge เข้า \code{sprint\_3\_staging} จนถึงก่อนปล่อยให้ผู้ใช้จริง (รวมการตรวจหลัง deploy)
-\blankbox{4.6cm}
+\textbf{10.2 (3 คะแนน)} เลือกข้อบกพร่องวิกฤตจากข้อ 10.1 มา \textbf{2 ข้อ} อธิบายวิธีแก้ไขโค้ดให้ถูกต้อง และออกแบบ \textbf{Automated Test ข้อละ 1 เคส} (ระบุ Setup, Action, Expected Result) ที่สามารถจับบั๊กเดิมได้จริง
+\blankbox{5.8cm}
+
+\textbf{10.3 (2 คะแนน)} ผู้พัฒนากล่าวว่า \textit{“AI เขียนให้ คอมไพล์ผ่าน และเทสต์เดิมทั้งหมดผ่านแล้ว เรากด merge เลยได้ไหม”} จงระบุการตัดสินใจต่อ PR นี้พร้อมเหตุผล และสรุปขั้นตอนทั้งหมดตั้งแต่ก่อน merge เข้า \code{sprint\_3\_staging} ผ่าน integration จนถึง release เข้า \code{main} และการตรวจหลัง deploy
+\answerfill

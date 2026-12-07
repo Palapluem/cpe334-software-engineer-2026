@@ -2,7 +2,7 @@
 \k{Aj. Piyanit · ครบ 7 หัวข้อ} (Testing, UX/Accessibility, Security, Defects/Risk, Code Quality/Debt, Release Readiness, Maintenance). กรณีศึกษา \k{ShelfShare}: สมาชิกยืมหนังสือ · บรรณารักษ์อนุมัติ/รับคืน
 
 \topic{P1–P5 · Test Design \& Coverage}
-\k{P1 EP vs BVA (ยืม 1–14 วัน):} \k{EP} แบ่ง 3 กลุ่ม ($<1$, $1\text{–}14$, $>14$) เลือกตัวแทนเช่น 0, 7, 20 · \k{BVA} เจาะขอบ 0 / 1 / 2 และ 13 / 14 / 15 (0, 15 reject; 1, 14 accept)
+\k{P1 EP vs BVA (ยืม 1–14 วัน):} \k{สเต็ป:} แยก \k{EP 3 กลุ่ม} ($<1$, $1\text{–}14$, $>14$) เลือกตัวแทน (0, 7, 20) → เจาะขอบ \k{BVA} 0 / 1 / 2 และ 13 / 14 / 15 (0, 15 reject; 1, 14 accept) → อธิบายว่า\k{ใช้คู่กัน}เพื่ออุดจุดบอดขอบเขต (\code{<} vs \code{<=})
 
 {\smalltable\begin{tabularx}{\linewidth}{|Y|C{12mm}|}\hline
 \rowcolor{lightrow}P2 Decision Table · login / member / available & Expected\\\hline
@@ -30,9 +30,9 @@ Yes / Yes / Yes & 201\\\hline
 \end{tikzpicture}\end{center}
 
 \k{P4 White-box Coverage:} \code{if (days > 14 || !isMember) fee = 20;}
-· Statement 100\%: \code{(20, true)} · Branch 100\%: เพิ่ม \code{(3, true)} · MC/DC: เพิ่ม \code{(3, false)} พิสูจน์ว่า \code{!isMember} เปลี่ยนผล decision ได้เอง (\r{ขาด assert ก็ยืนยันผลไม่ได้})
+· Statement 100\%: \code{(20, true)} · Branch 100\%: เพิ่ม \code{(3, true)} · \emph{(เสริม)} MC/DC: เพิ่ม \code{(3, false)} พิสูจน์ว่า \code{!isMember} เปลี่ยนผล decision ได้เอง (\r{ขาด assert ก็ยืนยันผลไม่ได้})
 
-\k{P5 Level vs Type:} ฟังก์ชันคิดวันคืน = \k{Unit} · API+test DB = \k{Integration} · login→ยืม→reload เห็นรายการ = \k{System/E2E} · บรรณารักษ์ลองงานจริงเทียบกฎ = \k{Acceptance}. เช็กเว็บหลัง deploy = \k{Smoke} · รันซ้ำหลังแก้ helper = \k{Regression} · ตรวจ input อันตราย = \k{Security}. เคส 403 ที่คาดไว้และ DB คงเดิม = \g{PASS}
+\k{P5 Level vs Type:} ฟังก์ชันคิดวันคืน = \k{Unit} · API+test DB = \k{Integration} · login→ยืม→reload เห็นรายการ = \k{System/E2E} · บรรณารักษ์ลองงานจริงเทียบกฎ = \k{Acceptance}. เช็กเว็บหลัง deploy = \k{Smoke} · รันซ้ำหลังแก้ helper = \k{Regression} · ตรวจ input อันตราย = \k{Security}. ปฏิเสธได้ 403 ตามกฎและ DB คงเดิม = \g{PASS}
 
 \topic{P6–P9 · Defects, UX \& Security}
 {\smalltable\begin{tabularx}{\linewidth}{|Y|C{14mm}|}\hline
@@ -42,18 +42,16 @@ Yes / Yes / Yes & 201\\\hline
 Banner แจ้งวันงานพรุ่งนี้ผิด & ต่ำ / สูง\\\hline
 ปุ่มประวัติเอียง/สีเพี้ยนเล็กน้อย & ต่ำ / ต่ำ\\\hline
 \end{tabularx}}
-\k{P7 Bug Report:} คำว่า “ยืมไม่ได้” ยังไม่พอ ต้องระบุ build/env, precondition, steps, expected/actual และภาพหรือ log ที่ตัด secret ออก
+\k{P7 Bug Report:} คำว่า “ยืมไม่ได้” ยังไม่พอ ต้องระบุ build/env, precondition, steps, expected/actual, ภาพ/log ตัด secret (\r{ไม่ใส่ผู้ทำผิด/password})
 
-\k{P8 UX \& Consistency:} วันคืนก่อนวันยืม → ชี้ช่องผิด+วิธีแก้, คงข้อมูลเดิม, มี \code{<label>} จริง/keyboard focus. สีปุ่ม Save ต่างหน้ากัน = \k{Visual} · ปุ่ม Enter ทำงานต่างกัน = \k{Behavioral} · Logout ซ่อนใต้หมวดหนังสือ = \k{Logical} · ไอคอนรถเข็นทำงานสวนความคุ้นเคย = \k{External (Jakob's Law)}
+\k{P8 UX \& Consistency:} \k{สเต็ปตอบ UX:} ชี้จุดผิด → ผลต่อผู้ใช้ (keyboard/screen reader/ล้างค่า) → วิธีแก้ (\code{<label>}, \code{<button>}, ข้อความ+คงค่า, disable ปุ่ม). สีปุ่ม Save ต่างหน้า = \k{Visual} · ปุ่ม Enter ต่างกัน = \k{Behavioral} · Logout ใต้หมวดหนังสือ = \k{Logical} · ไอคอนรถเข็นสวนคุ้นเคย = \k{External (Jakob's Law)}
 
-\k{P9 Security:} ซ่อนปุ่ม Approve ใน UI ไม่ใช่ access control · Backend ต้องตรวจ role/owner เองและมี negative test 403 + DB ไม่เปลี่ยน. ใช้ slow hash+salt, parameterized queries, ไม่เผย secret/stack trace
+\k{P9 Security \& AI:} \k{สเต็ป:} UI ข้ามได้ → บังคับ role/owner ที่ Backend → Negative test (\b{Arrange} login ผิดสิทธิ์ → \b{Act} ยิง API ตรง → \b{Assert} 403+DB คงเดิม). ใช้ slow hash+salt, parameterized SQL; \k{Stack trace/AI:} ไม่เผย SQL/stack trace (เก็บใน log ตัด secret+PII; AI ใช้ข้อมูลสังเคราะห์+คนตรวจ diff)
 
 \topic{P10–P12 · Maintenance, Debt \& Release}
-\k{P10 Maintenance:} คืนแล้วค้าง Borrowed = \k{Corrective} · เปลี่ยน SSO/IdP = \k{Adaptive} · เพิ่มฟีเจอร์จองคิว = \k{Perfective} · รวม validation ซ้ำ+เพิ่ม tests = \k{Preventive}
+\k{P10 Maintenance:} คืนแล้วค้าง Borrowed = \k{Corrective} · เปลี่ยน SSO/IdP = \k{Adaptive} · เพิ่มจองคิว = \k{Perfective} · รวม validation ซ้ำ+เพิ่ม tests = \k{Preventive}. \k{แยก 3 คำ:} หลุด owner check = \k{Defect} · ก๊อปปี้โค้ด/magic number \code{5} ที่ยังถูก = \k{Debt} · ขาดขั้นตอนที่ SRS สั่ง = \k{Unfinished}
 
-\k{Defect vs Debt vs Unfinished:} หลุด owner check = \k{Defect} · คัดลอก logic ซ้ำ/ฝังค่า \code{5} (magic number) แต่ยังทำงานถูก = \k{Technical Debt} · โจทย์สั่งมี librarian approval แต่ยังไม่สร้าง = \k{Unfinished Requirement}
-
-\k{P11 Release Readiness:} CI เขียวไม่พอ ต้องมี AC/UAT, regression, role/access check, release/rollback notes. เจอ incident ร้ายแรง: ประเมินผล/แจ้งผู้เกี่ยวข้อง → rollback (Full/Partial/Config) หรือปิดส่วนเสีย → ยืนยันว่าฟื้นจริง
+\k{P11 Release Readiness:} CI เขียวไม่พอ (ต้องครบ 4 Gate: AC/UAT, regression, auth/UX, release+rollback notes). \k{Incident 4 ขั้น:} Assess impact → Notify → Rollback (Full/Partial/Config)/ปิดส่วนเสีย → Validate recovery
 
 \k{P12 ศัพท์มักสับสน:} API ตรง SRS = \k{Verification} · ผู้ใช้ยืมจริงได้ไม่สับสน = \k{Validation} · ผ่านบ้างตกบ้าง = \k{Flaky} · ปรับ if/else โดยพฤติกรรมเดิม = \k{Refactor} · กดยืมเล่มสุดท้ายพร้อมกัน = \k{Error guessing}
 
@@ -70,9 +68,9 @@ PG อยู่ใน writable layer & หายเมื่อแทน contain
 
 \k{J4 Triage:} PDF คนอื่นรั่ว = Critical · Approve Withdrawn = Major · สะกด \code{Aprove} = Minor · ขอ Bulk approve นอก scope = Enhancement · รายงานซ้ำ = Duplicate (Critical/Major เปิดอยู่ → Not Accepted)
 
-\k{J6 Metrics:} CFR $3/12\to 2/16$ ($25\%\to 12.5\%$: \b{−12.5 pp หรือลด 50\% จากเดิม}) · UAT $16\to 13$ (ลด $18.75\%$, แต่ UI เพิ่ม $3\to 6$) · MTTR $60\to 45$ นาที (ลด $25\%$)
+\k{J6 Metrics:} CFR $3/12\to 2/16$ ($25\%\to 12.5\%$: \b{−12.5 pp หรือลด 50\%}) · UAT $16\to 13$ (ลด $18.8\%$, แต่ UI เพิ่ม $3\to 6$) · MTTR $60\to 45$ นาที (ลด $25\%$)
 
 \k{J7 Review:} FR-1 session ถูก · FR-2 ขาดตรวจ \code{Recruiting} · FR-3 ใช้ \code{>} ทำให้ 30/30 ยังรับได้ (ต้อง \code{>=}) · FR-4 ขาดตรวจซ้ำ · FR-5 ต้อง \code{Pending} → \r{Request Changes} พร้อม tests ก่อน merge
 
 \topic{คำตอบเหตุผลสั้น ๆ ที่ออกสอบบ่อย}
-\k{Git/Cloud:} First parent ของ merge commit คือ branch ที่ checkout อยู่ · Push non-FF ให้ fetch + integrate ก่อน · Cloud Run = PaaS · ย้อนรอยด้วย \code{commit SHA → image digest → revision}. \k{Quality:} LOC ไม่ใช่ DORA · AI ทำ code+tests ผิดพร้อมกันได้จึงต้องเทียบ AC อิสระ · Change ปรับ contract ก่อน ส่วน Defect ยึดสัญญาเดิม · ห้ามเรียกงานไม่เสร็จว่า technical debt
+\k{Git/Cloud:} First parent = branch ที่ checkout อยู่ · Push non-FF ให้ fetch+merge ก่อน · Cloud Run = PaaS · ย้อนรุ่น \code{SHA→digest→revision}. \k{Quality:} LOC ≠ DORA · AI อาจทำ code+tests ผิดคู่ → เทียบ AC อิสระ · Change แก้ contract ก่อน; Defect ยึดสัญญาเดิม · งานไม่เสร็จ ≠ debt

@@ -6,8 +6,8 @@ These student-created materials are for study and timed practice. They are not a
 
 | File | Format | Contents |
 | --- | --- | --- |
-| [Bilingual final mock exam](final/output/pdf/CPE334_Final_Mock_TH_EN.pdf) | **24 A4 portrait pages** | Midterm margins & Thai cover (`8 ธ.ค. 2569 · 09.00-12.00`); Part 1 (Aj. Santawat, 40 confirmed marks: 1.1–3.3), Part 2 (Aj. Piyanit 7 topics on **MakerQueue**, 20 practice marks: Q4–Q6), Part 3 (Aj. Suthep on **ShuttleCLI** / **ClinicSlot**, 40 practice marks: Q7–Q10) |
-| [Thai final solutions](final/output/pdf/CPE334_Final_Mock_Solutions.pdf) | **8 A4 portrait pages** | Worked Thai answers (`คำตอบ → ข้อเท็จจริงที่ตัดสิน → เหตุผล/วิธีคิด`), Git graphs, calculations, and marking guide for Parts 1–3 |
+| [Bilingual final mock exam](final/output/pdf/CPE334_Final_Mock_TH_EN.pdf) | **25 A4 portrait pages** | Midterm margins & Thai cover (`8 ธ.ค. 2569 · 09.00-12.00`); Part 1 (Aj. Santawat, 40 confirmed marks: 1.1–3.3), Part 2 (Aj. Piyanit 7 topics on **MakerQueue**, 25 practice marks: Q4–Q6), Part 3 (Aj. Suthep on **ShuttleCLI** / **ClinicSlot**, 35 practice marks: Q7–Q10) |
+| [Thai final solutions](final/output/pdf/CPE334_Final_Mock_Solutions.pdf) | **9 A4 portrait pages** | Worked Thai answers (`คำตอบ → ข้อเท็จจริงที่ตัดสิน → เหตุผล/วิธีคิด`), Git graphs, calculations, and marking guide for Parts 1–3 |
 
 รายละเอียดแผนหน้า แหล่งข้อมูล และคำสั่งคอมไพล์ชุดฝึกปลายภาคอยู่ใน [final/README.md](final/README.md) (ใช้คู่กับ [โพยปลายภาค 2 หน้า](../cheat-sheet/final/output/pdf/CPE334_Final_Cheat_Sheet.pdf))
 

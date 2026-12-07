@@ -1,11 +1,11 @@
 \band{minthead}{Practice Final · Architectures / DevOps}
-\k{Aj. Santawat · 40 คะแนน} (1.1/1.2/2.1/3.1/3.2/3.3 = \k{5/10/10/5/5/5}). ตอบตัวอักษร, ติ๊ก (✓), Yes/No หรือเหตุผลสั้น. \r{ตัวอักษรใช้ซ้ำหรือไม่ใช้เลยได้ (ตัดช้อยส์ไม่ได้)}
+\k{Aj. Santawat · แนว L8 \& L9} (หัวข้อ 1.1–3.3). ตอบตัวอักษร, ติ๊ก (✓), Yes/No หรือเหตุผลสั้น. \r{ตัวอักษรใช้ซ้ำหรือไม่ใช้เลยได้ (ตัดช้อยส์ไม่ได้)}
 
-\topic{1.1 จับคู่ระบบกับ Architecture (5 คะแนน)}
+\topic{1.1 จับคู่ระบบกับ Architecture}
 \b{A Monolithic · B Microservices · C SOA · D Serverless · E Peer-to-peer · F Event-driven}
 {\smalltable\begin{tabularx}{\linewidth}{|C{5.5mm}|Y|}\hline
 \rowcolor{lightrow}ตอบ & ตัวอย่างระบบและข้อเท็จจริงที่ตัดสินคำตอบ\\\hline
-D & Sports-day results: แทบไม่มีคนเข้าทั้งปี พีควันงาน 20,000 คน, งานสั้น $<1$ s, จ่ายตามใช้, ยอมผูก cloud เดียว\\\hline
+D & Sports-day results: ทั้งปีแทบไม่มีคนเข้า พีควันงาน 20,000 คน, งานสั้น $<1$ s, จ่ายตามใช้, ยอมผูก cloud เดียว\\\hline
 A & Alumni newsletter: ดูแลคนเดียวประมาณ 150 ผู้ใช้, โจทย์ไม่ซับซ้อน, รันบน server ของคณะ\\\hline
 E & Festival lost-and-found: มือถือส่งรูปตรงถึงกันโดยไม่มีเน็ตและไร้จุดกลาง\\\hline
 C & ทะเบียน/การเงิน/ห้องสมุด: เชื่อมระบบเดิมหลายค่ายให้หลาย portal เรียกใช้ซ้ำผ่าน enterprise bus\\\hline
@@ -15,36 +15,34 @@ D & ตรวจรูปแบบวิทยานิพนธ์: งาน�
 \end{tabularx}}
 \k{จุดแยกคำใบ้คล้ายกัน:} Sensor ส่ง event ให้หลาย consumer ทำคนละทาง = F (แม้รันบน cloud). งานสั้นจ่ายตามเรียก = D. ดูสิ่งที่บังคับทางเลือก เช่น แยกทีม/แยก scale (B) หรือเชื่อม legacy ข้ามระบบ (C)
 
-\topic{1.2 ตรวจข้อเสนอ Architecture: Yes/No + เหตุผลเมื่อ No (10 คะแนน)}
-{\smalltable\begin{tabularx}{\linewidth}{|Y|C{6mm}|p{20mm}|}\hline
+\topic{1.2 ตรวจข้อเสนอ Architecture: Yes/No + เหตุผลเมื่อ No}
+{\smalltable\begin{tabularx}{\linewidth}{|Y|C{6mm}|>{\raggedright\arraybackslash}p{20mm}|}\hline
 \rowcolor{lightrow}ระบบ → ข้อเสนอ & ตอบ & เหตุผลเมื่อ No (Yes ใส่ –)\\\hline
 Hackathon 80 คน ทีม 2 คน คืนเดียว → Micro & No & แอปเล็ก/ทีมไม่เคยคุมหลาย server\\\hline
 Lab notice board 1 คน 40 คน → Mono & Yes & –\\\hline
 Video transcode 45 นาที/ชิ้น → Serverless & No & งาน CPU หนัก/รันนานเกินขีดจำกัด\\\hline
 Photo club 1 คน 200 สมาชิก → Mono & Yes & –\\\hline
 Exam-seat ระบบเดียว 50 ms → SOA & No & ระบบเดียวไม่แชร์/ต้องตอบไว 50 ms\\\hline
-Med stock 6 รพ. ตรงกันทันที → P2P & No & ต้อง strict consistency ก่อนจ่ายยา\\\hline
+Med stock 6 รพ. ตรงกันทันทีทุกจุด → P2P & No & ต้องได้ strict consistency ก่อนจ่ายยา\\\hline
 Tax portal หลายทีม พีคแยก → Micro & Yes & –\\\hline
 \end{tabularx}}
-\k{หลักเขียน 1.2:} ตอบ \k{No} แล้วอ้างข้อเท็จจริงสั้น ๆ จากโจทย์โดยตรง (เช่น “ห้าม vendor lock-in” หรือ “งานรันนาน 45 นาที”)
+\k{สเต็ปเขียน 1.2:} (1) ตอบ \k{Yes/No} → (2) ถ้า \k{No} ยกข้อเท็จจริงจากโจทย์ตรง ๆ (เช่น “รัน 45 นาที”/“ห้าม lock-in”/“50 ms”) ห้ามตอบแค่ “ซับซ้อน”; Yes ใส่ –
 
-\topic{2.1 ติ๊ก (✓) ทุกวิธีที่แก้ปัญหาในแถวนั้น (10 คะแนน)}
-{\smalltable\begin{tabularx}{\linewidth}{|Y|p{17mm}|}\hline
-\rowcolor{lightrow}อาการในโจทย์ ParkPass / RegiQ & ช่องที่ต้องติ๊ก (✓)\\\hline
+\topic{2.1 ติ๊ก (✓) ทุกวิธีที่แก้ปัญหาในแถวนั้น}
+{\smalltable\begin{tabularx}{\linewidth}{|Y|>{\raggedright\arraybackslash}p{17mm}|}\hline
+\rowcolor{lightrow}อาการในโจทย์ ParkPass / RegiQ / UniTick & ช่องที่ต้องติ๊ก (✓)\\\hline
 Web CPU 100\% ขณะสร้างหน้า · DB 15\% & More web servers\\\hline
 เพิ่ม web หลัง LB แล้วผู้ใช้หลุด login/ตะกร้า & Shared session store\\\hline
 DB CPU 95\% · 90\% อ่าน catalog เดิมซ้ำ & Read replicas + Cache\\\hline
 JS/CSS/ภาพโหลดช้าจากต่างประเทศ แต่ API เร็ว & CDN\\\hline
 ยืนยันช้าเพราะทำ PDF/อีเมล และ SMTP ล่ม & Message queue\\\hline
 \end{tabularx}}
-\k{เงื่อนไขพลิก 2.1:} DB อ่านข้อมูลเดิมซ้ำหนัก → ติ๊กทั้ง \k{Cache} (ลด query ซ้ำ) และ \k{Read replicas} (แบ่งโหลดอ่าน) · แต่ถ้า DB ตันเพราะ\r{เขียนหนัก (write)} สองตัวนี้ไม่แก้ตรง ๆ (ต้อง Shard / Queue / แยก service) · \k{CDN} เสิร์ฟเฉพาะไฟล์ static
+\k{สเต็ป 2.1:} ชี้อาการ → ระบุชั้นที่ตัน (Web CPU / Session / DB Read / DB Write / Static / Async) → ติ๊กทุกตัวที่ช่วยชั้นนั้น: DB อ่านซ้ำหนัก → ติ๊กทั้ง \k{Cache} + \k{Read replicas} · แต่ถ้า\r{เขียนหนัก (write)} สองตัวนี้ไม่แก้ตรง ๆ (ต้อง Shard/Queue/แยก service) · \k{CDN} เสิร์ฟเฉพาะไฟล์ static
 
-\topic{3.1 เลือก Branching Workflow + ข้อเท็จจริงที่ตัดสิน (5 คะแนน)}
-· \k{GitHub Flow}: เว็บข่าว 1 รุ่นใน production, branch สั้น 1–2 วัน, review PR แล้ว deploy หลัง merge, ไม่ใช้ feature flag
-· \k{GitFlow}: แอปธนาคารดูแลทั้ง v5 และ v6 พร้อมกัน และทุก release ต้องให้ทีม audit อนุมัติก่อนเผยแพร่
-· \k{TBD}: SaaS 1 รุ่น + automated tests แน่น, รวมงานชิ้นเล็กเข้า trunk หลายครั้ง/วัน + \k{feature flag} ซ่อนงานค้าง (\r{ถ้าขาด tests ห้ามเลือก TBD})
+\topic{3.1 เลือก Branching Workflow + ข้อเท็จจริงที่ตัดสิน}
+· \k{สเต็ปเขียน:} ระบุ \k{Workflow} + \k{ข้อเท็จจริงที่ตัดสินจากโจทย์}: \k{GitHub Flow} = เว็บ 1 รุ่น, branch สั้น 1–2 วัน, PR+CI แล้ว deploy หลัง merge, ไม่มี flag · \k{GitFlow} = ดูแลหลายรุ่น (v5/v6, 2025/2026) + รอบ audit/QA sign-off · \k{TBD} = SaaS 1 รุ่น + tests แน่น, merge เข้า trunk ถี่/วัน + flags ซ่อนงานค้าง (\r{ขาด tests ห้ามเลือก TBD})
 
-\topic{3.2 ระบุ DevOps Concept จากสถานการณ์ (5 คะแนน)}
+\topic{3.2 ระบุ DevOps Concept จากสถานการณ์}
 {\smalltable\begin{tabularx}{\linewidth}{|C{5.5mm}|Y|}\hline
 \rowcolor{lightrow}ตอบ & คำใบ้หลักในสถานการณ์\\\hline
 A & \k{Container orchestration}: rolling update ทีละชุด ตรวจ health และ rollback/แทน container ล่มอัตโนมัติ\\\hline
@@ -54,7 +52,7 @@ D & \k{Continuous Delivery}: ส่งถึง staging อัตโนมัต
 E & \k{Continuous Deployment}: ผ่าน quality gates แล้วขึ้น production อัตโนมัติทันที\\\hline
 \end{tabularx}}
 
-\topic{3.3 จับคู่ปัญหาใน PR กับ Pipeline Check (5 คะแนน)}
+\topic{3.3 จับคู่ปัญหาใน PR กับ Pipeline Check}
 {\smalltable\begin{tabularx}{\linewidth}{|C{5.5mm}|Y|}\hline
 \rowcolor{lightrow}ตอบ & ปัญหาที่พบใน Pull Request\\\hline
 K & \k{Linter}: ผิด style, unused import, syntax convention\\\hline
@@ -69,9 +67,10 @@ R & \k{Secret scanning}: private SSH key, password, API token ใน commit\\\hl
 \topic{ทวนจุดตัดสินเร็ว}
 {\smalltable\begin{tabularx}{\linewidth}{|Y|Y|}\hline
 \rowcolor{lightrow}เงื่อนไข / คำถาม & คำตอบที่ถูกต้อง\\\hline
-ไม่มีส่วนที่ต้อง scale หรือปล่อยแยก & 3-tier แบบ deploy เป็นหน่วยเดียว\\\hline
-ย้าย monolith ทีละ domain ไม่หยุดระบบ & Strangler (อยู่คู่ → สลับ route → ถอดเก่า)\\\hline
-Hotfix ใน GitFlow แตกและรวมเข้าไหน & จาก \code{main} → รวมกลับ \code{main} และ \code{develop}\\\hline
-K8s เก็บ cluster state ที่ไหน & \code{etcd} (scheduler เลือก node ให้ Pod)\\\hline
-Actions ให้ job \code{publish} รอ \code{build} & ใส่ \code{needs: build} ใน job \code{publish}\\\hline
+ไม่ต้อง scale หรือปล่อยแยก & 3-tier แบบ deploy เป็นหน่วยเดียว\\\hline
+ย้าย monolith ทีละ domain & Strangler (อยู่คู่ → สลับ route → ถอดเก่า)\\\hline
+Hotfix ใน GitFlow แตก/รวมไหน & จาก \code{main} → รวมกลับ \code{main} + \code{develop}\\\hline
+K8s เก็บ cluster state ที่ไหน & \code{etcd} (scheduler เลือก node)\\\hline
+Actions ให้ \code{publish} รอ \code{build} & ใส่ \code{needs: build} ใน job \code{publish}\\\hline
 \end{tabularx}}
+\boxnote{\k{ย้ำ Part 1:} อักษรใช้ซ้ำ/ไม่ใช้เลยได้ · 1.2/3.1 อ้างข้อเท็จจริงจากโจทย์ตรง ๆ · 2.1 ติ๊กได้มากกว่า 1 ช่อง}

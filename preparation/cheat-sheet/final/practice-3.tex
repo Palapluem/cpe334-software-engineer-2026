@@ -19,22 +19,24 @@
 5–7. Images / DB \& Email keys & Artifact Registry / Secret Manager (BE)\\\hline
 8–9. Crash logs / 5xx-latency & Cloud Logging / Monitoring (Email=ภายนอก)\\\hline
 \end{tabularx}}
-\k{Deploy path:} PR merge เข้า \code{main} → Actions build/test → push 2 images ไป Artifact Registry → deploy Cloud Run FE/BE → ตรวจ \code{SHA → digest → revision} + smoke test
+\k{สเต็ป CI/CD 6 ขั้น:} 1) Merge PR เข้า \code{main} → 2) Actions install/build/test → 3) สร้าง 2 images ผูก SHA → 4) Push Artifact Registry → 5) Deploy Cloud Run FE/BE revisions → 6) ตรวจ \code{SHA→digest→revision} + smoke test
 
 \begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
-\node[act] (b) at (5,0) {Browser};
-\node[act,minimum width=13mm] (fe) at (20.5,4.2) {Run: React FE};
-\node[act,minimum width=13mm] (be) at (20.5,-4.2) {Run: Express BE};
-\node[act,fill=bluehead!25,minimum width=13.5mm] (sql) at (39.5,1.6) {Cloud SQL / GCS};
-\node[act,fill=yellowhead!50,minimum width=13.5mm] (sec) at (39.5,-4.2) {Secrets / Email};
-\node[act,fill=lightrow,minimum width=13.5mm] (obs) at (39.5,-10.0) {Logs / Monitor};
+\node[act] (b) at (4.5,0) {Browser};
+\node[act,minimum width=13mm] (fe) at (20.8,4.2) {Run: React FE};
+\node[act,minimum width=13mm] (be) at (20.8,-4.2) {Run: Express BE};
+\node[act,fill=bluehead!25,minimum width=14mm] (sql) at (39.8,1.6) {Cloud SQL / GCS};
+\node[act,fill=yellowhead!50,minimum width=14mm] (sec) at (39.8,-4.2) {Secrets / Email*};
+\node[act,fill=lightrow,minimum width=14mm] (obs) at (39.8,-10.0) {Logs / Monitor};
 \draw[flow] (b.east)--(fe.west);\draw[flow] (b.east)--(be.west);
+\node[tinytext] at (10.5,-4.3) {\scriptsize HTTPS};
 \draw[flow] (be.east)--(sql.west);\draw[flow] (be.east)--(sec.west);\draw[flow] (be.south)|-(obs.west);
+\node[tinytext] at (5.4,-7.4) {\scriptsize *Email=ภายนอก};
 \end{tikzpicture}\end{center}
 
 \k{Incident A (ข้อมูลหาย):} รัน PG บน local FS ของ Cloud Run ซึ่งเป็น ephemeral → instance ใหม่ไม่รับไฟล์เดิม. แก้ด้วย \k{Cloud SQL} (\g{Docker บน VM + persistent disk/volume ไม่เกิดปัญหานี้}). กู้ backup ถ้ามี แล้วทดสอบ persistence ข้าม redeploy
 
-\k{Incident B (CI เขียวแต่ live ได้ 503):} \r{Release ยังไม่ผ่าน!} CI พิสูจน์แค่ build/test ไม่ได้พิสูจน์ว่า live เริ่มทำงานได้ · \r{503 ไม่ใช่หลักฐานว่า DB storage พัง}. ตรวจ Cloud Logging (startup errors), revision/digest, port/readiness/timeouts, Cloud SQL connectivity, Secret Manager IAM และ Cloud Monitoring → ชะลอ/rollback รุ่นเสีย → smoke ใหม่
+\k{สเต็ปตอบ Incident B (CI เขียวแต่ live 503):} 1) ยัน\r{Release ยังไม่ผ่าน} (CI พิสูจน์แค่ build/test ไม่ได้ยืนยัน runtime) · 2) ยัน\r{503 ไม่ใช่หลักฐานว่า DB storage พัง} · 3) ตรวจ Logging (startup error), revision/digest, port/readiness, SQL connect, Secret IAM, Monitoring · 4) ชะลอ/rollback รุ่นเสีย → smoke ใหม่
 
 \topic{Ex. 3.2 · Independent UAT, Triage \& RED/GREEN}
 \r{เงื่อนไข Ex. 3.2.1:} ออกแบบอย่างน้อย \k{5 เคส} ($\ge 3$ ขั้น/เคส) — เป็นเกณฑ์เฉพาะโจทย์นี้ ต่างจากขั้นต่ำ 4 หมวดของ Lab 6
@@ -46,25 +48,20 @@ UAT-03 & A login → สมัคร → เปิดรายการตน �
 UAT-04 & A สมัคร → Cancel → Staff login → ลอง Check in: \k{ปฏิเสธ} และยัง Cancelled\\\hline
 UAT-05 & A สมัคร (จด URL) → logout → B login เปิด URL ของ A/ลองแก้: \k{ปฏิเสธ} ไม่รั่วข้อมูล\\\hline
 \end{tabularx}}
-\k{หลักตัดสิน:} ปฏิเสธตรงกฎ = \g{PASS} · รันไม่ได้ = BLOCKED พร้อมเหตุผล · เก็บ tester, เวลา, revision, expected/actual, หลักฐาน. รัน auth/ownership กับสมัคร/เช็กชื่อก่อน · \r{อย่ายก capacity/deadline จาก Ex. 5 มาใส่ Ex. 3}
+\k{สูตร UAT (3 ส่วน/เคส):} Objective → $\ge 3$ Steps (role+data) → Expected (\g{ปฏิเสธตรงกฎ=PASS} · BLOCKED ใส่เหตุผล); เก็บ tester, เวลา, revision, หลักฐาน · \r{ห้ามยก capacity/deadline Ex. 5 มาใส่}
 
 \k{Triage Findings:} \k{F-01} Student B เปิดรายการของ A = Critical security (แก้ก่อน, block) · \k{F-02} Staff check in รายการ Cancelled = Major functional (block) · \k{F-03} ปุ่ม \code{Chek in} = Minor UI · \k{F-04} ขอ QR = Enhancement (นอก Sprint 1) · \k{F-05} ซ้ำ F-01 = Duplicate. \r{F-01/F-02 ยังเปิด → Not Accepted!}
 
-\k{RED → GREEN (Defect fixes):} เขียนเทสต์ตามกฎที่อนุมัติ (ไม่ใช่ตามโค้ดพัง). \k{F-01:} B เรียก API/URL ของ A → คาด 403/404 ไม่รั่ว (RED: คืนข้อมูล → GREEN: backend ตรวจ ownership). \k{F-02:} Staff check in Cancelled → คาดปฏิเสธ+DB คงเดิม (RED: เปลี่ยนเป็น CheckedIn → GREEN: backend กัน). คงเป็น regression (T04/T05) → PR/CI/deploy → \k{ให้ทีม UAT อิสระ retest ซ้ำ}
+\k{สเต็ปเทสต์ 3.2.3 (Defect — ยึดกฎเดิม):} \b{Arrange} (สร้าง record+login) → \b{Act} (ยิง URL/API/action ต้องห้าม) → \b{Assert} (403/404/ปฏิเสธ+DB คงเดิม) → \r{RED:} โค้ดเดิมทำผิด (F-01 คืนข้อมูล A แม้ซ่อนปุ่ม UI; F-02 เปลี่ยน Cancelled เป็น CheckedIn) → \g{GREEN:} backend บังคับ → เก็บเป็น regression (T04/T05) → PR/CI/deploy → \k{ทีม UAT อิสระ retest ซ้ำ}
 
-\topic{Ex. 3.3 · เปลี่ยนกฎหลัง Sprint 1 (TDD + Regression)}
-\k{กฎเดิม:} cancel ได้ใน Registered/CheckedIn (\code{status !== "Cancelled"}). \k{กฎใหม่:} cancel ได้เฉพาะ Registered → แก้เป็น \code{return status === "Registered"}.
-\k{RED:} \code{expect(canCancel("CheckedIn")).toBe(false)} ล้มบนโค้ดเดิม → \k{GREEN} ผ่านหลังแก้ (Registered=true, CheckedIn=false, Cancelled=false). \k{Test suite:} \r{ปรับ T01} (CheckedIn → REJECT) · \g{คงและรันซ้ำ T02–T05}
+\topic{Ex. 3.3 · เปลี่ยนกฎหลัง Sprint 1 (TDD 5 ขั้น)}
+1) ทวน CR/AC ใหม่ (cancel เฉพาะ Registered) → 2) เขียนเทสต์กฎใหม่ให้ \r{RED} บนโค้ดเดิม: \code{expect(canCancel("CheckedIn")).toBe(false)} → 3) แก้โค้ดน้อยสุดให้ \g{GREEN} (\code{return status === "Registered"}; R=T, C=F, X=F) → 4) \r{Revise T01} เป็น REJECT (\r{ห้ามลบ}) → 5) \g{Keep+rerun T02–T05} + CI/smoke/UAT
 
 \topic{Ex. 4 · Metrics Detective (Sprint 1 → Sprint 2)}
-· \k{CFR:} S1 $2/8 = 25\%$ → S2 $1/10 = 10\%$ → \b{ลดลง 15 จุดร้อยละ (pp)} \emph{(หรือลด $60\%$ จากค่าเดิม)} — ตัวอย่างเล็ก (8 และ 10 deploys)
-· \k{UAT:} S1 $9+6+4=19$ → S2 $3+4+5=12$ (ลด $7/19\approx 36.8\%$). Auth $-6$, Validation $-2$, \r{UI $+1$}. \k{MTTR:} $50\to 40$ นาที (ลด $20\%$; วัดความเร็วกู้คืนคู่กับ CFR)
-· \k{โต้คำอ้าง 37\%:} ถูกแค่เลข ไม่พิสูจน์ว่าคุณภาพรวมดีขึ้น 37\% และ\r{ไม่ควรลด UAT} (ฟีเจอร์/เคสอาจเปลี่ยน/severity ต่างกัน). จัดลำดับตามความเสี่ยง (Auth รั่วรุนแรงกว่า UI). เทียบ Sprint 3 ด้วยหมวดเดิม, ความซับซ้อนฟีเจอร์, จำนวนเคส UAT และ severity
+· \k{สเต็ป 4 ขั้น:} (1) คำนวณ+หน่วย + เตือน sample เล็ก (8,10): \k{CFR} $2/8=25\% \to 1/10=10\%$ (\b{−15 pp} หรือ \emph{−60\% เดิม}) · \k{MTTR} $50\to 40$ นาที (เร็วขึ้น $20\%$; วัดความเร็วกู้คืนคู่ CFR) · (2) แยกรายหมวด: \k{UAT} $19\to 12$ ($-36.8\%$) แต่อย่าดูแค่รวมเพราะ \r{UI $+1$} ($4\to 5$, Auth $-6$, Val $-2$) · (3) โต้ข้อสรุปลด UAT (ฟีเจอร์/เคส/severity ต่าง) · (4) แก้เชิงกระบวนการ (Auth รั่วสำคัญสุด → guard+neg test; UI → mobile+desktop check) + เทียบ S3 ด้วยหมวดเดิม, ความซับซ้อน, จำนวนเคส UAT และ severity
 
 \topic{Ex. 5 · Review AI PR เทียบ FR-01..FR-05}
-· \k{FR-01 (เสี่ยงสุด):} ใช้ \code{request.student\_id} แทน \code{authenticated\_student\_id} → สวมสิทธิ์คนอื่น
-· \k{FR-02:} ไม่ตรวจ \code{event.status == "Open"} และไม่ตรวจ \code{now <= deadline}
-· \k{FR-03:} ใช้ \code{active\_count > capacity} แทน \code{>=} → เต็ม 100/100 ยังรับคนที่ 101 ได้
-· \k{FR-04:} ไม่ตรวจว่ามี active registration ของคนเดิมอยู่แล้วหรือไม่ (Active = Registered/CheckedIn; Cancelled ไม่นับ)
-· \k{FR-05:} \g{ทำถูกแล้ว} (บันทึก \code{Registered}) — รีวิวต้องชี้ทั้งจุดถูกและผิด
-· \k{5.2 Tests (Setup / Action / Expected):} (1) Session A ส่ง \code{student\_id=B} → ใช้ A/ปฏิเสธไม่สร้างให้ B; (2) Active 100/100 สมัครเพิ่ม → ปฏิเสธ+ยอดคง 100 (ใช้ DB tx/constraint กัน race). \k{5.3:} \r{Request Changes} → แก้+เพิ่ม tests → CI/regression → re-review
+· \k{สเต็ป 5.1 (ไล่ทีละจุด+ชี้เสี่ยงสุด):} \k{FR-01 (เสี่ยงสุด):} ใช้ \code{request.student\_id} แทน \code{authenticated\_student\_id} → สวมสิทธิ์ · \k{FR-02:} ขาดตรวจ \code{event.status=="Open"} และ \code{now<=deadline} · \k{FR-03:} ใช้ \code{>} แทน \code{>=} → 100/100 ยังรับคนที่ 101 · \k{FR-04:} ขาดตรวจ active ซ้ำ (Active=Registered/CheckedIn; Cancelled ไม่นับ) · \k{FR-05:} \g{ทำถูกแล้ว} (บันทึก \code{Registered})
+· \k{5.2 (วิธีแก้ + Setup / Action / Expected):} (1) ใช้ session; Setup: เปิด+A → Act: ส่ง \code{student\_id=B} → Exp: ใช้ A/ปฏิเสธไม่สร้างให้ B (2) ใช้ \code{>=}; Setup: active 100/100 → Act: คนที่ 101 สมัคร → Exp: ปฏิเสธเต็ม+ยอดคง 100 (DB tx กัน race) · \k{5.3:} ตอบ \r{Request Changes} (compile+old tests ≠ ครบ FR) → แก้ FR-01..04 → เพิ่ม pos/neg/boundary tests → regression/CI → re-review (\emph{“Request changes: trust session, check Open/deadline, >= capacity \& duplicate.”})
+
+\boxnote{\k{จำ Ex. 3–5:} แยก Deploy/Runtime · เทสต์ครบ \b{Setup/Arrange→Act→Assert (+DB)} · \k{RED (Defect)} กฎเดิม ≠ \k{RED (Change)} กฎใหม่}

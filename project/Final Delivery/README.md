@@ -4,6 +4,8 @@
 
 อิง [Final handout 6 หน้า](project_final_delivery_v1.pdf) ที่อ่านครบ ใช้ทีม หัวข้อ และ repo เดิมพร้อม approved changes งานนี้ต้องพิสูจน์ **ทั้งผลิตภัณฑ์บน final version** ผลผ่านเก่าของแต่ละ Lab ใช้แสดงประวัติได้ แต่ไม่ยืนยันว่าฉบับสุดท้ายยังทำงานถูกต้อง
 
+**Status checked 7 December 2026:** Product `main` is `48ff93b`; `sprint-2-staging` is `fc67461`. The last recorded health check (3 December, PR #77) matched Cloud Run revision `pocket-ledger-00008-cvx` and reported the database healthy. The final independent UAT pack in PR #77 is merged to staging, but it records no UAT case as PASS. Issue #76 remains open for the F-06 monthly report, F-02 remaining scope and D1 decisions; D-05 is already deferred. Use the pack as instructions, then record actual tester outcomes and the version tested. Do not claim readiness from the pack or a health check alone.
+
 ## Rubric ฉบับ Final handout
 
 | Part | คะแนน | ต้องพิสูจน์ |

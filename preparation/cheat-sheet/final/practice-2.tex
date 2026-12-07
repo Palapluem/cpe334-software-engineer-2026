@@ -84,4 +84,4 @@ D และ E เพิ่ม comment ต่างกันในตำแหน
 · \k{G2–G4:} แทนด้วย \code{sprint\_2\_staging} และ \code{grade\_calc.py}; ฝั่งบน conflict (\code{HEAD}) คือสาขาที่ checkout อยู่
 · \k{G5–G6:} staging มี D–E–F → cherry-pick E ได้ \code{G} บน \code{main}; revert G ได้ \code{H} (ไม่ปนกับ F/G ของ Ex. 2)
 
-\boxnote{\k{ลำดับวาดกราฟทุกข้อ:} 1) นับ commits ที่เครื่องรู้จักจริง 2) วาง ancestry/parents 3) วาง local branches 4) วาง \code{origin/*} 5) ติด \code{HEAD → current\_branch}}
+\boxnote{\k{สเต็ป Git:} \k{วาดกราฟ:} 1) นับ commit ที่เครื่องรู้จัก (ไม่ fetch ห้ามวาด D) 2) ancestry (\k{parent 1=HEAD}) 3) local branches 4) \code{origin/*} 5) \code{HEAD→branch}. \k{Conflict:} ลบ markers → เก็บถูก → \code{add <file>} → \code{commit} (\r{ไม่ merge ซ้ำ}) → \code{push}}

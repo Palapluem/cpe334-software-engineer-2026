@@ -1,8 +1,8 @@
 # เตรียม Lab 5: Cloud Deployment and CI/CD on GCP
 
-**Product:** PocketLedger · **งานกลุ่ม 2 คน:** Wisit + Natthawat · **หัวข้อ:** Personal Money and Expense Logging System · **จุดเริ่ม:** accepted Group Project Sprint 1 release · **ส่ง:** 15 พฤศจิกายน 2026 เวลา 23:59 · **คะแนน:** 100 (5% ของรายวิชา)
+**Product:** PocketLedger · **งานกลุ่ม 2 คน:** Wisit + Natthawat · **หัวข้อ:** Personal Money and Expense Logging System · **จุดเริ่ม:** accepted Group Project Sprint 1 release · **คะแนน:** 100 (5% ของรายวิชา)
 
-นี่เป็นเอกสารเตรียมงาน ยังไม่มีการอ้างว่ามี public URL, CI, cloud resources หรือผลตรวจผ่านแล้ว ต้องใช้แอปและ product repository ของกลุ่มเดียวกับ [Group Project](../../project/README.md) ไม่ใช่ย้าย Lab 5 กลับไปเพิ่มฟีเจอร์ใน TokTickIT รายบุคคล
+นี่เป็นคู่มือเตรียมงาน Lab 5 สำหรับแอปและ product repository ของกลุ่มเดียวกับ [Group Project](../../project/README.md) ส่วนผลที่ทำแล้วให้อ้างอิงรายงานและหลักฐานที่เชื่อมไว้โดยตรง ใบงานฉบับในโฟลเดอร์ระบุส่ง 15 พฤศจิกายน 2026 เวลา 23:59; ได้รับแจ้งว่ารายวิชาเลื่อนเป็น 22 พฤศจิกายน ให้ยึดประกาศล่าสุดของรายวิชา
 
 ## แหล่งข้อมูลและลำดับอ้างอิง
 
@@ -35,9 +35,9 @@ SHA-256 ของ ZIP ต้นฉบับ: `7797840c4d1ca256270e4f4efea93b5d47
 
 ## สิ่งที่ต้องเตรียมก่อนเริ่ม cloud
 
-- [ ] Team name/number/section, product repo URL, sprint staging และ accepted Sprint 1 SHA/tag ยืนยันแล้ว
-- [ ] Repo เป็น public จนจบ grading; ทั้งสองคนเปิด code/Issues/PRs/Actions และ review กันได้
-- [ ] Product baseline/contract/test history มาจาก Deliverable 1 และแอปรัน local ได้จริง
+- [x] ยืนยันทีม 2-Nor, Section 1, [product repo](https://github.com/Palapluem/pocket-ledger), `sprint-1-staging` และ accepted Sprint 1 commit `265c995` แล้ว
+- [x] ตรวจแล้วว่า repo เป็น public และมีประวัติการรีวิวของทั้งสองคน; คงการเข้าถึงไว้จนจบ grading
+- [x] มี baseline, contract และผลตรวจของ Sprint 1 รวมถึงการรันจาก clean clone ตาม C-03
 - [ ] เลือกสมาชิกหนึ่งคนที่มี personal Gmail ไม่เคยใช้ Free Trial สำหรับ GCP ตาม handout §4.4; ไม่ใช้ `@mail.kmutt.ac.th`
 - [ ] เลือก GCP project เดียวใช้ Lab 5–7/Final และเตรียมเพิ่ม teammate เป็น IAM Editor ตาม handout โดยคนอ่าน/ดำเนินการขั้น billing/IAM/database
 - [ ] จัด synthetic demo data และวิธีส่ง test credentials ส่วนตัว ไม่มี secrets ใน chat/repo/PDF/logs
@@ -104,20 +104,20 @@ Cloud Run, Artifact Registry, Cloud SQL PostgreSQL, Secret Manager, WIF, full-SH
 
 ใช้ [deployment template](deployment-template.md) เป็นแม่แบบของ path สุดท้ายข้างต้น ปัจจุบันยังอยู่ใน course repo; อย่าคัดลอกคำสั่งหรือชื่อ resource ตัวอย่างโดยไม่ปรับ ระบบไม่ต้องมี database upload feature หาก product scope ไม่ต้องใช้
 
-Working draft ของ PocketLedger อยู่ที่ [product deployment.md](https://github.com/Palapluem/pocket-ledger/blob/main/docs/labs/lab-05/deployment.md) แล้ว ให้เติม environment/commands/resources/results จริงที่ product draft นี้ โดย course template คงเป็นแม่แบบ ไม่มี completed deployment ในรอบ bootstrap
+เอกสาร [product deployment.md บน sprint-1-staging](https://github.com/Palapluem/pocket-ledger/blob/sprint-1-staging/docs/labs/lab-05/deployment.md) บันทึก environment, commands, resources และผลตรวจจริง รวมภาพเพิ่มเติมจาก PR #40 แล้ว; course template ยังคงเป็นแม่แบบ ส่วนแอปที่ deploy อยู่มาจาก `main` commit `37593da`
 
 ## Check/evidence matrix
 
 | Check | สิ่งที่ต้องแสดง | แผนสำหรับ Theme 7 | ผลจริง / ลิงก์ / tested SHA |
 | --- | --- | --- | --- |
-| C-01 | normal PR build + automated tests pass | domain, auth/access, persistence และ UI checks ตามชุดจริงของทีม | |
-| C-02 | failed required test blocks merge | temporary branch/normal PR ตาม guide; เก็บ required-check status และ disabled merge, **ไม่ merge** | |
-| C-03 | fresh clone build/run จาก documented env | setup DB/migrate/seed, production image, sign in/read sample data | |
-| C-04 | public URL login + main business action + rejection/access restriction | salary/split charge/repayment ที่เลือก และ validation หรือ cross-user/role denial | |
-| C-05 | record เดิมอยู่หลัง restart และ redeploy | record ID + details/history/balances ก่อนและหลัง; restart กับ redeploy แยกเหตุการณ์ชัด | |
-| C-06 | reviewed staging → main → deploy; running revision ตรง commit | Issue/feature PR/review/release PR/CI/deploy/image/revision | |
+| C-01 | normal PR build + automated tests pass | domain, auth/access, persistence และ UI checks ตามชุดจริงของทีม | PASS: [release PR #28](https://github.com/Palapluem/pocket-ledger/pull/28), head `922adfc`, [CI run 43905359658](https://github.com/Palapluem/pocket-ledger/actions/runs/43905359658) |
+| C-02 | failed required test blocks merge | temporary branch/normal PR ตาม guide; เก็บ required-check status และ disabled merge, **ไม่ merge** | PASS: [PR #34](https://github.com/Palapluem/pocket-ledger/pull/34), head `bd1b31c`, [run 44561514296](https://github.com/Palapluem/pocket-ledger/actions/runs/44561514296) ล้มเหลวตามที่ตั้งใจและถูกบล็อกไม่ให้ merge |
+| C-03 | fresh clone build/run จาก documented env | setup DB/migrate/seed, production image, sign in/read sample data | PASS: clone `bbf7c4a`, journey 22/22 และ verify หลัง restart/recreate อย่างละ 13/13; runner อยู่ใน operator checkout แยก ดู [run summary](https://github.com/Palapluem/pocket-ledger/blob/cbad590d21feb368d8612da7a3590425558a2681/docs/labs/lab-05/evidence/run-summaries.md#c-03-clean-clone-container-record-then-verify-twice) |
+| C-04 | public URL login + main business action + rejection/access restriction | salary/split charge/repayment ที่เลือก และ validation หรือ cross-user/role denial | PASS: [production journey](https://github.com/Palapluem/pocket-ledger/blob/cbad590d21feb368d8612da7a3590425558a2681/docs/labs/lab-05/evidence/run-summaries.md#c-04-production-journey-record) บน `bbf7c4a`; ภาพ URL เพิ่มเติมถ่ายบน `37593da` เมื่อ 22 พ.ย. |
+| C-05 | record เดิมอยู่หลัง restart และ redeploy | record ID + details/history/balances ก่อนและหลัง; restart กับ redeploy แยกเหตุการณ์ชัด | PASS: record เดิมผ่าน 13/13 หลัง restart และ 14/14 หลัง redeploy ทั้ง `265c995` และ `37593da`; ดู [run summaries](https://github.com/Palapluem/pocket-ledger/blob/cbad590d21feb368d8612da7a3590425558a2681/docs/labs/lab-05/evidence/run-summaries.md#c-05-production-after-a-second-redeploy-verify) |
+| C-06 | reviewed staging → main → deploy; running revision ตรง commit | Issue/feature PR/review/release PR/CI/deploy/image/revision | PASS: [release PR #38](https://github.com/Palapluem/pocket-ledger/pull/38), main `37593da`, [deploy run 44885832231](https://github.com/Palapluem/pocket-ledger/actions/runs/44885832231), revision `pocket-ledger-00004-hxk` |
 
-ผลในคอลัมน์สุดท้ายเว้นไว้สำหรับการรันจริง ห้ามนำตัวเลขจาก TokTickIT หรือ starter example มาใส่เป็นผลของแอปกลุ่ม
+ผลข้างต้นเป็นหลักฐานจริงตาม commit และเวลาที่ระบุ ธุรกรรมสังเคราะห์ THB 450 ที่เพิ่มเมื่อ 22 พ.ย. เปลี่ยนยอดสรุปปัจจุบัน แต่ไม่เปลี่ยนผล C-05 ที่บันทึกก่อนหน้านั้น หากต้องตรวจซ้ำให้เตรียม baseline ใหม่ก่อน restart/redeploy ตาม deployment.md
 
 ## Release workflow และไม่สร้าง PR วน
 
@@ -146,7 +146,7 @@ Version chain ที่ต้องตรวจได้: **Git commit SHA → D
 | Answer Part 3: GCP Deployment and Persistence | 35 | live URL/domain workflow/UIAPI DB, service/database, before/after restart/redeploy |
 | Answer Part 4: Repeatable Release Pipeline | 15 | labelled Issue/PR/review/release/run/revision/commit และ procedure |
 
-ใช้ [report outline](report-outline.md), ส่ง PDF หนึ่งไฟล์ต่อทีมทาง LEB2 ชื่อ **`lab5_sec<section>_<group name>.pdf`** (ยังไม่ตั้งชื่อจริงเพราะ section/ชื่อกลุ่มยังไม่ยืนยัน) รายงานเป็น **concise evidence index**: direct links + คำอธิบายสั้น 1–2 ประโยค ใช้ภาพเฉพาะสิ่งที่ลิงก์แสดงเองไม่ได้ เช่น blocked merge, console setting และ before/after persistence ทุกภาพ numbered caption ระบุ check/R ID และ commit/run/URL อ่านได้ที่ 100% และไม่มี secret
+ใช้ [report outline](report-outline.md), ส่ง PDF หนึ่งไฟล์ต่อทีมทาง LEB2 ชื่อ **`lab5_sec1_2-Nor.pdf`** รายงานเป็น **concise evidence index**: direct links + คำอธิบายสั้น 1–2 ประโยค ใช้ภาพเฉพาะสิ่งที่ลิงก์แสดงเองไม่ได้ เช่น blocked merge, console setting และ before/after persistence ทุกภาพ numbered caption ระบุ check/R ID และ commit/run/URL อ่านได้ที่ 100% และไม่มี secret
 
 ไม่แคป source/Markdown ทั้งไฟล์ซ้ำกับลิงก์ทุกหน้า ไม่แนบ full prompt transcripts และไม่ทำ Appendix ยาวเพื่อเพิ่มจำนวนหน้า เก็บ complete raw evidence ที่ปลอดภัยแยกไว้ใช้ตรวจ โดยสรุป actual commands/results/versions ให้ครบใน report
 

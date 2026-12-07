@@ -1,45 +1,45 @@
 \band{minthead}{Lecture 11 · Cloud Deployment}
 \topic{Cloud Models \& บริการ GCP}
-\k{Cloud computing} คือการเช่า compute/storage/managed services จัดหาไวและขยายยืดหยุ่น (\emph{cloud ยังมี server เพียงแต่แบ่งหน้าที่ดูแลกับผู้ให้บริการ}) · แลกกับค่าใช้จ่ายต่อเนื่อง, vendor lock-in, outage และ shared security responsibility (\r{Budget alert แจ้งเตือนเท่านั้น ไม่ใช่ spending cap}). \k{Deployment:} Public / Private / Hybrid (เช่น HR on-prem + เว็บ public) / Multicloud. \k{Service:} \k{IaaS} เช่า VM คุม OS+app (Compute Engine) · \k{PaaS} ส่ง code/container คุม app+config (Cloud Run) · \k{SaaS} ใช้แอปสำเร็จ คุมผู้ใช้/กฎ (Workspace)
+\k{Cloud computing}: เช่า compute/storage/managed services จัดหาไว/ยืดหยุ่น (\emph{ยังมี server แค่แบ่งหน้าที่ดูแล}) · แลกค่าใช้จ่ายต่อเนื่อง, lock-in, outage, shared security (\r{Budget alert แค่เตือน ไม่ใช่ spending cap}). \k{Deployment:} Public/Private/Hybrid (ข้อมูลเงินเดือน on-prem+เว็บ public)/Multicloud. \k{Service:} \k{IaaS} (Compute Engine) · \k{PaaS} (\k{Cloud Run}, Cloud SQL — ไม่คุม OS) · \k{SaaS} (Workspace)
 
 {\smalltable\begin{tabularx}{\linewidth}{|p{16.5mm}|Y|}\hline
 \rowcolor{lightrow}บริการ GCP & หน้าที่หลักในระบบ\\\hline
-Cloud Run & รัน container image ให้บริการ HTTP (stateless, replaceable)\\\hline
+Cloud Run & \k{PaaS} รัน container image ให้บริการ HTTP (stateless, replaceable)\\\hline
 Cloud SQL & ฐานข้อมูล relational ถาวรแบบ managed (PostgreSQL)\\\hline
-Cloud Storage & Object storage เก็บไฟล์ถาวร (รูป, โปสเตอร์, สลิป/PDF)\\\hline
-Artifact Registry & คลังเก็บ Docker images ที่มีเวอร์ชันก่อน deploy\\\hline
-Secret Manager & เก็บรหัส DB / API key ให้ backend อ่านตามสิทธิ์\\\hline
-Logging / Monitor & Logging ดู error/เหตุการณ์ · Monitoring ดู metrics/5xx/alerts\\\hline
+Cloud Storage & Object storage เก็บไฟล์ถาวร (รูป, โปสเตอร์, โลโก้, สลิป/PDF)\\\hline
+Artifact Registry & คลังเก็บ Docker images ที่มีเวอร์ชัน/digest ก่อน deploy\\\hline
+Secret Manager & เก็บรหัส DB / API key (\r{ให้เฉพาะ Backend อ่าน ห้ามส่งเข้า FE})\\\hline
+Logging / Monitor & Logging ดู error/stack trace · Monitoring ดู metrics/5xx/alerts\\\hline
 \end{tabularx}}
 
-\k{9 กลุ่มบริการ:} Compute, DB, Object storage, Networking, Security, Containers, CI/CD, Monitoring, AI (\r{AI coding agent ที่เขียนโค้ด ≠ hosted AI service ในแอป}). \k{Payroll:} ย้าย 3-tier ไป Cloud Run (UI+API+rules), Cloud SQL (เงินเดือน), Cloud Storage (สลิป PDF), Secret Manager, คิวส่งสลิปแบบ async. \k{3 ชั้นความปลอดภัย:} \k{GCP IAM} (Principal/Role/Policy + Actions WIF) ≠ \k{Secret Manager} ≠ \k{App AuthZ} (role/owner ในแอป)
+\k{9 กลุ่มบริการ:} Compute, DB, Object storage, Networking, Security, Containers, CI/CD, Monitoring, AI (\r{AI coding agent ที่ช่วยเขียนโค้ด ≠ hosted AI service ในแอป}; บริการเมล/จ่ายเงินใช้ External provider นอก GCP). \k{Shared Responsibility:} ผู้ให้บริการดูแล hardware/OS ตามรุ่น; ทีมดูแล app, data, secret, IAM (\r{ลืมตั้ง secret/IAM เป็นความผิดทีม}). \k{3 ชั้น:} \k{GCP IAM} (Principal/Role/Policy + WIF ใช้สิทธิ์ชั่วคราวไม่เก็บ JSON key) ≠ \k{Secret Manager} ≠ \k{App AuthZ}
 
-\k{Stateless \& 5 ทางเลือกเก็บ PG:} Stateless คือ instance ไม่พึ่งไฟล์ในเครื่องตัวเอง. \r{หายเมื่อแทน container:} (1) Docker บน VM ไร้ volume และ (2) \k{Cloud Run local FS} (ephemeral) · \g{อยู่รอด:} (3) Docker บน VM + persistent disk/volume, (4) GKE + PV, และ (5) \k{แนะนำสุด: Cloud Run + Cloud SQL}
+\k{Stateless \& 5 ทางเลือกเก็บ PG:} Stateless คือ instance ไม่พึ่งไฟล์ในเครื่องตัวเอง. \r{ข้อมูลหายเมื่อเปลี่ยน container:} (1) Docker บน VM ไร้ volume และ (2) \k{Cloud Run local FS} (ephemeral) · \g{อยู่รอดข้าม container:} (3) VM + persistent disk/volume, (4) GKE + PV, และ (5) \k{แนะนำสุด: Cloud Run + Cloud SQL} (คู่แผน backup/restore)
 
 \topic{จาก Contract ถึง Production Release}
 \b{SRS → Feature Inventory → Traceability → System SDS → Vertical Slice → Contract (SDS+AC+STS) → Impl/Test/Review → Staging → Release PR → main → GCP}
 
-\k{Lab 5 Flow:} Feature PR → \code{sprint\_staging} (integration) → Release PR → \code{main} → CI test/build image → Artifact Registry → DB migration → Cloud Run → smoke (\r{GitHub รัน workflow ไม่ใช่ที่รันแอป}). \k{Provenance:} \b{Git SHA} → \b{Image digest} (\code{sha256:...}) → \b{Cloud Run revision}
+\k{Lab 5 Flow:} Feature PR → \code{sprint\_staging} (integration) → Release PR → \code{main} → CI test/build → push 2 images ไป Artifact Registry → DB migration → Cloud Run → smoke (\r{GitHub Actions รัน pipeline ไม่ใช่ที่โฮสต์แอป}). \k{Provenance:} \b{Git SHA} → \b{Image digest} (\code{sha256:...}) → \b{Cloud Run revision}. \k{กลยุทธ์ปล่อย:} Rolling (ทยอยแทน) · Blue-Green (สลับ 2 ชุด ย้อนไว) · Canary (ลองกลุ่มเล็กก่อน 100\%)
 
-\k{Verify \& Rollback:} \k{Smoke} (เว็บโหลด, API/DB ตอบ, route หลักใช้ได้) ≠ UAT · \k{Persistence} (Ticket \#1042): สร้าง+แนบไฟล์ → deploy/restart → อ่านคืนได้ → rollback ก็ยังอ่านได้. \k{Rollback:} กลับ image/revision ที่รู้ว่าดีแล้วตรวจซ้ำ (\r{App rollback ≠ DB restore}; ต้องวาง backward-compatible migration)
+\k{Verify, 503 \& Rollback:} \k{Smoke} (เว็บโหลด, API/DB ตอบ, route หลักใช้ได้) ≠ UAT · \k{Persistence} (Ticket \#1042): สร้าง+แนบไฟล์ → deploy/restart → อ่านคืนได้ → rollback ก็ยังอ่านได้. \r{CI เขียว ≠ Live พร้อมใช้!} ถ้า live เกิด \r{HTTP 503} ให้เช็ก Cloud Logging (startup crash/port/env), Cloud Monitoring, revision/digest, การต่อ Cloud SQL และ Secret IAM (\r{503 ไม่ได้พิสูจน์ว่า DB storage พัง}). \k{Rollback:} ถอยกลับ image/revision ที่ดีแล้วตรวจซ้ำ (\r{App rollback ≠ DB restore}; ต้องทำ backward-compatible migration)
 
 \chapterband{minthead}{Lecture 12 · Software Quality / Testing}
-\k{QA} ออกแบบกระบวนการกัน defect · \k{QC} ตรวจผลผลิต. \k{V-model} จับคู่ spec/design กับระดับเทสต์. \k{Verification}: สร้างตรง spec ไหม? (\emph{building the product right}) · \k{Validation}: ตอบโจทย์ผู้ใช้จริงไหม? (\emph{building the right product})
+\k{QA} ออกแบบกระบวนการกัน defect · \k{QC} ตรวจผลผลิต. \k{V-model} จับคู่ spec/design กับระดับเทสต์. \k{Verification}: สร้างตรง spec ไหม? (\emph{building the product right}) · \k{Validation}: แก้ปัญหาผู้ใช้จริงได้ไหม? (\emph{building the right product})
 
-{\smalltable\begin{tabularx}{\linewidth}{|p{12.5mm}|Y|}\hline
+{\smalltable\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{14.2mm}|Y|}\hline
 \rowcolor{lightrow}Test level & จุดที่ตรวจ (ตัวอย่างจองห้อง)\\\hline
-Unit & ฟังก์ชัน/กฎเดี่ยวแบบแยกขาด (ช่วงเวลาทับกัน) เร็ว/คุมได้\\\hline
-Integration & หลายส่วนร่วมกันจริง (API + Prisma ORM + test DB)\\\hline
+Unit & ฟังก์ชัน/กฎเดี่ยวแบบแยกขาด (ช่วงเวลาทับกัน) เร็ว/คุมผลง่าย\\\hline
+Integration & หลายส่วนร่วมกันจริง (API + Prisma ORM + test DB จริง)\\\hline
 System/E2E & ทั้งระบบครบเส้นทาง (login → จอง → เห็นหลัง reload) · น้อย/ช้า\\\hline
-Acceptance & ผู้ใช้จริงลองงานและตัดสินว่าตรง AC และนโยบายธุรกิจ\\\hline
+Acceptance & ผู้ใช้จริง/ทีมอิสระลองใช้งานและตัดสินตาม AC และนโยบาย\\\hline
 \end{tabularx}}
 
-\k{แยก 3 มิติ:} \k{Level} (ที่ไหน) · \k{Type} (คุณภาพใด: Functional, Performance, Usability, Security, Smoke, Regression) · \k{Technique} (เลือกเคสยังไง). เน้น \k{High risk / usage / change}; spot check จุดเสี่ยงต่ำ
+\k{แยก 3 มิติ:} \k{Level} (ที่ไหน) · \k{Type} (Functional, Performance, Usability, Security, \k{Smoke} [หลัง deploy ขึ้นได้], \k{Regression} [แก้แล้วของเก่าไม่พัง]) · \k{Technique}. ไม่ต้องเทสต์ทุกเคส เน้นจุดเสี่ยง/ใช้งานบ่อยก่อน
 
-\k{Black-box} (อิง spec): \k{EP} แบ่งกลุ่มอินพุตที่พฤติกรรมเดียวกัน เลือก\k{กลุ่มละ 1 ตัวแทน} (30–120 นาที → $<30$: 20, $30\text{–}120$: 60, $>120$: 150) · \k{BVA} เจาะ\k{ก่อน/ที่/หลังขอบ} (29/30/31, 119/120/121) จับ off-by-one · \k{Decision Table} ไล่เงื่อนไขผสม (“—” = ไม่มีผลในแถว; login→duration→room ได้ 401/400/409/201) · \k{State Transition} ตรวจทั้งทางที่ยอมและห้าม (Cancelled ห้าม approve ซ้ำ)
+\k{Black-box} (อิง spec): \k{EP} แบ่งกลุ่มอินพุตพฤติกรรมเดียวกัน เลือก\k{กลุ่มละ 1 ค่า} — ช่วง $[a..b]$ เช่น 30–120 นาที หรือ ยืม 1–14 วัน ได้ \k{3 กลุ่ม} ($<1$, $1\text{–}14$, $>14$ → $0,7,20$; แยกกลุ่มผิดชนิด/null หากโจทย์ระบุ) · \k{BVA} เจาะ\k{ขอบ} ดัก off-by-one เช่น \code{>} แทน \code{>=} (2-value: $0,1,14,15$; 3-value เพิ่ม $2,13$; อัปโหลด $10.1$ MB เมื่อจำกัด $10$ MB) · \k{Decision Table} เงื่อนไขผสม (“—”=ไม่สน; 401/400/409/201) · \k{State Transition} ตรวจทั้งทางยอมและห้าม (Cancelled ห้าม approve)
 
-\k{White-box} (อิงโค้ด): \k{Statement} (ทุกบรรทัด) < \k{Branch} (ครบ True/False) < \k{MC/DC} (แต่ละเงื่อนไขย่อยเปลี่ยนผล decision ได้เอง). ตัวอย่าง \code{if (x<0 || y<0) z++}: Statement \code{(-1,0)}, Branch เพิ่ม \code{(0,0)}, MC/DC เพิ่ม \code{(0,-1)}. \b{Coverage = รัน ÷ ทั้งหมด × 100\%}. \r{100\% coverage ≠ ถูก หากขาด assertion ตรง AC}
+\k{White-box} (อิงโค้ด): \k{Statement} (ทุกบรรทัด) < \k{Branch} (True/False: เช่น \code{if(A) B; C;} ถ้ารันแค่ \code{A=true} ได้ Stmt 100\% แต่ Branch แค่ 50\%) < \k{MC/DC} \emph{(เสริมนอก L12 s.27: เงื่อนไขย่อยเปลี่ยนผล decision ได้เอง)}. \code{if (x<0 || y<0) z++}: Stmt \code{(-1,0)}, Branch+\code{(0,0)}, MC/DC+\code{(0,-1)}. \b{Coverage=รัน÷ทั้งหมด×100\%}. \r{100\% ≠ ถูก หากขาด assert ตรง AC}
 
-\k{Experience-based:} \k{Error guessing} (ส่งซ้ำเร็ว, แย่ง slot, session หมดอายุ, timezone) · \k{Exploratory} (charter+บันทึกผล) · \k{Checklist}. \k{Test Case/Mock/Flaky:} ID, Req/AC, Precondition, Steps, Observable expected, Evidence · \k{AAA} (Arrange→Act→Assert ผล+DB). ช่วง $[s,e)$ ทับเมื่อ $a_s<b_e \land b_s<a_e$. Mock เฉพาะ dependency ภายนอก (\r{ห้าม mock สิ่งที่ทดสอบ}); ใช้ test DB จริงใน integration. \k{Flaky} (timing/shared data/deps) → ทำ deterministic+isolated. \k{Test profile:} Unit เร็วเป็นฐาน + API integration จุดเสี่ยง + E2E เส้นทางหลัก
+\k{Error guessing, Refactor \& Doubles:} \k{Error guessing} ดักจุดพัง เช่น \k{2 คนแย่งที่ว่างสุดท้ายพร้อมกัน (race condition)}, ส่งซ้ำ, session หมดอายุ · \k{Exploratory} (charter+ผล) · \k{Checklist}. \k{Refactoring} ปรับโครงสร้างภายใน (ลด if ซ้อน) โดย\k{พฤติกรรมคงเดิม} (มี test คุมก่อน–หลัง). \k{AAA (Arrange→Act→Assert):} ID, AC, Precondition, Steps, Expected (ผล+DB), Evidence. ช่วง $[s,e)$ ทับเมื่อ $a_s<b_e \land b_s<a_e$ ([10,11) ไม่ชน [11,12)). \k{Stub} (ค่าตายตัว) · \k{Fake} (จำลองเบา) · \k{Mock} (ตรวจเรียกภายนอก; \r{ห้าม mock สิ่งที่เทส}; Integration ใช้ test DB จริง). \k{Flaky} → deterministic+isolated. \k{Profile:} Unit เร็ว + API/DB + E2E หลัก
 
 \boxnote{\k{Expected ที่ดี:} “กรอก 29 นาที → แสดง error ระยะเวลา และไม่มี record ใหม่ใน DB” (ตัดสินผลได้ทั้ง UI และข้อมูล)}

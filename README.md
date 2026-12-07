@@ -31,9 +31,10 @@ The practice papers are student-created study materials, not actual or officiall
 
 - [Two-page final cheat sheet (PDF)](preparation/cheat-sheet/final/output/pdf/CPE334_Final_Cheat_Sheet.pdf) — lecture review for Weeks 8–9 and 11–13 on the front, with worked practice from Week 14 on the back.
 - [Final cheat sheet sources and topic map](preparation/cheat-sheet/final/README.md)
-- [Bilingual final mock exam (24 A4 pages)](preparation/mock-exam/final/output/pdf/CPE334_Final_Mock_TH_EN.pdf)
-- [Thai final mock-exam solutions (8 pages)](preparation/mock-exam/final/output/pdf/CPE334_Final_Mock_Solutions.pdf)
-- [Final exam practice sources, Claude-artifact transcript and build notes](preparation/mock-exam/final/README.md)
+- [Bilingual final mock exam (25 A4 pages)](preparation/mock-exam/final/output/pdf/CPE334_Final_Mock_TH_EN.pdf)
+- [Thai final mock-exam solutions (9 pages)](preparation/mock-exam/final/output/pdf/CPE334_Final_Mock_Solutions.pdf)
+- [Claude-artifact transcript and detailed Thai solutions](preparation/mock-exam/final/claude-artifact-transfer/README.md)
+- [Final exam practice sources and build notes](preparation/mock-exam/final/README.md)
 
 ## Repository layout
 

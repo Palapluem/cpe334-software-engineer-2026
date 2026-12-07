@@ -25,7 +25,10 @@
 
 - แก้บั๊ก `\code`, `\b`, `\r`, `\g` ที่ไม่มี `\leavevmode` ซึ่งทำให้เซลล์ตารางที่ขึ้นต้นด้วยโค้ดสีน้ำเงินหล่นลงบรรทัดที่ 2 แล้วบรรทัดแรกเว้นว่าง (ตารางคำสั่ง Docker หน้า 1 คอลัมน์ 2 และตารางทวนจุดตัดสิน หน้า 2 คอลัมน์ 1)
 - ปรับย่อหน้าและภาษาไทยให้เป็นธรรมชาติ อ่านสแกนได้เร็วใกล้เคียงโพยกลางภาค แทนการต่อย่อหน้าติดกันเป็นก้อนยาว และแก้ `~` หน้าตัวเลขที่ถูกแปลงเป็นช่องว่างใน LaTeX ให้เป็นคำว่า “ราว”
-- ปรับ TikZ diagrams (Scaling, Git Ex. 1/2, CampusEvents Deploy/Runtime, ShelfShare State) ให้จุดเข้าออกลูกศรและป้าย ref ชัดเจนไม่ซ้อนกัน โดยยังคงขนาดฟอนต์หลักและกรอบชื่อมุมล่างเดิม
+- แก้ TikZ diagrams (Scaling, Git Ex. 1/2, CampusEvents Deploy/Runtime, ShelfShare State) ให้จุดเข้าออกลูกศรและป้าย ref ชัดเจนไม่ซ้อนกัน โดยยังคงขนาดฟอนต์หลักและกรอบชื่อมุมล่างเดิม
+- ปรับหัวข้อหน้าหลัง (`practice-1.tex`) ให้แสดงเฉพาะหัวข้อและรูปแบบโจทย์โดยไม่พิมพ์ตัวเลขคะแนนกำกับ เติมรายละเอียดสรุปจาก Lecture 8–13 (`Sequence arrows`, `Combining styles`, `Serverless → Container`, `Git parent 1/non-FF`, `etcd/WIF/Probes`, `EP 3 กลุ่ม`, `BVA`, `Checklist`, `HTTP status`, `LOC ≠ DORA`, `AI blindspot`) จนเต็มคอลัมน์สมดุลทั้ง 4 ช่องของหน้า 1
+
+หมายเหตุ: มีเฉลยละเอียดของทั้ง 3 ชุดแยกไว้ครบแล้ว — ชุดอาจารย์ ([Jogie Prep](<../../../lectures/Week 14/Final_Exam_Prep_Problems_Jogie.pdf>)), ชุด Claude Artifact ([เฉลย](../../mock-exam/final/claude-artifact-transfer/CPE334_Final_Mock_Claude_Artifact_Solutions.md)) และชุดจำลองสอบจริง ([เฉลย 9 หน้า](../../mock-exam/final/output/pdf/CPE334_Final_Mock_Solutions.pdf))
 
 ## สร้าง PDF ใหม่
 

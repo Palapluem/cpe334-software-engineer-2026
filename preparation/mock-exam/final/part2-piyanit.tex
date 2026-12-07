@@ -1,4 +1,4 @@
-\parthead{2}{20}{คุณภาพซอฟต์แวร์ ความมั่นคงปลอดภัย และการบำรุงรักษา}
+\parthead{2}{25}{Software Quality, Security, and Maintenance --- คุณภาพซอฟต์แวร์ ความมั่นคงปลอดภัย และการบำรุงรักษา}
 
 \begin{contenttable}
 \crow{\textbf{Shared Scenario — MakerQueue:} MakerQueue is the faculty's 3D-printer and laser-cutter fabrication queue web app (React UI $\rightarrow$ Express API $\rightarrow$ Prisma/PostgreSQL). Authenticated \textbf{Students} may submit print jobs with estimated filament weight between \textbf{15 and 500 grams} (inclusive). \textbf{Lab Staff} approve and start printing, mark finished jobs ready for pickup, and confirm collection.}
@@ -6,15 +6,15 @@
 \end{contenttable}
 
 % ============================================================================
-\qhead{4}{เทคนิคการทดสอบซอฟต์แวร์}{8}
+\qhead{4}{เทคนิคการทดสอบซอฟต์แวร์ (Software Testing Techniques)}{9}
 
 \subhead{4.1}{2}{Equivalence Partitioning (EP) และ Boundary Value Analysis (BVA)}
 \begin{contenttable}
 \crow{Estimated filament weight must be an integer between \textbf{15 and 500 grams} inclusive.}
 {น้ำหนักเส้นพลาสติกประเมินต้องเป็นจำนวนเต็มตั้งแต่ \textbf{15 ถึง 500 กรัม} (รวม 15 และ 500)}
 \end{contenttable}
-(ก) แบ่ง \textbf{Equivalence Partitions} ทั้งหมดตามเงื่อนไขข้างต้น พร้อมเลือกตัวแทนกลุ่มละ 1 ค่าและผลที่คาดหวัง (Accept/Reject)\\
-(ข) ระบุชุดค่าทดสอบ \textbf{BVA} รอบขอบล่างและขอบบน พร้อมอธิบายสั้น ๆ ว่าเหตุใดจึงยังต้องใช้ BVA ควบคู่กับ EP
+(ก) แบ่ง \textbf{Equivalence Partitions} สำหรับอินพุตจำนวนเต็มทั้งหมด พร้อมเลือกตัวแทนกลุ่มละ 1 ค่าและระบุผล Accept/Reject\\
+(ข) ระบุค่าทดสอบ \textbf{2-value BVA} รอบขอบล่างและขอบบน (4 ค่า พร้อม Accept/Reject; ตอบ 3-value BVA ก็รับได้) และอธิบายสั้น ๆ ว่าเหตุใดจึงต้องใช้ BVA คู่กับ EP
 \blankbox{3.4cm}
 
 \subhead{4.2}{2}{Decision Table สำหรับการรับคำขอพิมพ์}
@@ -22,62 +22,83 @@
 \crow{The \code{POST /api/print-jobs} endpoint evaluates rules in strict order: (1) Valid user session? (2) User role is Student? (3) Printer filament stock sufficient?}
 {Endpoint \code{POST /api/print-jobs} ตรวจสอบเงื่อนไขตามลำดับ: (1) มี session ยืนยันตัวตนหรือไม่ (2) มีบทบาทเป็น Student หรือไม่ (3) เส้นพลาสติกในคลังเพียงพอหรือไม่}
 \end{contenttable}
-เติมตาราง Decision Table ให้ครบทั้ง 4 แถวด้วย \code{Yes}, \code{No} หรือ \code{—} (ไม่เกี่ยวในกฎนั้น) พร้อมรหัส HTTP ที่คาดหวัง (\code{401}, \code{403}, \code{409}, \code{201}) และความหมายสั้น ๆ
+เติมตาราง Decision Table ให้ครบทั้ง 4 แถวด้วย \code{Yes}, \code{No} หรือ \code{—} พร้อมรหัส HTTP ที่คาดหวัง (\code{401}, \code{403}, \code{409}, \code{201}) และความหมายสั้น ๆ
 \begin{center}
 \begin{tabularx}{\linewidth}{|C{10mm}|C{25mm}|C{26mm}|C{28mm}|Y|}\hline
 \rowcolor{headblue}\textbf{Rule} & \textbf{Valid Session?} & \textbf{Role = Student?} & \textbf{Filament Stock OK?} & \textbf{Expected HTTP Status}\\\hline
-R1 & & & & \\[5pt]\hline
-R2 & & & & \\[5pt]\hline
-R3 & & & & \\[5pt]\hline
-R4 & & & & \\[5pt]\hline
+R1 & & & & \\[9pt]\hline
+R2 & & & & \\[9pt]\hline
+R3 & & & & \\[9pt]\hline
+R4 & & & & \\[9pt]\hline
 \end{tabularx}
 \end{center}
 
 \clearpage
 \subhead{4.3}{2}{การทดสอบการเปลี่ยนสถานะ (State Transition Testing)}
 \begin{contenttable}
-\crow{Allowed lifecycle: \code{Queued} $\xrightarrow{\text{Staff starts}}$ \code{Printing} $\xrightarrow{\text{Staff finishes}}$ \code{ReadyPickup} $\xrightarrow{\text{Student collects}}$ \code{Collected}. A student may cancel their own job ($\rightarrow$ \code{Cancelled}) \textbf{only} while status is \code{Queued}; once printing begins, cancellation is forbidden. Both \code{Collected} and \code{Cancelled} are terminal states.}
-{วงจรสถานะที่อนุญาต: \code{Queued} $\xrightarrow{\text{เริ่มพิมพ์}}$ \code{Printing} $\xrightarrow{\text{พิมพ์เสร็จ}}$ \code{ReadyPickup} $\xrightarrow{\text{รับงาน}}$ \code{Collected} นักศึกษายกเลิกงานของตนเอง ($\rightarrow$ \code{Cancelled}) ได้\textbf{เฉพาะ}ขณะอยู่ในสถานะ \code{Queued} เท่านั้น เมื่อเริ่มพิมพ์แล้วไม่อนุญาตให้ยกเลิก ทั้ง \code{Collected} และ \code{Cancelled} เป็นสถานะปลายทาง}
+\crow{A student may cancel their own job ($\rightarrow$ \code{Cancelled}) \textbf{only} while status is \code{Queued}. Once printing starts, cancellation is forbidden. Both \code{Collected} and \code{Cancelled} are terminal states.}
+{นักศึกษายกเลิกงานของตน ($\rightarrow$ \code{Cancelled}) ได้\textbf{เฉพาะ}ขณะอยู่ในสถานะ \code{Queued} เมื่อเริ่มพิมพ์แล้วห้ามยกเลิก ทั้ง \code{Collected} และ \code{Cancelled} เป็นสถานะปลายทาง (terminal)}
 \end{contenttable}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,
+  st/.style={draw,rounded corners=2pt,fill=subhead,minimum width=21mm,minimum height=6mm,font=\fontsize{8.5}{10}\selectfont,align=center},
+  term/.style={st,double,double distance=1pt,fill=headblue!65},
+  tr/.style={-{Triangle[length=2mm,width=1.4mm]},line width=.55pt},
+  lbl/.style={font=\fontsize{8}{9.5}\selectfont}]
+\node[st] (q) at (0,0) {\code{Queued}};
+\node[st] (p) at (38,0) {\code{Printing}};
+\node[st] (r) at (78,0) {\code{ReadyPickup}};
+\node[term] (col) at (118,0) {\code{Collected}};
+\node[term] (can) at (0,-14) {\code{Cancelled}};
+\draw[tr] (q.east)--(p.west) node[midway,above,lbl]{Staff starts};
+\draw[tr] (p.east)--(r.west) node[midway,above,lbl]{finishes};
+\draw[tr] (r.east)--(col.west) node[midway,above,lbl]{collects};
+\draw[tr] (q.south)--(can.north) node[midway,right,lbl]{Student cancels};
+\end{tikzpicture}
+\end{center}
 เติมผลลัพธ์ที่คาดหวัง (Allowed/Rejected และสถานะสุดท้ายของระบบ) ลงในแต่ละแถว
 \begin{center}
-\begin{tabularx}{\linewidth}{|C{25mm}|L{42mm}|Y|}\hline
+\begin{tabularx}{\linewidth}{|C{24mm}|L{56mm}|Y|}\hline
 \rowcolor{headblue}\textbf{Current State} & \textbf{Action / การกระทำ} & \textbf{Expected Outcome (Allowed/Rejected \& Final State)}\\\hline
-\code{Queued} & Student cancels own job & \\[5pt]\hline
-\code{Printing} & Student attempts to cancel & \\[5pt]\hline
-\code{Cancelled} & Staff attempts to start printing & \\[5pt]\hline
-\code{Collected} & Staff attempts to revert to ReadyPickup & \\[5pt]\hline
+\code{Queued} & \bi{Student cancels own job}{นักศึกษายกเลิกงานของตน} & \\[7pt]\hline
+\code{Printing} & \bi{Student attempts to cancel}{นักศึกษาลองกดยกเลิกงาน} & \\[7pt]\hline
+\code{Cancelled} & \bi{Staff attempts to start printing}{เจ้าหน้าที่ลองเริ่มพิมพ์} & \\[7pt]\hline
+\code{Collected} & \bi{Staff attempts to revert to ReadyPickup}{เจ้าหน้าที่ลองย้อนสถานะ} & \\[7pt]\hline
 \end{tabularx}
 \end{center}
 
-\subhead{4.4}{2}{White-Box Coverage (Statement vs. Branch) และ Verification เทียบกับ Validation}
-พิจารณาฟังก์ชันคำนวณค่าหัวฉีดพิเศษด้านล่าง: (ก) ระบุชุดอินพุต \code{(grams, hasSafetyCert)} ขั้นต่ำสำหรับ \textbf{100\% Statement coverage} และ \textbf{100\% Branch coverage}; (ข) อธิบายว่าเหตุใดการได้ Statement coverage 100\% จึงยังไม่รับประกันว่าฟังก์ชันคืนค่าถูกต้องตามสเปก; (ค) จำแนกข้อความต่อไปนี้ว่าเป็น \textbf{Verification} หรือ \textbf{Validation}: (1) API ปฏิเสธงานน้ำหนัก 501 กรัมตามกฎ SRS; (2) นักศึกษาหน้าใหม่สั่งพิมพ์ชิ้นงานจนเสร็จได้เองโดยไม่ต้องถามเจ้าหน้าที่
+\subhead{4.4}{3}{White-Box Coverage (Statement vs. Branch) และ Verification เทียบกับ Validation}
+\begin{contenttable}
+\crow{Consider \code{nozzleFee(grams, hasSafetyCert)}. Also classify statements (1) “API rejects a 501 g job per SRS” and (2) “New student prints successfully without help” as Verification or Validation.}
+{พิจารณาฟังก์ชัน \code{nozzleFee(grams, hasSafetyCert)} ด้านล่าง พร้อมจำแนกข้อความ (1) “API ปฏิเสธงาน 501 กรัมตาม SRS” และ (2) “นักศึกษาใหม่สั่งพิมพ์จนเสร็จได้เองโดยไม่ต้องถามเจ้าหน้าที่” ว่าเป็น Verification หรือ Validation}
+\end{contenttable}
+(ก) ระบุชุดอินพุต \code{(grams, hasSafetyCert)} ขั้นต่ำสำหรับ \textbf{100\% Statement} และ \textbf{100\% Branch coverage}\\
+(ข) เหตุใด 100\% Statement coverage จึงยังไม่รับประกันว่าฟังก์ชันคืนค่าถูกต้องตามสเปก\\
+(ค) จำแนกข้อความ (1) และ (2) ว่าเป็น \textbf{Verification} หรือ \textbf{Validation}
 \begin{gitpanel}
 function nozzleFee(grams: number, hasSafetyCert: boolean): number {
   let fee = 0;
-  if (grams > 250 || !hasSafetyCert) {
-    fee = 120;
-  }
+  if (grams > 250 || !hasSafetyCert) { fee = 120; }
   return fee;
 }
 \end{gitpanel}
-\blankbox{5.2cm}
+\blankbox{3.6cm}
 
 \clearpage
 % ============================================================================
-\qhead{5}{ประสบการณ์ผู้ใช้ การเข้าถึง ความมั่นคงปลอดภัย และการใช้ AI อย่างรับผิดชอบ}{6}
+\qhead{5}{ประสบการณ์ผู้ใช้ การเข้าถึง ความมั่นคงปลอดภัย และการใช้ AI อย่างรับผิดชอบ}{8}
 
-\subhead{5.1}{3}{ปัญหา UX / Accessibility และความสอดคล้องของส่วนติดต่อผู้ใช้}
+\subhead{5.1}{4}{ปัญหา UX / Accessibility (2 คะแนน) และความสอดคล้องของ UI (2 คะแนน)}
 \begin{contenttable}
 \crow{On MakerQueue's upload screen, entering invalid dimensions turns only the border red with no explanatory text and clears the uploaded G-code file; input fields rely on placeholders without \code{<label>} tags and the Submit button is a clickable \code{<div>} unreachable via \code{Tab}; clicking Submit leaves the control active during the 3-second API upload.}
 {ในหน้าอัปโหลดงานของ MakerQueue หากกรอกขนาดผิด ระบบเพียงเปลี่ยนสีขอบช่องเป็นสีแดงโดยไม่มีข้อความอธิบายและล้างไฟล์ G-code ที่แนบไว้ ช่องกรอกใช้เพียง placeholder ไม่มี \code{<label>} และปุ่มส่งงานสร้างด้วย \code{<div>} ที่กดปุ่ม \code{Tab} เข้าไม่ถึง ทั้งยังกดปุ่มส่งซ้ำได้ระหว่างรอ API นาน 3 วินาที}
 \end{contenttable}
-(ก) ระบุปัญหาด้าน UX / Accessibility อย่างน้อย \textbf{3 ข้อ} จากสถานการณ์ข้างต้น พร้อมแนวทางแก้ไขที่เป็นรูปธรรม\\
+(ก) ระบุปัญหาด้าน UX / Accessibility \textbf{2 ข้อ} จากสถานการณ์ข้างต้น พร้อมแนวทางแก้ไขที่เป็นรูปธรรม
+\blankbox{3.6cm}
 (ข) จำแนกความผิดพลาดความสอดคล้องของ UI ในตารางด้านล่างว่าเป็น \textbf{Visual}, \textbf{Behavioral}, \textbf{Logical} หรือ \textbf{External (Jakob's Law)}
-\blankbox{3.2cm}
 \begin{center}
-\begin{tabularx}{\linewidth}{|C{8mm}|Y|C{39mm}|}\hline
-\rowcolor{headblue}\textbf{No.} & \textbf{Observed UI issue / สิ่งที่พบในหน้าจอ} & \textbf{Consistency Type}\\\hline
+\begin{tabularx}{\linewidth}{|C{8mm}|Y|C{40mm}|}\hline
+\rowcolor{headblue}\textbf{No.} & \textbf{Observed UI issue / สิ่งที่พบในหน้าจอ} & \textbf{Consistency Category}\\\hline
 1 & \bi{The “Cancel Job” control is a solid red icon button on the dashboard, but a plain gray text link on the job detail page.}{ปุ่ม “ยกเลิกงาน” เป็นปุ่มไอคอนสีแดงในหน้าแดชบอร์ด แต่เป็นลิงก์ตัวอักษรสีเทาในหน้ารายละเอียดงาน} & \\[2pt]\hline
 2 & \bi{Clicking outside a modal saves draft values on the printer-settings screen, but discards changes on the material-request screen.}{การคลิกพื้นที่ว่างนอกกล่องโต้ตอบจะบันทึกค่าในหน้าตั้งค่าเครื่องพิมพ์ แต่กลับทิ้งข้อมูลในหน้าขอเบิกวัสดุ} & \\[2pt]\hline
 3 & \bi{The “Change Password” link is placed inside the “Filament Inventory” menu instead of user account settings.}{เมนู “เปลี่ยนรหัสผ่าน” ถูกนำไปวางไว้ในหมวด “คลังเส้นพลาสติก” แทนที่จะอยู่ในเมนูบัญชีผู้ใช้} & \\[2pt]\hline
@@ -86,21 +107,21 @@ function nozzleFee(grams: number, hasSafetyCert: boolean): number {
 \end{center}
 
 \clearpage
-\subhead{5.2}{3}{ขอบเขตความเชื่อถือด้านความปลอดภัย มาตรฐานระบบ และการใช้ AI อย่างรับผิดชอบ}
+\subhead{5.2}{4}{ขอบเขตความเชื่อถือ (2 คะแนน) และความปลอดภัยของการใช้ AI (2 คะแนน)}
 \begin{contenttable}
-\crow{(a) An AI coding agent hides the “Urgent Priority” toggle in React whenever \code{user.role === "STUDENT"}, and the backend reads \code{quotedFee = request.body.quotedFee} directly from the request body without checking role or recalculating.}
-{(ก) AI coding agent ซ่อนปุ่ม “Urgent Priority” บนหน้าจอ React เมื่อ \code{user.role === "STUDENT"} และฝั่ง backend อ่านค่า \code{quotedFee = request.body.quotedFee} จากคำขอของเบราว์เซอร์โดยตรงโดยไม่ตรวจบทบาทและไม่คำนวณใหม่}
-\crow{(b) Meanwhile, Express 500 error responses display raw SQL stack traces to browsers, and a teammate prepares to paste live logs containing API bearer tokens, student phone numbers, and national IDs into a public LLM chat.}
-{(ข) ขณะเดียวกันเมื่อ Express เกิด error 500 ระบบส่ง SQL stack trace เต็มรูปแบบกลับไปยังเบราว์เซอร์ และเพื่อนร่วมทีมกำลังจะนำ log จริงซึ่งมี API bearer token เบอร์โทรศัพท์ และเลขบัตรประจำตัวนักศึกษา ไปวางถามในแชต LLM สาธารณะ}
+\crow{(a) An AI coding agent hides the “Urgent Priority” toggle in React whenever \code{user.role === "STUDENT"}, and the backend accepts \code{priority} and \code{quotedFee} straight from \code{request.body} without checking role or recalculating.}
+{(ก) AI coding agent ซ่อนปุ่ม “Urgent Priority” บนหน้าจอ React เมื่อ \code{user.role === "STUDENT"} และฝั่ง backend รับค่า \code{priority} กับ \code{quotedFee} จาก \code{request.body} โดยตรงโดยไม่ตรวจบทบาทและไม่คำนวณใหม่}
+\crow{(b) Express 500 errors display raw SQL stack traces to browsers, and a teammate plans to paste live production logs (with API bearer tokens, phone numbers, and student IDs) into a public LLM chat to debug.}
+{(ข) เมื่อ Express เกิด error 500 ระบบส่ง SQL stack trace เต็มรูปแบบกลับไปยังเบราว์เซอร์ และเพื่อนร่วมทีมกำลังจะนำ log จริง (ซึ่งมี bearer token เบอร์โทร และรหัสนักศึกษา) ไปวางถามในแชต LLM สาธารณะเพื่อดีบัก}
 \end{contenttable}
-(ก) อธิบาย\textbf{ช่องโหว่ Trust Boundary} ทั้งสองจุดในฝั่ง API พร้อมออกแบบ \textbf{Automated Negative Test ฝั่ง Backend 1 เคส} (ระบุ Arrange, Act, Assert, รหัส HTTP และสถานะฐานข้อมูลที่ต้องคงเดิม)
-\blankbox{4.4cm}
-(ข) ระบุความเสี่ยงจากการส่ง SQL stack trace ให้ผู้ใช้ปลายทางพร้อมวิธีแก้ (1 ข้อ) และระบุ\textbf{ความเสี่ยง 2 ข้อ + แนวปฏิบัติที่ปลอดภัย 2 ข้อ} สำหรับการใช้ AI ช่วยดีบัก
-\blankbox{4.4cm}
+(ก) อธิบาย\textbf{ช่องโหว่ Trust Boundary} ในฝั่ง API พร้อมออกแบบ \textbf{Automated Negative Test ฝั่ง Backend 1 เคส} สำหรับกรณี \code{STUDENT} ส่ง \code{priority: true} เข้า API โดยตรง (ระบุ Arrange, Act, Assert, รหัส HTTP และสถานะฐานข้อมูลที่ต้องคงเดิม)
+\blankbox{4.6cm}
+(ข) ระบุความเสี่ยงจากการส่ง SQL stack trace ให้ผู้ใช้พร้อมวิธีแก้ (1 ข้อ) และระบุ\textbf{แนวปฏิบัติที่ปลอดภัย 2 ข้อ} สำหรับการใช้ AI ช่วยดีบักปัญหาโดยไม่รั่วความลับหรือข้อมูลส่วนบุคคล
+\blankbox{4.6cm}
 
 \clearpage
 % ============================================================================
-\qhead{6}{ข้อบกพร่อง หนี้ทางเทคนิค การบำรุงรักษา และความพร้อมก่อนปล่อยรุ่น}{6}
+\qhead{6}{ข้อบกพร่อง หนี้ทางเทคนิค คุณภาพโค้ด การบำรุงรักษา และความพร้อมก่อนปล่อยรุ่น}{8}
 
 \subhead{6.1}{2}{Severity เทียบกับ Priority}
 กำหนดระดับ \textbf{Severity} (สูง/ต่ำ) และ \textbf{Priority} (สูง/ต่ำ) พร้อมเหตุผลสั้น ๆ สำหรับบั๊กของ MakerQueue ทั้งสองกรณี
@@ -112,28 +133,30 @@ function nozzleFee(grams: number, hasSafetyCert: boolean): number {
 \end{tabularx}
 \end{center}
 
-\subhead{6.2}{2}{แยก Defect, Technical Debt และ Unfinished Requirement}
-จำแนกแต่ละรายการว่าเป็น \textbf{Defect}, \textbf{Technical Debt} หรือ \textbf{Unfinished Requirement} พร้อมอธิบายเหตุผลสั้น ๆ
+\subhead{6.2}{2}{Defect, Technical Debt, Refactoring และ Technical Documentation}
+(ก) \textbf{(1.5 คะแนน)} จำแนกแต่ละรายการว่าเป็น \textbf{Defect}, \textbf{Technical Debt} หรือ \textbf{Unfinished Requirement} พร้อมเหตุผลสั้น ๆ
 \begin{center}
 \begin{tabularx}{\linewidth}{|Y|C{32mm}|L{38mm}|}\hline
 \rowcolor{headblue}\textbf{Observed item / รายการที่พบ} & \textbf{Classification} & \textbf{Reason / เหตุผล}\\\hline
-\bi{(a) Weight validation (15--500 g) is duplicated verbatim across four Express controllers with hard-coded magic numbers, yet every endpoint enforces the rule accurately.}{โค้ดตรวจช่วงน้ำหนัก (15--500 กรัม) ถูกคัดลอกซ้ำใน 4 controllers พร้อมตัวเลขตายตัว แต่ทุก endpoint ยังตรวจสอบได้ถูกต้อง} & & \\[6pt]\hline
-\bi{(b) Student B can cancel Student A's queued job via a direct \code{DELETE /api/print-jobs/:id} request, violating the agreed ownership specification.}{นักศึกษา B สามารถยกเลิกงานของนักศึกษา A ได้โดยยิง \code{DELETE /api/print-jobs/:id} ตรง ซึ่งขัดข้อกำหนดเรื่องสิทธิ์เจ้าของ} & & \\[6pt]\hline
-\bi{(c) The approved SRS requires sending an email alert when a job enters \code{ReadyPickup}, but no notification module was ever implemented.}{SRS ที่อนุมัติแล้วกำหนดให้ส่งอีเมลแจ้งเตือนเมื่อสถานะเปลี่ยนเป็น \code{ReadyPickup} แต่ส่วนแจ้งเตือนนี้ยังไม่เคยถูกพัฒนาขึ้น} & & \\[6pt]\hline
+\bi{(1) Weight validation (15–500 g) is duplicated verbatim across four Express controllers with hard-coded magic numbers, yet every endpoint enforces the rule accurately.}{โค้ดตรวจช่วงน้ำหนัก (15–500 กรัม) ถูกคัดลอกซ้ำใน 4 controllers พร้อมตัวเลขตายตัว แต่ทุก endpoint ยังตรวจสอบได้ถูกต้อง} & & \\[4pt]\hline
+\bi{(2) Student B can cancel Student A's queued job via a direct \code{DELETE /api/print-jobs/:id} request, violating the agreed ownership specification.}{นักศึกษา B สามารถยกเลิกงานของนักศึกษา A ได้โดยยิง \code{DELETE /api/print-jobs/:id} ตรง ซึ่งขัดข้อกำหนดเรื่องสิทธิ์เจ้าของ} & & \\[4pt]\hline
+\bi{(3) The approved SRS requires sending an email alert when a job enters \code{ReadyPickup}, but no notification module was ever implemented.}{SRS ที่อนุมัติแล้วกำหนดให้ส่งอีเมลแจ้งเตือนเมื่อสถานะเปลี่ยนเป็น \code{ReadyPickup} แต่ส่วนแจ้งเตือนนี้ยังไม่เคยถูกพัฒนาขึ้น} & & \\[4pt]\hline
 \end{tabularx}
 \end{center}
+(ข) \textbf{(0.5 คะแนน)} ก่อน Refactor ลดโค้ดซ้ำในข้อ (1) ควรทำสิ่งใดเพื่อประกันว่าพฤติกรรมเดิมไม่เปลี่ยน และเอกสารเทคนิคที่ดีควรอัปเดตเมื่อใด
+\blankbox{2.2cm}
 
 \clearpage
-\subhead{6.3}{2}{ประเภทการบำรุงรักษา ความพร้อมก่อนปล่อยรุ่น และการรับมือ Incident}
+\subhead{6.3}{4}{ประเภทการบำรุงรักษา (2 คะแนน) ความพร้อมก่อนปล่อยรุ่น และการรับมือ Incident (2 คะแนน)}
 (ก) หลังเปิดใช้ MakerQueue v1.0 มีงานบำรุงรักษา 4 รายการ จงจำแนกประเภท (\textbf{Corrective}, \textbf{Adaptive}, \textbf{Perfective} หรือ \textbf{Preventive}) พร้อมเหตุผลสั้น ๆ
 \begin{center}
 \begin{tabularx}{\linewidth}{|Y|C{29mm}|L{42mm}|}\hline
 \rowcolor{headblue}\textbf{Post-release task / งานหลังปล่อยรุ่น} & \textbf{Type} & \textbf{Reason / เหตุผล}\\\hline
-\bi{1. Upgrade Prisma to patch a newly disclosed security CVE before exploitation.}{อัปเกรด Prisma เพื่อปิดช่องโหว่ CVE ก่อนถูกโจมตี} & & \\[4pt]\hline
-\bi{2. Fix a race-condition bug allowing two jobs to consume the same remaining filament spool.}{แก้บั๊ก race condition ที่ทำให้ 2 งานตัดสต็อกเส้นพลาสติกม้วนเดียวซ้ำ} & & \\[4pt]\hline
-\bi{3. Update campus login from OAuth v1 to the university's new OIDC SSO provider.}{ปรับระบบล็อกอินให้รองรับผู้ให้บริการ OIDC SSO ตัวใหม่ของมหาวิทยาลัย} & & \\[4pt]\hline
-\bi{4. Add live 3D STL preview and faster queue filtering requested by students.}{เพิ่มหน้าพรีวิว 3D STL และตัวกรองค้นหาคิวให้เร็วขึ้นตามคำขอผู้ใช้} & & \\[4pt]\hline
+\bi{1. Upgrade Prisma to patch a newly disclosed security CVE before exploitation.}{อัปเกรด Prisma เพื่อปิดช่องโหว่ CVE ก่อนถูกโจมตี} & & \\[12pt]\hline
+\bi{2. Fix a race-condition bug allowing two jobs to consume the same remaining filament spool.}{แก้บั๊ก race condition ที่ทำให้ 2 งานตัดสต็อกเส้นพลาสติกม้วนเดียวซ้ำ} & & \\[12pt]\hline
+\bi{3. Update campus login from OAuth v1 to the university's new OIDC SSO provider.}{ปรับระบบล็อกอินให้รองรับผู้ให้บริการ OIDC SSO ตัวใหม่ของมหาวิทยาลัย} & & \\[12pt]\hline
+\bi{4. Add live 3D STL preview and faster queue filtering requested by students.}{เพิ่มหน้าพรีวิว 3D STL และตัวกรองค้นหาคิวให้เร็วขึ้นตามคำขอผู้ใช้} & & \\[12pt]\hline
 \end{tabularx}
 \end{center}
 (ข) Unit tests ใน CI ผ่านทั้งหมด เพื่อนร่วมทีมจึงเสนอให้ปล่อย MakerQueue ขึ้น production ทันที จงระบุหลักฐานความพร้อมก่อนปล่อยรุ่น (Release Readiness) ที่ต้องมีเพิ่มเติมอย่างน้อย \textbf{3 รายการ} และ\textbf{ขั้นตอนรับมือ 4 ขั้น}หากพบช่องโหว่สิทธิ์ระดับวิกฤตทันทีหลังปล่อยรุ่น
-\blankbox{4.8cm}
+\blankbox{5.0cm}

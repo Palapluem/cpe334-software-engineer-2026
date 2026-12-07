@@ -11,7 +11,7 @@
 
 หัวข้อที่เลือกตามคำยืนยันของทีมเมื่อ 3 พฤศจิกายน 2026 คือ **Theme 7: Personal Money and Expense Logging System** เลือกได้จากรหัสนักศึกษาของ Natthawat ที่ลงท้ายด้วย 7 ตาม master specification §6
 
-ทีมยืนยันชื่อผลิตภัณฑ์ **PocketLedger**, repo **[Palapluem/pocket-ledger](https://github.com/Palapluem/pocket-ledger)** และกลุ่ม LEB2 **2-Nor** แล้ว ส่วน baseline, stack, financial policies และ Sprint 1 contracts/STS ได้รับการยอมรับและนำไปใช้ใน release ที่ผ่าน review บน `main` (`bbf7c4a`). รายงาน PD1 ฉบับพิมพ์ 58 หน้าอยู่ที่ [Project Deliverable 1](Project%20Deliverable%201/README.md); การอัปโหลดเข้า LEB2 ยังไม่ได้ยืนยัน
+ทีมยืนยันชื่อผลิตภัณฑ์ **PocketLedger**, repo **[Palapluem/pocket-ledger](https://github.com/Palapluem/pocket-ledger)** และกลุ่ม LEB2 **2-Nor** แล้ว ส่วน baseline ที่ยอมรับสำหรับ Sprint 1 อยู่ใน release `265c995`; ปัจจุบัน product `main` อยู่ที่ `48ff93b` หลัง PR #73 ซึ่งรวม Sprint 2 และ F-08. รายงาน PDF ของ PD1, Lab 5, Lab 7 และ PD2 อยู่ในโฟลเดอร์รายงานของงานแต่ละชิ้น; สถานะการอัปโหลด LEB2 ต้องตรวจจากใบรับส่งนอก Git
 
 สำหรับแผนทำงาน ลำดับ dependency และสถานะของ **PD1, Lab 5, Lab 6, Lab 7, PD2 และ Final Delivery** ให้ใช้ [PocketLedger Team Work Plan](pocketledger-team-work-plan.md) ส่วน rubric และเงื่อนไขส่งให้ยึด handout ของแต่ละงาน
 
@@ -25,17 +25,17 @@
 
 Nested checkout ไม่ใช่ submodule ห้าม force-add หรือ push source จาก PocketLedger เข้า CPE334 ก่อนทุก Git write ให้ตรวจ root/remote/status ของ repo ที่ตั้งใจ ดู [workspace rules](../AGENTS.md) และ [product contribution rules](https://github.com/Palapluem/pocket-ledger/blob/main/CONTRIBUTING.md)
 
-เอกสารวิศวกรรมฉบับหลักอยู่ใน product repo: `docs/decisions.md`, `srs.md`, `features.md`, `traceability.md`, `system-sds.md` และ `docs/sprints/`. PR #28 ปล่อย Sprint 1 ที่ผ่าน review ขึ้น `main` แล้วที่ `bbf7c4a`; main CI run #43911059795 ผ่าน. PR #29 เป็นเอกสาร Lab 5 แยกต่างหาก และ PR #24 เป็นข้อเสนอ D-05 แยกจาก PD1. Deploy run #43911059895 ยังรออนุมัติ `production`: N0TAW00D เป็นผู้เริ่มรันและเป็น reviewer คนเดียว ขณะที่ปิดการอนุมัติตัวเองไว้ จึงต้องใช้ reviewer คนอื่นหรือปรับกฎผ่านการตกลงของทีมก่อน; ยังไม่อ้างว่า deploy สำเร็จ
+เอกสารวิศวกรรมฉบับหลักอยู่ใน product repo: `docs/decisions.md`, `srs.md`, `features.md`, `traceability.md`, `system-sds.md` และ `docs/sprints/`. ตรวจเมื่อ 7 ธ.ค. แล้ว product `main` ยังอยู่ที่ `48ff93b` (PR #73); `sprint-2-staging` อยู่ที่ `fc67461` หลัง PR #77 เพิ่มชุดเตรียม independent UAT สำหรับ Final Delivery เมื่อ 3 ธ.ค. PR #77 ระบุว่าไม่มี UAT case ใดบันทึกเป็น PASS. Issue #76 ยังเปิดเพื่อบันทึกข้อตกลงเรื่อง F-06 monthly report, F-02 scope และ D1; D-05 Origin/CSRF ตัดสินให้ defer แล้ว. Health check ล่าสุดที่อ้างใน PR #77 วันที่ 3 ธ.ค. ตรงกับ `48ff93b` และฐานข้อมูลปกติ; ควรตรวจ release จริงอีกครั้งก่อนส่ง Final Delivery
 
-แหล่งทำรายงานที่ผู้เรียนกำหนดคือแท็บ [Project Deliverable 1](https://docs.google.com/document/d/1LvDrVanne23Pgj6LH7AoiacwpgOu-sGl7Hyr6pycZCo/edit?tab=t.241qhfcdhce3), [Lab 5](https://docs.google.com/document/d/1LvDrVanne23Pgj6LH7AoiacwpgOu-sGl7Hyr6pycZCo/edit?tab=t.s9umabyrevqi), [Lab 6](https://docs.google.com/document/d/1LvDrVanne23Pgj6LH7AoiacwpgOu-sGl7Hyr6pycZCo/edit?tab=t.uhs47dish96h) และ [Project Deliverable 2](https://docs.google.com/document/d/1LvDrVanne23Pgj6LH7AoiacwpgOu-sGl7Hyr6pycZCo/edit?tab=t.amnwb9uwd0u0) ใน Google Doc เดียวกัน จัดทำ PDF ผ่าน Print หลังเนื้อหาและหลักฐานพร้อม และอย่าใช้ผลหรือภาพ TokTickIT เป็นหลักฐาน PocketLedger ตรวจแท็บ Lab 6/PD2 ให้มีเนื้อหาของงานนั้นจริงก่อนใช้; การเปลี่ยนชื่อแท็บอย่างเดียวไม่พอ
+แหล่งทำรายงานที่ผู้เรียนกำหนดปัจจุบันแยกตามนี้: [Project Deliverable 1](https://docs.google.com/document/d/1LvDrVanne23Pgj6LH7AoiacwpgOu-sGl7Hyr6pycZCo/edit?tab=t.241qhfcdhce3), [Lab 5](https://docs.google.com/document/d/1LvDrVanne23Pgj6LH7AoiacwpgOu-sGl7Hyr6pycZCo/edit?tab=t.s9umabyrevqi), [Lab 6](https://docs.google.com/document/d/14TrMKq9JJyxGIvxZAyTehJEF9BwBkF4oGrN9Y05kXA0/edit?tab=t.uhs47dish96h), [Lab 7](https://docs.google.com/document/d/1uCim_YKnvSYcuHqFucfsFPI5ZRQQ-nURf_jKsS9OpEk/edit?tab=t.bkrijj5hg344), [Project Deliverable 2](https://docs.google.com/document/d/1uCim_YKnvSYcuHqFucfsFPI5ZRQQ-nURf_jKsS9OpEk/edit?tab=t.amnwb9uwd0u0). จัดทำ PDF ผ่าน Print หลังเนื้อหาและหลักฐานพร้อม และอย่าใช้ผลหรือภาพ TokTickIT เป็นหลักฐาน PocketLedger; ตรวจว่าแต่ละแท็บมีเนื้อหาของงานนั้นจริงก่อนใช้
 
 ## อ่านและทำตามลำดับนี้
 
 1. ใช้ [decision register](https://github.com/Palapluem/pocket-ledger/blob/main/docs/decisions.md), SRS, feature inventory and Sprint 1 contracts เป็น baseline ที่ยอมรับแล้ว; ทำ change control หากทีมต้องการเปลี่ยนกติกา
 2. ตรวจ [บันทึกรายงาน PD1](Project%20Deliverable%201/README.md) และยืนยันการอัปโหลดไฟล์ PDF ใน LEB2; ห้ามสับสนรายงานฉบับพิมพ์กับ product source
 3. ใช้ [แม่แบบ feature contract](Project%20Deliverable%201/feature-contract-template.md) กับฟีเจอร์ใหม่ และใช้ [แผนที่รายงาน PD1](Project%20Deliverable%201/report-outline.md) ตรวจเนื้อหา/ตำแหน่งหลักฐานของ PDF ฉบับสุดท้าย
-4. ใช้ Sprint 1 release ที่ผ่าน review บน `main` (`bbf7c4a`) เป็นฐานของ [Lab 5](../labs/Lab05/README.md); workflow deploy ยังรออนุมัติ environment `production` และยังไม่มีการยืนยันว่า deploy สำเร็จ
-5. ทำ [Lab 6](../labs/Lab06/README.md), [Lab 7](../labs/Lab07/README.md), [Deliverable 2](Project%20Deliverable%202/README.md) และ [Final Delivery](Final%20Delivery/README.md) ต่อบน product/release เดิม โดยทำตาม dependency ของแต่ละงาน; Lab 6 และ Sprint 2 เริ่มเตรียม/พัฒนาควบคู่กับ Lab 5 ได้เมื่อมีฐาน Sprint 1 แต่ UAT ต้องรอ deployed release ส่วน PD2 กับ Lab 7 ทำทับช่วงกัน
+4. ใช้รายงานและหลักฐาน Lab 5 ใน [คู่มือ Lab 5](../labs/Lab05/README.md) เป็นบันทึกผลจริง; อย่าใช้ workflow สถานะรออนุมัติจากบันทึกเก่าแทนผล deployment ที่เกิดภายหลัง
+5. Lab 6, Lab 7 และ PD2 ผ่านกำหนดส่งแล้ว; ตรวจผลและหลักฐานจากรายงานแต่ละงานก่อนแก้. สำหรับ [Final Delivery](Final%20Delivery/README.md), ปิดข้อตกลง Issue #76, จัด independent UAT จากชุด PR #77 และยืนยันผลบน release/version จริงก่อนสรุป readiness
 
 ```mermaid
 flowchart TD
@@ -49,12 +49,12 @@ flowchart TD
   S --> P["PD2: integrated deployed candidate (29 Nov)"]
   F --> P
   G --> P
-  F --> H["Lab 7: provisional approved maintenance (29 Nov)"]
-  H -. "report current finding/status" .-> P
+  F --> H["Lab 7: D-08 maintenance released (28 Nov)"]
+  H -. "include Lab 7 evidence through the PD2 cutoff" .-> P
   P --> K["Final Delivery: complete Sprint 3 + final release (13 Dec)"]
 ```
 
-แผนภาพแสดง dependency ไม่ได้หมายความว่าต้องรอให้งานหนึ่งเสร็จทั้งหมดก่อนเริ่มอีกงาน: เตรียม Lab 6 ระหว่าง Lab 5 ได้ แต่เริ่ม UAT เมื่อมี deployed Sprint 1 ให้ทดสอบ; Sprint 2 ทำต่อเนื่องระหว่าง Labs 5–7; PD2 และ Lab 7 มีกำหนดส่งวันเดียวกัน จึงต้องวางแผนและตัดหลักฐานให้สอดคล้องกัน. ลำดับ CI/CD ก็แยกกัน: PR CI ทำบน GitHub Actions runner (หรือระบบเทียบเท่า); CD ส่ง release ที่ผ่าน review บน `main` ไป GCP. ไม่ได้บังคับให้เขียนโค้ด รันทุก test หรือใช้ Compute Engine VM บน GCP; คู่มือแนะนำ Cloud Run สำหรับแอปและ Cloud SQL สำหรับฐานข้อมูล. รายละเอียด Lab 7 ยังเป็นแผนชั่วคราวจนกว่าจะมี handout ฉบับเต็ม.
+แผนภาพแสดง dependency ในช่วงทำงาน ไม่ได้หมายความว่าต้องรอให้งานหนึ่งเสร็จทั้งหมดก่อนเริ่มอีกงาน: Lab 6 ทดสอบ deployed Sprint 1, PD2 รวม Sprint 2 กับความคืบหน้า Sprint 3, และ Lab 7 เปลี่ยนพฤติกรรม Sprint 1 ที่มีอยู่ ทั้งสามงานส่งวันที่ 29 พ.ย. ตามข้อมูลที่มี; ขณะนี้งานต่อคือ Final Delivery. ลำดับ CI/CD แยกกัน: PR CI ทำบน GitHub Actions runner (หรือระบบเทียบเท่า); CD ส่ง release ที่ผ่าน review บน `main` ไป GCP. ไม่ได้บังคับให้เขียนโค้ด รันทุก test หรือใช้ Compute Engine VM บน GCP; คู่มือแนะนำ Cloud Run สำหรับแอปและ Cloud SQL สำหรับฐานข้อมูล. Lab 7 มี handout ฉบับละเอียดแล้วใน `labs/Lab07/`.
 
 ## เอกสารต้นทาง
 
@@ -78,14 +78,14 @@ Lab 5 §6 ให้ยึด handout เมื่อขัดกับคู่�
 
 | งาน | กำหนดส่ง | คะแนน / น้ำหนักรายวิชา |
 | --- | --- | --- |
-| Deliverable 1 | 8 พ.ย. 2026 เวลา 23:59 ตาม handout | 80 / 8%; รายงาน PDF 58 หน้าเตรียมแล้ว แต่ไม่มีหลักฐานยืนยัน LMS receipt หรือ extension |
-| Lab 5 | 15 พ.ย. 2026 เวลา 23:59 | 100 / 5% |
-| Lab 6 | 22 พ.ย. 2026 เวลา 23:59 ตาม master schedule | 100 / 5% |
-| Deliverable 2 | 29 พ.ย. 2026 เวลา 23:59 ตาม handout §4 | 70 / 7% |
-| Lab 7 | 29 พ.ย. 2026 เวลา 23:59 ตาม master draft (provisional) | 100 / 5% ตาม master draft |
-| Final Delivery | 13 ธ.ค. 2026 เวลา 23:59 ตาม handout §4 | 100 / 10% |
+| Deliverable 1 | 8 พ.ย. 2026 เวลา 23:59 ตาม handout; นักศึกษาเคยแจ้ง cutoff ที่เลื่อนเป็น 15 พ.ย. | 80 / 8%; PDF อยู่ใน repo แต่ไม่มีหลักฐานยืนยัน LEB2 receipt |
+| Lab 5 | 15 พ.ย. 2026 เวลา 23:59 ตาม handout; เลื่อนเป็น 22 พ.ย. ตามที่นักศึกษาแจ้ง | 100 / 5%; PDF อยู่ใน repo, ผล C-01–C-06 บันทึกในคู่มือ; ไม่มี LEB2 receipt ใน Git |
+| Lab 6 | 22 พ.ย. 2026 เวลา 23:59 ตาม handout; เลื่อนเป็น 29 พ.ย. ตามที่นักศึกษาแจ้ง | 100 / 5%; PR #51 บันทึก acceptance ของคู่ทดสอบต่อ release `37593da`; ไม่พบ PDF/receipt ใน course repo |
+| Deliverable 2 | 29 พ.ย. 2026 เวลา 23:59 ตาม handout §4 | 70 / 7%; PDF 81 หน้าอยู่ใน repoและบันทึก candidate `48ff93b`; ไม่มี LEB2 receipt ใน Git |
+| Lab 7 | 29 พ.ย. 2026 เวลา 23:59 ตาม handout ฉบับละเอียด | 100 / 5%; PDF 13 หน้าอยู่ใน repoและบันทึก D-08 release/checks ตามเวอร์ชันในรายงาน; ไม่มี LEB2 receipt ใน Git |
+| Final Delivery | 13 ธ.ค. 2026 เวลา 23:59 ตาม handout §4 | 100 / 10%; กำลังดำเนินการ; ยังไม่มี final release, final independent UAT result หรือ video ที่ยืนยันใน repo |
 
-ตรวจประกาศ LEB2/อาจารย์ประกอบก่อนส่ง เพราะวันกำหนดส่งอาจเปลี่ยนจาก handout; ยังไม่มีหลักฐาน extension ของ PD1 ใน repo นี้. Lab 6 handout มีอยู่ใน `labs/Lab06/`; Lab 7 ยังไม่มี handout ฉบับละเอียด วันที่และคะแนนในตารางจึงเป็น provisional ตาม master draft. PD2 กับ Lab 7 ระบุวันส่งเดียวกันใน master; วางแผนและรายงานสถานะร่วมกัน ไม่ถือว่า Lab 7 เป็น phase ที่ต้องรอหลัง PD2
+วันของ Lab 5 และ Lab 6 ที่เลื่อนมาจาก handout เป็นข้อมูลที่นักศึกษาแจ้ง; เก็บประกาศ LEB2 ไว้ยืนยันหากต้องตรวจวันส่งย้อนหลัง. Lab 7 ใช้วันและคะแนนจาก handout ฉบับละเอียดในโฟลเดอร์. PDF ใน Git แสดงว่าไฟล์ถูกเก็บใน repo เท่านั้น ไม่ยืนยันว่าอัปโหลด LEB2 แล้ว; ตรวจ receipt จากระบบส่งงานแยกต่างหาก. Final Delivery เป็นงานเดียวที่ยังมีกำหนดส่งถัดไป
 
 อ่าน handout Deliverable 2 และ Final ครบแล้ว Final §2 กับ §3.5 ขัดกันเรื่องวิดีโอไม่เกิน 10/4 นาที อีกทั้ง master แบ่งคะแนน video/release-summary ต่างจาก Final handout ให้เก็บ instructor clarification ก่อนบันทึกวิดีโอ โดยใช้ [Final preparation](Final%20Delivery/README.md) ติดตามประเด็นนี้
 
@@ -116,4 +116,4 @@ Lab 5 §6 ให้ยึด handout เมื่อขัดกับคู่�
 - รายงานใช้ professional English, Sarabun สำหรับเนื้อความ, Consolas สำหรับโค้ด/คำสั่ง, จัดชิดขอบสำหรับ prose และ caption สีน้ำเงินตัวเอียงตามรูปแบบเดิมของผู้เรียน ตาราง โค้ด และภาพใช้ alignment ที่อ่านง่าย
 - เก็บหลักฐานเป็นชุดเดียวต่อเรื่อง ภาพต้องไม่ขาด ID/ข้อความ ไม่มี cursor ของเครื่องมือ และอ่านได้ที่ 100% รายงานแต่ละงานใช้ความครบ/ความกระชับตาม handout ของงานนั้น
 
-สถานะที่ตรวจเมื่อ 17 พ.ย. 2026: **PD1 release และรายงาน PDF พร้อมแล้ว**. `main` อยู่ที่ `bbf7c4a`; main CI run `43911059795` ผ่าน และ PR #28 ถูก merge แล้ว. Deploy run `43911059895` ยังรออนุมัติ environment `production` ซึ่งเป็นงาน Lab 5; ไม่มีการอ้างว่า deploy สำเร็จ. PR #29 เป็นเอกสาร Lab 5 แยกต่างหาก. ดู [PocketLedger Team Work Plan](pocketledger-team-work-plan.md) และ [บันทึก PD1](Project%20Deliverable%201/README.md); อย่าเปิด PR เพิ่มเพียงเพื่อบันทึกว่า PR ก่อนหน้า merge แล้ว
+**สถานะตรวจ 7 ธันวาคม 2026:** product `main` อยู่ที่ `48ff93b`; PR #73 รวม Sprint 2/F-08 แล้ว และผล health ล่าสุดที่บันทึกใน PR #77 ตรงกับ revision `pocket-ledger-00008-cvx`. Lab 6 partner UAT บันทึก Accepted สำหรับ release `37593da` เมื่อ 27 พ.ย. ใน PR #51. Lab 7 D-08 ถูก release ผ่าน PR #55 และบันทึก deployment ใน PR #56. PR #77 เพิ่มชุด UAT สำหรับ Final Delivery แต่ยังไม่มี independent UAT result ที่เป็น PASS; Issue #76 ยังเปิด. ตรวจ [PocketLedger Team Work Plan](pocketledger-team-work-plan.md), [Lab 6](../labs/Lab06/README.md), [Lab 7](../labs/Lab07/README.md), [PD2](Project%20Deliverable%202/README.md) และ [Final Delivery](Final%20Delivery/README.md) สำหรับรายละเอียดและข้อค้าง. รายงาน PDF ใน Git ไม่ใช่หลักฐานการส่ง LEB2

@@ -1,12 +1,12 @@
 # CPE334 Lab 6: Independent UAT and defect management
 
-> Assembly outline based on the actual [Lab 6 handout](Lab_6_Sprint_1_UAT.pdf). Submit one self-contained PDF per team through LEB2 by **22 November 2026 at 23:59**. The PDF must identify the tested Sprint 1 version and the independent UAT decision. Blank execution fields are unverified.
+> Assembly outline based on the actual [Lab 6 handout](Lab_6_Sprint_1_UAT.pdf). The handout lists **22 November 2026 at 23:59**; the student reports an extension to **29 November 2026 at 23:59 Asia/Bangkok**. Confirm the revised cutoff against the LEB2/instructor notice before submission. Submit one self-contained PDF per team. The PDF must identify the tested Sprint 1 version and the independent UAT decision. Blank execution fields are unverified.
 
 ## Team and version information
 
 | Field | Actual value |
 |---|---|
-| LEB2 group / section | 2-Nor / [confirm section] |
+| LEB2 group / section | 2-Nor (TH-013_P7) / Section 1 (regular program) |
 | Product / assigned theme | PocketLedger / Theme 7: Personal Money and Expense Logging System |
 | Product Team | Wisit Suwannao · 67070501042 · Palapluem; Natthawat Primsirikunawut · 67070501027 · N0TAW00D |
 | Product repository | https://github.com/Palapluem/pocket-ledger |
@@ -62,7 +62,7 @@ Reproduce and clarify a finding before dismissing it. Critical and major accepte
 
 ## Part C — Resolution, independent retest and acceptance
 
-For every accepted release-blocking defect, identify the regression test, defective version, fix, review/CI, corrected deployment and independent retest. If no natural defect occurred, identify the TA-approved controlled exercise and its isolated version; do not fabricate a finding or break the accepted release.
+For every accepted release-blocking defect, identify the regression test, defective version, fix, review/CI, corrected deployment and independent retest. The handout §3.5 describes an isolated controlled exercise as a fallback if no natural defect occurs. For this team's submission, the team decided not to run a separate exercise after partner acceptance. State the actual defect outcome and independent decision; do not claim an exercise or red/green chain that did not occur, and do not reopen it as a pending task. Do not fabricate a finding or break the accepted release.
 
 | Finding / AC | Regression test and RED result/version | Fix PR / review / CI | Corrected release and deployed version | Partner tester / date | Retest actual result / evidence | Closed or reopened |
 |---|---|---|---|---|---|---|
@@ -82,7 +82,7 @@ Only the independent UAT Team makes this decision. Do not record Accepted while 
 
 ## Part D — PocketLedger's own defect-correction chain
 
-Include the accepted defect chain for PocketLedger: linked Issue and requirement/AC; meaningful test that fails against the defective version; fix diff; the same test passing; relevant regression results; teammate review; CI; staging integration; reviewed release to `main`; deployed version; independent partner retest and closure. If no legitimate defect occurred, include only an instructor/TA-approved isolated exercise and identify it as such.
+Include the accepted defect chain for PocketLedger when a legitimate defect occurred: linked Issue and requirement/AC; meaningful test that fails against the defective version; fix diff; the same test passing; relevant regression results; teammate review; CI; staging integration; reviewed release to `main`; deployed version; independent partner retest and closure. If no legitimate defect occurred, state that clearly and record the independent partner decision; do not invent a defect or claim a separate controlled exercise.
 
 | Issue / requirement / AC | Defective release | RED test and actual output | Fix commit/PR and review | GREEN/regression output | Deployed fix version | Independent retest and closure |
 |---|---|---|---|---|---|---|

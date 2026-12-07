@@ -1,4 +1,4 @@
-\parthead{1}{40}{สถาปัตยกรรมซอฟต์แวร์ การขยายระบบ และ DevOps}
+\parthead{1}{40}{Architecture, Scaling, and DevOps --- สถาปัตยกรรมซอฟต์แวร์ การขยายระบบ และ DevOps}
 
 % ============================================================================
 \subhead{1.1}{5}{Matching systems to architectures --- จับคู่ระบบกับสถาปัตยกรรมซอฟต์แวร์}
@@ -47,7 +47,7 @@
 2 & \bi{Inter-broker securities order book. Across 4 partner brokers, every node must immediately reflect one strictly consistent global sequence so no share matches twice.}
 {ระบบจับคู่คำสั่งซื้อขายหลักทรัพย์ข้าม 4 โบรกเกอร์ ทุกโหนดต้องเห็นลำดับตรงกันทันทีอย่างเคร่งครัด เพื่อไม่ให้จับคู่หุ้นซ้ำสองครั้ง} & Peer-to-peer & & \\[3pt]\hline
 3 & \bi{Neighborhood bakery ingredient ledger. One developer builds and maintains this simple recipe and cost app for about 35 staff on the bakery's single VPS.}
-{ระบบคำนวณต้นทุนวัตถุดิบร้านเบเกอรี่ นักพัฒนาคนเดียวสร้างและดูแลระบบสำหรับพนักงานราว 35 คน บน VPS เครื่องเดียวของร้าน} & Monolithic & & \\[3pt]\hline
+{ระบบคำนวณสูตรและต้นทุนวัตถุดิบอย่างง่ายของร้านเบเกอรี่ นักพัฒนาคนเดียวสร้างและดูแลระบบสำหรับพนักงานราว 35 คน บน VPS เครื่องเดียวของร้าน} & Monolithic & & \\[3pt]\hline
 4 & \bi{Coffee-chain POS coupon checker. Standalone app not reused by any enterprise system; checkout barcode checks must reply within 35 ms.}
 {ระบบตรวจคูปองที่จุดขายร้านกาแฟ เป็นแอปเดี่ยวที่ไม่ได้แชร์ให้ระบบองค์กรอื่นใช้ และต้องตรวจบาร์โค้ดตอบกลับเครื่องคิดเงินภายใน 35 ms} & Service-oriented architecture (SOA) & & \\[3pt]\hline
 5 & \bi{Campus debate-tournament pairing sheet. Two sophomore students build it over one weekend for about 90 debaters; neither has ever managed more than one server.}
@@ -72,7 +72,7 @@
 {หลังเพิ่มเว็บเซิร์ฟเวอร์เป็น 3 เครื่องหลัง load balancer ผู้ซื้อถูกบังคับให้ล็อกอินใหม่และที่นั่งที่เลือกไว้หายไปเมื่อคำขอถัดไปถูกส่งไปอีกเครื่อง} & & & & & & \\[1pt]\hline
 3 & \bi{On the lineup page, primary DB CPU reaches 96\%. Monitoring shows 92\% of queries repeatedly read the same unchanged event catalog and price tables (8\% writes).}
 {ในหน้ารายการงาน CPU ของฐานข้อมูลหลักพุ่ง 96\% โดย 92\% เป็นการอ่านตารางรายการงานและราคาเดิมซ้ำ ๆ ขณะที่การเขียนมีเพียง 8\%} & & & & & & \\[1pt]\hline
-4 & \bi{Overseas fans wait 6 s for 10 MB venue maps, JS bundles, and fonts to download from Bangkok, while JSON API responses return in 70 ms.}
+4 & \bi{Fans in Europe and Japan wait 6 s for 10 MB venue maps, JS bundles, and fonts to download from Bangkok, while JSON API responses return in 70 ms.}
 {ผู้ชมในยุโรปและญี่ปุ่นรอโหลดรูปผังที่นั่ง 10 MB ไฟล์ JS และฟอนต์จากกรุงเทพฯ นาน 6 วินาที แม้ว่า API แบบ JSON จะตอบกลับใน 70 ms} & & & & & & \\[1pt]\hline
 5 & \bi{Checkout takes 14 s because it synchronously builds a PDF ticket and calls an external SMTP server; when SMTP drops for 5 min, orders fail and receipts are lost.}
 {การยืนยันซื้อช้าถึง 14 วินาทีเพราะต้องรอสร้าง PDF และส่งอีเมลผ่าน SMTP ทันที และเมื่อ SMTP ล่ม 5 นาที คำสั่งซื้อจะล่มและใบเสร็จสูญหาย} & & & & & & \\[1pt]\hline
@@ -86,7 +86,7 @@
 \crow{For each team, write the workflow that best suits it (\textbf{GitFlow}, \textbf{GitHub Flow}, or \textbf{TBD}), and state in a few words the fact about the team that decides your choice.}
 {สำหรับแต่ละทีม ให้ระบุ workflow ที่เหมาะสมที่สุด (\textbf{GitFlow}, \textbf{GitHub Flow} หรือ \textbf{TBD}) พร้อมอธิบายสั้น ๆ ถึงข้อเท็จจริงของทีมที่เป็นตัวตัดสิน}
 \end{contenttable}
-
+\vspace{-4pt}
 \begin{center}
 \begin{tabularx}{\linewidth}{|C{10mm}|Y|C{23mm}|L{39mm}|}\hline
 \rowcolor{headblue}\textbf{Team} & \textbf{Facts / ข้อเท็จจริงของทีม} & \textbf{Workflow} & \textbf{Reason: the fact that decides it}\\\hline
@@ -94,7 +94,7 @@
 {ทีม 5 คนดูแลเว็บแจ้งซ่อมหอพักที่มีเพียง 1 เวอร์ชันบน production งานแต่ละชิ้นอยู่บน branch สั้น 1–2 วัน ผ่านการ review PR แล้วปล่อยใช้งานทันทีหลัง merge โดยไม่ใช้ feature flags} & & \\[4pt]\hline
 2 & \bi{An avionics flight-log tablet app has airlines running both v2.x and v3.x in active fleets; both receive security fixes, and aviation auditors must approve every release formally before rollout.}
 {แอปบันทึกการบินบนแท็บเล็ตมีสายการบินใช้งานอยู่ทั้ง v2.x และ v3.x ซึ่งต้องออกแพตช์ความปลอดภัยให้ทั้งสองรุ่น และผู้ตรวจสอบด้านการบินต้องอนุมัติอย่างเป็นทางการก่อนปล่อยทุกรุ่น} & & \\[4pt]\hline
-3 & \bi{Nine senior engineers build a single-version B2B billing analytics SaaS backed by a fast 3-minute test suite. Developers merge tiny changes into \code{main} several times per day and hide incomplete screens behind feature flags.}
+3 & \bi{Nine senior engineers build a single-version B2B billing analytics SaaS backed by a fast, high-coverage 3-minute test suite. Developers merge tiny changes into \code{main} several times per day and hide incomplete screens behind feature flags.}
 {วิศวกรอาวุโส 9 คนพัฒนา SaaS วิเคราะห์บิล B2B ที่มี 1 เวอร์ชัน พร้อมชุดทดสอบอัตโนมัติ 3 นาทีที่ครอบคลุมสูง ทุกคนรวมงานชิ้นเล็กเข้า \code{main} วันละหลายครั้ง และซ่อนหน้าจอที่ยังไม่เสร็จด้วย feature flags} & & \\[4pt]\hline
 4 & \bi{Two developers maintain the university gym locker-booking app (one live version). Fixes sit on brief branches reviewed via PRs and ship automatically right after merging; the team uses no feature flags.}
 {นักพัฒนา 2 คนดูแลระบบจองตู้ล็อกเกอร์ศูนย์กีฬาที่มีรุ่นใช้งานจริงเพียงรุ่นเดียว การแก้ไขอยู่บน branch สั้น ผ่านการตรวจ PR และ deploy ทันทีหลัง merge โดยไม่ใช้ feature flags} & & \\[4pt]\hline
@@ -110,7 +110,7 @@
 \crow{For each situation, write the letter of the concept it illustrates. A letter may be used more than once, or not at all.}
 {สำหรับแต่ละสถานการณ์ ให้เขียนตัวอักษรของแนวคิดที่สอดคล้องที่สุด ตัวอักษรหนึ่งตัวสามารถใช้ซ้ำหรือไม่ใช้เลยก็ได้}
 \end{contenttable}
-
+\vspace{-4pt}
 \begin{center}
 \begin{tabularx}{\linewidth}{|C{10mm}|Y|C{10mm}|Y|C{10mm}|Y|}\hline
 \rowcolor{headblue}\textbf{Letter} & \textbf{Concept} & \textbf{Letter} & \textbf{Concept} & \textbf{Letter} & \textbf{Concept}\\\hline
@@ -142,7 +142,7 @@
 \crow{Each row describes a problem in a pull request. Write the letter of the check that detects it. A letter may be used more than once, or not at all.}
 {แต่ละแถวระบุปัญหาที่พบใน PR ให้เขียนตัวอักษรของตัวตรวจสอบที่ตรวจจับปัญหานั้นได้ ตัวอักษรหนึ่งตัวสามารถใช้ซ้ำหรือไม่ใช้เลยก็ได้}
 \end{contenttable}
-
+\vspace{-4pt}
 \begin{center}
 \begin{tabularx}{\linewidth}{|C{8mm}|Y|C{8mm}|Y|C{8mm}|Y|C{8mm}|Y|}\hline
 \rowcolor{headblue}\textbf{Ltr} & \textbf{Check} & \textbf{Ltr} & \textbf{Check} & \textbf{Ltr} & \textbf{Check} & \textbf{Ltr} & \textbf{Check}\\\hline

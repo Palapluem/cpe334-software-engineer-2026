@@ -7,14 +7,16 @@ GitHub Flow & 1 เวอร์ชันใน production · \code{main} deploy 
 TBD & ทีมเก๋า + automated tests แน่น + SaaS 1 รุ่น · รวมชิ้นเล็กเข้า trunk หลายครั้ง/วัน + \k{feature flag} ซ่อนงานค้าง · \r{พังทันทีหาก tests/CI อ่อนแอ}\\\hline
 \end{tabularx}}
 
-\k{Merge}: FF เลื่อน ref ตรงเมื่อปลายเดิมเป็น ancestor · Divergent ใช้ base + 2 ปลาย สร้าง merge commit (2 parents; แก้คนละไฟล์ก็ divergent ได้). \k{Conflict} เกิดเมื่อแก้ตำแหน่งเดียวกัน (\code{merge/rebase/pull/cherry-pick/stash apply}) → เลือกผลถูก → ลบ markers → stage → จบ merge
+\k{Merge}: FF เลื่อน ref ตรงเมื่อเป็น ancestor · Divergent ใช้ base+2 ปลาย สร้าง merge commit มี 2 parents (แก้คนละไฟล์ก็ divergent ได้); \k{parent 1 = สาขาที่ checkout (HEAD)}, parent 2 = สาขาที่ดึงเข้า. \code{git fetch} เลื่อนเฉพาะ \code{origin/*} (ไม่แก้สาขา/ไฟล์); หาก \code{push} ชน \code{non-fast-forward} ให้ \k{fetch + merge/pull ก่อนค่อย push} (\r{ห้าม --force ทับงานทีม}). \k{Conflict} → เลือกถูก → ลบ markers → \code{add} → จบ merge
 
-\k{กลยุทธ์รวมงาน:} \k{Merge} เก็บประวัติครบแต่กราฟรก · \k{Rebase} ย้าย commits ต่อฐานใหม่ได้เส้นตรงแต่เปลี่ยน SHA (\r{ทำเฉพาะ branch ส่วนตัว ใช้ \code{--force-with-lease} แทน \code{-f}}) · \k{Squash} (\code{--squash}/\code{rebase -i}) ยุบเป็น 1 ก้อนแต่เสียรายละเอียดย่อย. ประวัติที่เผยแพร่แล้วห้ามแก้ ให้ใช้ \code{git revert}
+\k{รวมงาน:} \k{Merge} ครบแต่กราฟแยก · \k{Rebase} ต่อฐานใหม่ได้เส้นตรงแต่เปลี่ยน SHA (\r{เฉพาะสาขาตน, ใช้ \code{--force-with-lease}}) · \k{Squash} ยุบ 1 ก้อนแต่เสียรายละเอียด. ประวัติที่เผยแพร่แล้วใช้ \code{git revert} (\code{cherry-pick} คัดลอก 1 commit)
 
-\k{Perfect Commit}: เปลี่ยนเรื่องเดียว ตรวจ diff แล้ว stage ไฟล์/hunk (\code{git add -p}) · subject บอกสิ่งที่ทำ, body บอกเหตุผลและข้อควรระวัง · \code{.gitignore} กัน build, log, \code{node\_modules}, \code{venv}, secrets
+\k{Perfect Commit}: เปลี่ยนเรื่องเดียว ตรวจ diff แล้ว stage เฉพาะส่วน (\code{git add -p}) · subject บอกทำอะไร, body บอกเหตุผล · \code{.gitignore} กัน build, log, \code{node\_modules}, \code{venv}, secrets
+
+\k{3 พื้นที่ \& Pointers:} Working tree → \code{add} → Staging → \code{commit} → Local repo → \code{push}/\code{fetch}. \code{HEAD} ชี้ branch ปัจจุบัน; \code{origin/*} คือบุ๊กมาร์กฝั่งเครื่อง (\r{ไม่ขยับจนกว่าจะ fetch/pull}). \k{--ff-only ล้ม:} เมื่อแยกสาย → merge/rebase. \k{Revert vs Reset:} \code{revert} สร้าง commit ใหม่กลับผล (ปลอดภัย); \code{reset --hard} ย้อน+ลบทิ้ง (\r{ห้ามบน shared branch})
 
 \topic{Containers \& Docker · แพ็กเกจและรันซ้ำได้}
-\b{Dockerfile + build context → Image → Container}. \k{Image} คือ template อ่านอย่างเดียวเป็น layers (แชร์ข้าม image ประหยัดพื้นที่) · \k{Container} คือ instance ที่รันจริงพร้อม read-write layer · \k{Tag} = ชื่อรุ่น · \k{Digest} = hash เนื้อหา · \k{Registry} = คลัง image. \k{Container vs VM}: Container แชร์ host kernel เบาและเริ่มเร็ว (host OS มีช่องโหว่จะกระทบได้; Mac/Win รัน Linux VM เบื้องหลัง) ส่วน VM มี guest OS แยกผ่าน hypervisor
+\b{Dockerfile + context → Image → Container}. \k{Image}=layers อ่านอย่างเดียว · \k{Container}=instance+read-write layer · \k{Tag}=รุ่น · \k{Digest}=hash · \k{Registry}=คลัง. \k{VS VM}: Container แชร์ host kernel จึงเบากว่า (Mac/Win รัน Linux VM เบื้องหลัง); VM แยก guest OS ผ่าน hypervisor
 
 {\smalltable\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{22mm}|Y|}\hline
 \rowcolor{lightrow}คำสั่ง Docker & หน้าที่\\\hline
@@ -24,30 +26,30 @@ TBD & ทีมเก๋า + automated tests แน่น + SaaS 1 รุ่น
 \code{docker push / pull <img:tag>} & ส่ง image ขึ้น / ดึงลงจาก registry\\\hline
 \end{tabularx}}
 
-\k{Dockerfile}: \code{FROM} → \code{WORKDIR} → \code{COPY} → \code{RUN} (ตอน build) → \code{EXPOSE} (ระบุพอร์ต) → \code{USER} (เลี่ยง root) → \code{CMD} (ตอน run). ใช้ \k{Network} เชื่อม containers, \k{Volume/bind mount} เก็บข้อมูลถาวร และ env vars เปลี่ยน config. \k{กลไก:} CLI → \code{dockerd} → Registry
+\k{Dockerfile}: \code{FROM→WORKDIR→COPY→RUN} (build) → \code{EXPOSE→USER→CMD} (run). \k{Multi-stage} แยก build stage ลดขนาด/ช่องโหว่; วาง \code{COPY .} ท้ายสุดใช้ layer cache (\r{ห้าม COPY \code{.env}/secret}). ใช้ Network เชื่อม container, Volume เก็บถาวร · \k{กลไก:} CLI → \code{dockerd} → Registry
 
 \topic{Orchestration / Kubernetes / IaC}
-\k{Orchestration}: schedule, scale, service discovery, self-healing (restart/แทน container ล่ม), rolling update และ rollback อัตโนมัติ (K8s, Swarm, Nomad). \k{K8s} เทียบ desired state กับ actual state ตลอด 24/7 (\r{ไม่ใช่ PaaS เบ็ดเสร็จและไม่มี CI/CD}). \k{Control plane:} \code{kube-api-server}, \code{etcd} (cluster state), \code{scheduler} (เลือก node), \code{controllers} · \k{Worker:} \code{kubelet}, runtime, \code{kube-proxy}
+\k{Orchestration}: schedule, scale, service discovery, self-healing, rolling update, rollback (K8s, Swarm, Nomad). \k{K8s} เฝ้าเทียบ desired vs actual state 24/7 (\r{ไม่ใช่ PaaS เบ็ดเสร็จและไม่มี CI/CD}). \k{Control plane:} \code{kube-api-server}, \k{etcd} (key-value store เก็บ cluster state/config), \code{kube-scheduler} (เลือก node), \code{controllers} · \k{Worker:} \code{kubelet}, runtime, \code{kube-proxy}
 
-\k{Objects:} \k{Pod} (เล็กสุด) → \k{ReplicaSet} (จำนวน) → \k{Deployment} (รุ่น/rolling) · \k{Service} (ClusterIP / NodePort / LoadBalancer / ExternalName) · \k{Ingress} (HTTP/S + controller) · \k{StatefulSet} (ลำดับ/identity), \k{DaemonSet} (1 pod/node), \k{Job} (จบแล้วหยุด) · ConfigMap/Secret/PVC · \code{kubectl get/apply -f/scale}
+\k{Objects \& Probes:} \k{Pod}→\k{ReplicaSet}→\k{Deployment} (rolling · \code{rollout undo}) · \k{Service} (ClusterIP/NodePort/LB/ExternalName) · \k{Ingress} · \k{StatefulSet}/\k{DaemonSet}/\k{Job} · ConfigMap/Secret/PVC. \k{Liveness} (ค้าง→restart) ≠ \k{Readiness} (ตัด endpoint ไม่ฆ่า pod) · \code{kubectl get/apply -f/scale}
 
-\k{IaC}: provision VPC/VM/DB/cluster ด้วยไฟล์ versioned. \k{Declarative} ระบุ desired state (Terraform, CloudFormation) · \k{Imperative} ระบุลำดับขั้น (Chef; Ansible ทำได้ทั้งคู่และเป็น \k{idempotent}: inventory+vars+playbooks)
+\k{IaC}: สร้าง VPC/VM/DB/cluster ด้วย config ใน Git. \k{Declarative (Terraform, CloudFormation)} ประกาศ\k{ผลลัพธ์สุดท้ายที่ต้องการ}แล้วเครื่องมือจัดขั้นตอนให้ · \k{Imperative} สั่งทีละขั้น (Chef; Ansible ทำได้ทั้งคู่และเป็น \k{idempotent} รันซ้ำได้ผลเดิม; \r{ระวัง Config drift จากการแก้ผ่าน Console})
 
 \topic{CI · Continuous Delivery · Deployment}
-\k{CI}: รวมโค้ดชิ้นเล็กถี่ ๆ เมื่อ PR/push → install/build/test อัตโนมัติ จับบั๊กไว. \k{Continuous Delivery}: ส่งถึง staging พร้อมปล่อยตลอดเวลา แต่\k{คนกดอนุมัติ}ขึ้น production. \k{Continuous Deployment}: ผ่าน gates ทั้งหมดแล้ว\k{ขึ้น production อัตโนมัติ}
+\k{CI}: รวมโค้ดเล็กถี่ ๆ เมื่อ PR/push → build/test อัตโนมัติ. \k{Continuous Delivery}: พร้อมปล่อยบน staging ตลอด แต่\k{คนกดอนุมัติ}ขึ้น prod. \k{Continuous Deployment}: ผ่าน gates แล้ว\k{ขึ้น prod อัตโนมัติ}
 
-\k{GitHub Actions}: \code{.github/workflows/} YAML · \code{on:} event → \code{jobs:} (ขนานเป็นค่าเริ่มต้น, \code{needs:} เรียงลำดับ) → \code{runs-on:} + \code{services:} (test DB) + \code{steps:} (\code{run:}/\code{uses:}/\code{with:})
+\k{GitHub Actions}: \code{.github/workflows/} YAML · \code{on:} (\code{pull\_request}/\code{push}) → \code{jobs:} (ปกติขนาน; ใช้ \k{\code{needs: <job>} รอ job ก่อน}) → \code{runs-on:} + \code{services:} + \code{steps:} (\code{run:}/\code{uses:}/\code{with:})
 
 {\smalltable\begin{tabularx}{\linewidth}{|p{16.5mm}|Y|}\hline
 \rowcolor{lightrow}Pipeline Check & จับปัญหาอะไร / เครื่องมือตัวอย่าง\\\hline
 Linter & style, syntax, unused import (ESLint, Flake8)\\\hline
-Unit tests & logic/สูตรผิดตาม assertion (Vitest, PyUnit)\\\hline
-Code coverage & บรรทัด/branch ที่ไม่เคยถูกรัน (Codecov)\\\hline
-Quality metrics & ยาวเกิน, cyclomatic complexity, duplication (SonarCloud)\\\hline
-Dependency/SCA & ไลบรารีมีช่องโหว่ CVE (Snyk, OWASP Dep-Check)\\\hline
+Unit tests & logic/สูตรคำนวณผิดจาก assertion (Vitest, PyUnit)\\\hline
+Code coverage & บรรทัด/branch ที่ยังไม่ถูกรันเทสต์ (Codecov)\\\hline
+Quality metrics & ฟังก์ชันยาว, complexity สูง, โค้ดซ้ำ (SonarCloud)\\\hline
+Dependency/SCA & ไลบรารีภายนอกมีช่องโหว่ CVE (Snyk, OWASP Dep-Check)\\\hline
 Secret / SAST / DAST & Key/token ใน commit · SAST โค้ดนิ่ง · DAST แอปขณะรัน\\\hline
 \end{tabularx}}
 
-\k{เพิ่มเติม:} GitOps (Argo CD sync ตาม Git) · Tekton (EventListener → Trigger → PipelineRun → TaskRun + workspace) · Jenkins/CircleCI/Travis · \k{4 กฎทำงานร่วม:} แตก branch จาก \code{main}, force update เฉพาะสาขาตน, rebase บน \code{origin/main} ก่อน PR · \k{Blameless culture:} build พังให้ถาม “ทำไมถึงพังและป้องกันอย่างไร” ไม่หาคนผิด · Issue → PR → review
+\k{เพิ่มเติม:} GitOps (Argo CD sync ตาม Git) · Tekton (EventListener→Trigger→PipelineRun→TaskRun) · \k{4 กฎทีม:} แตกจาก \code{main}, force เฉพาะสาขาตน, rebase \code{origin/main} ก่อน PR · \k{Blameless:} พังให้แก้ระบบ ไม่หาคนผิด · Issue → PR → review
 
-\boxnote{\k{แยกคำใกล้กัน:} \k{IaC} provision infra (\code{plan \& apply} + state file แล้วจบ) ≠ \k{K8s} คุม container 24/7 (\code{control loop} + \code{etcd}) · \k{Delivery} รอคนกด promote ≠ \k{Deployment} ปล่อยอัตโนมัติ}
+\boxnote{\k{แยกคำใกล้กัน:} \k{IaC} provision infra (\code{plan \& apply} แล้วจบ) ≠ \k{K8s} คุม container 24/7 (\code{control loop} + \code{etcd}) · \k{Delivery} รอคนกด promote ≠ \k{Deployment} ปล่อยอัตโนมัติ}

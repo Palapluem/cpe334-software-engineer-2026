@@ -1,10 +1,14 @@
 # Lab 6: Cross-team UAT and defect management
 
-**Due:** 22 November 2026, 23:59 · **100 lab points (5%)**
+**Handout due date:** 22 November 2026, 23:59 · **Student-reported revised date:** 29 November 2026 · **100 lab points (5%)**
 
-**Product:** PocketLedger · **Team:** Wisit Suwannao and Natthawat Primsirikunawut
+**Product:** PocketLedger · **Team:** 2-Nor (TH-013_P7), Section 1 (regular program) · Wisit Suwannao and Natthawat Primsirikunawut
 
 Use the actual [Lab 6 UAT handout](Lab_6_Sprint_1_UAT.pdf) as the authority. This guide and the [report outline](report-outline.md) help organise the work; neither substitutes for the handout.
+
+The handout PDF still shows 22 November. The student later reported that Lab 6 moved to 29 November with Lab 7 and PD2; retain the LEB2/instructor notice for the revised cutoff.
+
+**สถานะตรวจ 7 ธันวาคม 2026:** Product PR #51 records the partner UAT team's decision **Accepted** for PocketLedger release `37593da`, dated 27 November. The team decided not to run a separate controlled exercise after the partner's independent acceptance. Do not describe an exercise as completed or reopen it as a pending action; keep the report limited to the real UAT and any actual defect work. The handout's §3.5 fallback is retained below as source context, not as a current team task. The report PDF upload receipt is outside this repository.
 
 ## Assessment goal
 
@@ -40,7 +44,7 @@ Use synthetic accounts and data. Derive amounts and expected values from the app
 
 ## If UAT finds no legitimate defect
 
-A sound release is not penalised for having no natural defect. Complete the partner UAT and obtain its acceptance decision. Ask the instructor/TA for a controlled exercise on an isolated version/branch to demonstrate defect correction. Keep that exercise separate from the accepted release. Do not fabricate a finding, substitute a feature request, or deliberately break the live release.
+A sound release is not penalised for having no natural defect. Complete the partner UAT and record its decision; for this team, PR #51 records acceptance of `37593da`. The handout §3.5 describes an isolated controlled exercise as a fallback when no legitimate defect occurs. The team decided not to pursue a separate exercise; this is a team disposition, not a claim that the exercise occurred or that the handout was amended. Do not fabricate a finding, substitute a feature request, or break the accepted release.
 
 ## What the team submits
 
@@ -50,7 +54,7 @@ Submit one self-contained PDF per team through LEB2 by the deadline. The PDF con
 |---|---|
 | A | PocketLedger UAT cases/handoff and the partner team's identity, release, actual case execution, tester/date and selected evidence. |
 | B | Outgoing defect reports, all findings received and each triage/disposition, including accepted minor limitations or “none” where true. |
-| C | Correction/retest evidence for release-blocking defects or approved controlled exercise, red/green results, review/CI/redeployment and the independent Sprint 1 decision. |
+| C | Correction/retest evidence for any real release-blocking defect, red/green results where applicable, review/CI/redeployment and the independent Sprint 1 decision. If there was no legitimate defect, state that plainly; do not claim a controlled exercise was run. |
 | D | PocketLedger's own accepted-defect chain, with regression excerpt/results, relevant diff, reviewed release/deployed fix and independent partner retest/closure. |
 
 Keep full application source out of the PDF. Include contributions, truthful AI-use and limitations; identify tested versions for every claim. Use [`report-outline.md`](report-outline.md) to assemble the PDF and reconcile page references after printing.
